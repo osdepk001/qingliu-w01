@@ -13,6 +13,13 @@ paths="""
 .gitignore
 LICENSE
 README.md
+README.en.md
+README.ja.md
+README.ko.md
+README.de.md
+README.fr.md
+README.es.md
+README.pt-BR.md
 index.html
 guide.html
 tools/audit.py

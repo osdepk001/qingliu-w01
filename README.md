@@ -1,12 +1,14 @@
 # 清流 W01 Rev D · 双杯扩散教学数字样机
 
+**简体中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
+
 下载源码并解压后，用浏览器打开根目录的 `index.html`。在线浏览源码时可直接查看 [设计图](electronics/assembly.svg)、[仿真说明](testing/README.md)和[元器件清单](docs/bom.csv)。
 
 **[打开本地项目首页](index.html)**　·　[三维拆装](mechanical/viewer.html)　·　[离线观察台](dashboard/index.html)　·　[物料与预算](docs/cost.html)　·　[使用手册](guide.html)
 
 本项目把长期目标“降低透析服务成本”拆成两项可以独立复核的工作。W01 用常压敞口杯、清水和食盐水演示小离子扩散，验证双通道采集与本地记录。另有[机构成本比较工具](docs/lifecycle.html)，用于分析采购、运维、耗材和实际使用量，不引用台架材料费推断医疗服务价格。
 
-**W01 不能用于血液透析或诊疗。禁止接入人体、动物、血液、体液、医疗管路或临床设备。** 本版没有血路、治疗执行器、医疗隔离或防水能力。仅完成数字样机。未采购、打样、烧录、打印、试装或实测。设备安全边界和机构合作建议见[后续研究](docs/roadmap.md)。
+> **W01 不能用于血液透析或诊疗。禁止接入人体、动物、血液、体液、医疗管路或临床设备。** 本版没有血路、治疗执行器、医疗隔离或防水能力。仅完成数字样机。未采购、打样、烧录、打印、试装或实测。设备安全边界和机构合作建议见[后续研究](docs/roadmap.md)。
 
 ## Rev D 的三个改动
 
@@ -42,7 +44,7 @@ AVR_TOOLCHAIN=/path/to/avr-toolchain AVR_CORE=/path/to/ArduinoCore-avr sh tools/
 sh testing/check.sh
 ```
 
-源码包不附带编译器、Arduino 核心或已链接的 HEX。复核目标固件请用 avr-gcc 7.3.0-atmel3.6.1-arduino7 和 Arduino AVR Boards 1.8.8，参见[固件说明](firmware/README.md)。完整回归会核验编译产物的 SHA-256。手册静态页面已生成，更改 Markdown 后可用本地 Node.js 和 marked 包运行 node tools/guide.cjs 更新。
+源码包不附带编译器、Arduino 核心或已链接的 HEX。复核目标固件请用 avr-gcc 7.3.0-atmel3.6.1-arduino7 和 Arduino AVR Boards 1.8.8，参见[固件说明](firmware/README.md)。完整回归会核验编译产物的 SHA-256。手册静态页面已生成，更改 Markdown 后可用本地 Node.js 和 marked 包运行 `node tools/guide.cjs` 更新。
 
 更改 BOM 后要运行下列两条生成命令，再运行整套检查。型号或设计变更还需更新独立预期、重新审核封装和运行专业版检查。交付时的[文件指纹](electronics/review.json)只用于发现偏离原版的改动。若修改了设计文件，当前版检查将主动报差异，不要直接覆盖指纹跳过技术复核。
 
@@ -51,7 +53,7 @@ python3 -B tools/parts.py
 python3 -B tools/sync_cost.py
 ```
 
-可选浏览器回归依赖本机 Playwright 和 Chrome。在可以解析 Playwright 的 Node.js 环境运行 sh tools/browser.sh 即可。测试采用临时配置和断网模式，不打开实际串口。
+可选浏览器回归依赖本机 Playwright 和 Chrome。在可以解析 Playwright 的 Node.js 环境运行 `sh tools/browser.sh` 即可。测试采用临时配置和断网模式，不打开实际串口。
 
 ## 源码与数据
 
