@@ -3,7 +3,548 @@
 a{color:#006e69;text-underline-offset:4px}nav{position:sticky;top:16px;align-self:start;display:grid;gap:8px;max-height:calc(100vh - 32px);overflow:auto}nav a{font-size:15px;text-decoration:none}nav a:first-child{font-weight:bold;font-size:19px;margin-bottom:12px}section{margin:0 auto 28px;padding:32px 4%;background:white;border:1px solid #dce7e7;border-radius:18px}h1{line-height:1.4;margin-top:0;font-size:27px}h2{font-size:21px;margin-top:34px}h3{font-size:17px}img{width:100%;height:auto}.table,pre{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}th,td{border-bottom:1px solid #dce7e7;vertical-align:top;text-align:left;min-width:110px;padding:10px 9px;overflow-wrap:anywhere}th,code,pre{background:#eff5f4}pre{font-size:14px;padding:14px;border-radius:9px;line-height:1.55}li{margin-top:6px}ol,ul{padding-left:1.5em}
 input,select{min-width:0;max-width:100%;border:1px solid #a1bfb9;border-radius:6px;font:inherit;padding:4px 6px;color:#123841;background:#f5faf9}input:focus,select:focus{outline:2px solid #007973}#qa td:has(input){min-width:140px}#qa td:has(select){min-width:105px}#qa input{width:100%}a,code,h1,h2,h3,p{overflow-wrap:anywhere}pre code{overflow-wrap:normal}@media(max-width:840px){body{display:block;font-size:15px}nav{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:22px}nav a:first-child{width:100%}h1{font-size:22px}section{padding-top:18px}}
 @media print{main:has(#qa:target) section:not(#qa){display:none}#qa:target{break-before:auto}body{display:block;padding:0;background:white;font-size:10pt}nav{display:none}section{border:none;break-before:page;padding:0}section:first-child{break-before:auto}.table{overflow:visible}table{font-size:9pt;table-layout:fixed}th,td,#qa td:has(input),#qa td:has(select){min-width:0;padding:4px}#qa table{table-layout:auto}#qa input,#qa select{font-size:8pt;min-width:0;padding:0}input{font-family:monospace}tr,pre,h1,h2,h3{break-inside:avoid}pre{white-space:pre-wrap}h1,h2,h3{break-after:avoid}}
-</style></head><body><nav><a href="index.html">← 清流 W01</a><a href="#eda">01　嘉立创工程</a><a href="#adapter">02　E 转接板</a><a href="#waterE">03　E 读数边界</a><a href="#waterCase">04　E 独立盒</a><a href="#sourcing">05　选件依据</a><a href="#hardware">06　接线与干测</a><a href="#analog">07　电气核算</a><a href="#harness">08　D 旧线束对照</a><a href="#firmware">09　采集固件</a><a href="#display">10　观察与导出</a><a href="#case">11　打印与装配</a><a href="#qa">12　首件验收</a><a href="#water">13　双杯实验</a><a href="#study">14　成本研究</a></nav><main><section id="eda"><h1>嘉立创 EDA · W01 Rev D 设计记录</h1>
+</style></head><body><nav><a href="index.html">← 清流 W01</a><a href="#fast">01　F 边界与回放</a><a href="#fastPCB">02　F 采集板</a><a href="#fastFW">03　F 独立固件</a><a href="#fastBox">04　F 机盒</a><a href="#fastParts">05　F 备料</a><a href="#eda">06　嘉立创工程</a><a href="#adapter">07　E 转接板</a><a href="#waterE">08　E 读数边界</a><a href="#waterCase">09　E 独立盒</a><a href="#sourcing">10　选件依据</a><a href="#hardware">11　接线与干测</a><a href="#analog">12　电气核算</a><a href="#harness">13　D 旧线束对照</a><a href="#firmware">14　采集固件</a><a href="#display">15　观察与导出</a><a href="#case">16　打印与装配</a><a href="#qa">17　首件验收</a><a href="#water">18　双杯实验</a><a href="#study">19　成本研究</a></nav><main><section id="fast"><h1>W01 F · 四种问题的仿真记录</h1>
+<p><a href="testing/fast/index.html">交互式回放</a> · <a href="#fastPCB">双路采集板</a> · <a href="#fastFW">固件与 15 列 F1 协议</a> · <a href="docs/cost-f.html">物料预算</a> · <a href="#fastBox">独立机盒</a></p>
+<p><strong>仅作清水和食盐水双杯教学。</strong> F 取代水样实验里的 D 主板与 E 转接板，不与旧板或旧偏置接头串接。所有故障源均为计算输入，严禁在实物上短接、注入过压或热插拔。未制板、烧录、打印、焊装或实测。不能用于透析或诊疗，禁止接入人体、动物、血液、体液和临床设备。</p>
+<h2>1　为什么要测两个状态</h2>
+<p>每路用 330 kΩ 连接可切换的偏置脚，用 22 kΩ 连接信号线。若忽略漏电和钳位，两个状态的稳态读数之差约为 <code>1024 × (22 kΩ + 源阻) / (352 kΩ + 源阻)</code>。电压相同、输出阻抗不同的两个信号源也能产生不同响应。U2 跟随器承担 ADC 和 U3 比较器的负载。U3 用独立数字线记录高值，线路异常判断仍用模拟采样。</p>
+<p>每 500 µs 切换一次，先高后低。每路每毫秒一对，每 40 对输出一组。任一保留样本 ≥580 或任何一对的高相减低相 ≤25、≥120 都会提示。<strong>提示表示波形或负载异常，无法唯一定位断线。</strong> 快速的正常信号阶跃也可能触发。比较器事件和丢组按独立位记录，不用均值掩盖单次峰值。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><a href="testing/fast/dc.json">直流扫描</a></th>
+<th align="right">高相计数</th>
+<th align="right">同一对差值</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>完好，输出 0、1.1 或 2.3 V</td>
+<td align="right">61–556</td>
+<td align="right">56–68</td>
+<td>未触发</td>
+</tr>
+<tr>
+<td>断开且无其它通路</td>
+<td align="right">662–682</td>
+<td align="right">651–677</td>
+<td>高值和差值均异常</td>
+</tr>
+<tr>
+<td>断开后 68 kΩ 通向正极</td>
+<td align="right">678–699</td>
+<td align="right">9–13</td>
+<td>高值和差值均异常</td>
+</tr>
+<tr>
+<td>断开后 68 kΩ 通向原来的 1.1 V</td>
+<td align="right">383–418</td>
+<td align="right">212–222</td>
+<td>单看高相容易漏掉</td>
+</tr>
+<tr>
+<td>断开后 68 kΩ 通向地</td>
+<td align="right">214–222</td>
+<td align="right">209–218</td>
+<td>差值异常</td>
+</tr>
+<tr>
+<td>断开后 10 kΩ 通向 1.1 V</td>
+<td align="right">284–319</td>
+<td align="right">87–92</td>
+<td>可完全漏检</td>
+</tr>
+</tbody></table></div>
+<p><a href="testing/fast/model.py">模型</a>对 1,920 组双相工作点计算共用钳位的双支路平衡，表内未加 ADC 误差。供电和参考同源，端点 4.5、5.25 V，四种阻值各 ±1%，正常源阻 0、1 kΩ，输入漏电 ±30 nA，激励端高低各取 0 或 50 mV 内缩，输出距离两端电源至少 25 mV。ADC 按 1024 倍比值向下取整，另向每个方向各留 8 个计数的误差预算，差值最坏偏移 16。另查 6,560 个组合，寄生电阻 47、68、100、220、1000 kΩ，源电位在地至供电间取 41 点，漏电方向取不利组合，均至少出现一种提示。这些是指定离散点，不能外推到所有布线和波形。</p>
+<p><strong>不可区分的反例。</strong> 供电为 V 时，从 V 到信号线接 <code>1000 × V / 1.1</code> Ω、从信号线到地接 <code>1000 × V / (V−1.1)</code> Ω 形成的理想等效源，与 1.1 V、1 kΩ 的完好输出在端口上完全相同。仿真用两相电流平衡独立复核了这个反例。要区分它需要独立的远端状态信息。不能仅靠调整门限解决。</p>
+<h2>2　极短故障的检测范围</h2>
+<p><a href="testing/fast/pulse.json">扫描结果</a>含 9 种输入、2 路、2 种线缆电容、14 档宽度、每档 1,000 个起点，共 504,000 次通道判断。各路单独受扰，对侧静止。下表为 5 V、A 路、150 pF，原输出 1.1 V、1 kΩ，数字为命中的起点数。两种判断可同时命中。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>合成事件</th>
+<th align="right">仅 ADC 判据</th>
+<th align="right">仅比较器判据</th>
+<th align="right">任一命中</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2 µs 升到 5 V</td>
+<td align="right">8</td>
+<td align="right">0</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td>20 µs 升到 5 V</td>
+<td align="right">45</td>
+<td align="right">1000</td>
+<td align="right">1000</td>
+</tr>
+<tr>
+<td>20 µs 信号开路</td>
+<td align="right">18</td>
+<td align="right">0</td>
+<td align="right">18</td>
+</tr>
+<tr>
+<td>100 µs 信号开路</td>
+<td align="right">180</td>
+<td align="right">515</td>
+<td align="right">598</td>
+</tr>
+<tr>
+<td>500 µs 开路，68 kΩ 通向 1.1 V</td>
+<td align="right">494</td>
+<td align="right">0</td>
+<td align="right">494</td>
+</tr>
+<tr>
+<td>2 ms 开路，68 kΩ 通向 1.1 V</td>
+<td align="right">1000</td>
+<td align="right">0</td>
+<td align="right">1000</td>
+</tr>
+<tr>
+<td>2 ms 开路，10 kΩ 通向 1.1 V</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>正常输入升至 2.3 V 并维持 500 µs</td>
+<td align="right">999</td>
+<td align="right">0</td>
+<td align="right">999 次非断线提示</td>
+</tr>
+</tbody></table></div>
+<p><a href="testing/fast/pulse.cpp">扫描程序</a>以 0.25 µs 步长后向欧拉求线端与保护节点电压。线缆取 150 或 1,000 pF，节点寄生 25 pF，单路二极管采用 0.32 V 加 800 Ω 的分段近似，参考点随电流变化。缓冲用 0.16 µs 时间常数与 0.6 V/µs 转换速率假设，比较器输入超过参考 20 mV 并维持至少 2 µs 才记事件。高值源阻 100 Ω，开路用 1 TΩ。500 µs 普通断线在 B 路 1 nF 条件下仅命中 833 个起点。更大电容、更慢器件、低幅度变化、反向瞬变和噪声会改变结果。</p>
+<p>起点按 1 µs 递增，观察到故障结束后至少 500 µs 且完成该对。按 <a href="testing/fast/avr/timing.json">AVR8js 首组时序</a>取切换和转换启动时刻，四舍五入到仿真网格，另假设保持时刻在启动后 12 µs。命中指模型满足判据，不包含 USB、文件传输、显示延迟或物理捕获成功率。每组只有事件位，多个脉冲可能合并，丢组可延后报告。AVR8js 原版在屏蔽外部中断时漏掉了 2 µs 数字输入，补入上升沿标志模型后才通过这一项。该数字输入位于比较器之后，不能用来声称能发现 2 µs 模拟故障。</p>
+<h2>3　正向过压限流和钳位</h2>
+<p>每路串联 22 kΩ，1N4148 阳极接保护节点，阴极接共用 330 Ω / 470 Ω 分压点。仿真只考虑板已稳定供电、共地、SIG 在 0–12 V 的有限源。<strong>12 V 仅为仿真压力条件，绝非可用输入额定值。</strong> 保护作用仅覆盖板内指定节点，不覆盖上游模块或线缆。负压、ESD、雷击、供电端过压、掉电倒灌、元件失效和绝缘均无此结论。</p>
+<p>对两路同时正向故障，保守电流上界取每路 <code>12/21780 + V5/326700 + 30 nA</code>。假设正向压降不超过 1 V，参考分压比用最坏公差，另计两路注入造成的参考抬升。4.5 V 供电时保护节点上界约 3.887 V，5.25 V 时约 4.332 V。共用参考意味着一条通道故障时另一条的比较门限可能随之抬高。</p>
+<p><a href="https://www.vishay.com/docs/81857/1n4148.pdf">1N4148 官方资料</a>的正向压降有特定电流和温度条件。此处 1 V 假设须另行验证。直流二极管数值模型为 27 °C、Is 4.35 nA、N 1.83、Rs 0.65 Ω 的示例，未用实际器件拟合。ngspice 对照 320 组双路工作点。另查单路及两路同时受扰的 2、10、50 µs 正脉冲，监视比较器实际输入端 OUT、保护节点与 ADC 端。此独立瞬态模型采用线性带宽近似，不包含压摆率，不能直接用它推断可检出的最短脉宽。</p>
+<h2>4　模块实际能否驱动</h2>
+<p><a href="https://wiki.dfrobot.com/sen0244">DFRobot 模块规格</a>给出 0–2.3 V 信号和 3–6 mA 模块工作电流，未列出模拟输出脚的灌、拉电流能力。F 模型正常稳态最大吸收约 15.10 µA，最大输出约 6.63 µA。与 E 版相比静态负载明显减小。瞬时电流仍取决于信号源阻、线缆电容和先前电压。线缆在 22 kΩ 电阻之前，不能用稳态数值约束线缆充放电冲击。未核实动态能力前保持软件仿真。</p>
+<p><a href="testing/fast/drive.py">离线负载核验工具</a>只能检查另行取得的稳态记录，不连接仪器。用 <code>python3 -B testing/fast/drive.py --header</code> 查看字段，用 <code>--file</code> 加本机文件路径检查。A、B 各含 low、mid、high 三点，对应空载电压 0–0.15、0.95–1.25、2.15–2.30 V。每行注明供电、空载电压、两个方向的负载电流绝对值（µA）、对应端电压和电压差不确定度（mV）。sink 表示电流流进模块，source 表示流出。</p>
+<p>筛查规则是模型覆盖要求，不是厂商额定值或实物试验指令。灌电流记录须覆盖 15.2–17 µA 内一个点，输出记录在空载电压除以 348.48 kΩ 与 8 µA 间，最低 0.01 µA。空载不超过 15 mV 并且无输出负载资料时可将该方向填为零电流及原电压，此时只核验灌电流。每个非零记录满足方向、测量不确定度及 1 kΩ 静态等效源阻预算。六个点不能确定全量程、稳定性和瞬态能力。未提供真实测量，当前只能验证工具能拒绝 13 个合成反例。</p>
+<h2>复核方法</h2>
+<p>从根目录运行。先按手册重建三份 HEX。需要本地 C++11 编译器、Python 3、Node.js、ngspice 及回归脚本列出的本地依赖。所有输入均为代码或合成记录。</p>
+<pre><code class="language-sh">sh tools/check.sh
+sh testing/check.sh
+sh tools/browser.sh
+</code></pre>
+<p><a href="testing/fast/review.json">原始设计复核指纹</a>用于发现文件偏离。完整扫描单独运行 <code>python3 -B testing/fast/pulse.py</code>。只复算静态模型及 ngspice 时运行 <code>python3 -B testing/fast/model.py --spice</code>。请在查明原因、重新审查并保留旧结果后才使用写入选项。</p>
+</section><section id="fastPCB"><h1>清流 W01 F 双路教学采集板</h1>
+<p><a href="electronics/fast/W01F_LCEDA_Std.zip">嘉立创标准版联合包</a> · <a href="electronics/fast/schematic.svg">原理图</a> · <a href="electronics/fast/pcb.svg">PCB 顶视图</a> · <a href="electronics/fast/assembly.svg">装配图</a> · <a href="electronics/fast/pins.csv">逐脚表</a> · <a href="electronics/fast/checks.json">检查结果</a></p>
+<p><strong>仅限清水与食盐水双杯扩散教学。</strong> 本板和所有接头只放在干区，使用单一 USB 电源。禁止接入人体、动物、血液、体液、医疗管路或临床设备。未制板、焊接、试装或实测。所有故障输入仅供软件仿真，禁止向实物注入异常电压、短接或带电换线。</p>
+<p><img src="electronics/fast/assembly.svg" alt="独立 F 板俯视、引线与装配方向"></p>
+<p>F 使用独立主板、<a href="#fastFW">F 版固件</a>和<a href="#fastBox">新机盒</a>。不接 D 版主机、E 转接板、旧偏置线或干测电位器。F 板 D1、D2 是二极管位号。Nano 的 D2、D3 为比较器输入，板载 L 灯使用 D13。旧版三灯接法会改变这些引脚的负载和用途。</p>
+<h2>两路信号的去向</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>通道 A</th>
+<th>通道 B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模块引线，从板右侧直焊孔组上方向下看</td>
+<td>W1 的 1 地、2 V_A、3 SIG_A</td>
+<td>W2 的 1 地、2 V_B、3 SIG_B</td>
+</tr>
+<tr>
+<td>供电支路</td>
+<td>V5 经 F1 到 V_A，C1 旁路到地</td>
+<td>V5 经 F2 到 V_B，C2 旁路到地</td>
+</tr>
+<tr>
+<td>输入限流</td>
+<td>SIG_A 经 R1 到 P_A</td>
+<td>SIG_B 经 R2 到 P_B</td>
+</tr>
+<tr>
+<td>切换偏置</td>
+<td>D5 经 R3 到 P_A</td>
+<td>D6 经 R4 到 P_B</td>
+</tr>
+<tr>
+<td>正向钳位</td>
+<td>D1 阳极接 P_A</td>
+<td>D2 阳极接 P_B</td>
+</tr>
+<tr>
+<td>跟随器</td>
+<td>U2 的 3 脚接 P_A，1、2 脚同接 OUT_A</td>
+<td>U2 的 5 脚接 P_B，6、7 脚同接 OUT_B</td>
+</tr>
+<tr>
+<td>数字化</td>
+<td>OUT_A 经 R7 到 A0</td>
+<td>OUT_B 经 R8 到 A1</td>
+</tr>
+<tr>
+<td>比较器</td>
+<td>U3 的 3 脚接 OUT_A，1 脚输出到 D2</td>
+<td>U3 的 5 脚接 OUT_B，7 脚输出到 D3</td>
+</tr>
+</tbody></table></div>
+<p><strong>方向。</strong> 板顶视图以 USB 朝左、W1 在右上为准。W1、W2 的三角指向第 1 孔，模块端的针序要按实物核对。两路共地，禁止并接 V_A 和 V_B。D1、D2 的阴极条带均朝右，对应 2 脚 K。U2 缺口朝右、1 脚右上。U3 的 1 脚在左上，按窄体 SOIC-8 转两排 2.54 mm 脚距、7.62 mm 行距的 <strong>1 对 1 直通小板</strong>设计。原厂 U3 是贴片件，必须另行核实载板逐脚映射、焊接方向与外形。芯片和排针的俯视、仰视图不能混用。核对 <a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf#page=11">U2 引脚表</a>、<a href="https://ww1.microchip.com/downloads/jp/DeviceDoc/jp540574.pdf#page=13">U3 引脚表</a>及 <a href="https://www.microchip.com/en-us/product/MCP6562">U3 推挽输出规格</a>。</p>
+<p><strong>公共电路。</strong> U2、U3 均由 8 脚接 V5，4 脚接地，C3、C4 分别旁路。V5 经 R5 到 CLAMP，再经 R6 接地。U3 的 2、6 脚及 D1、D2 阴极都接 CLAMP。R5 是 330 Ω，切勿和 330 kΩ 的 R3、R4 混用。位号 F1 指 A 路自恢复保险丝，串口记录中的 F1 指协议版本。所需芯片、插座、载板、引线和机装件见 <a href="docs/bom-f.csv">F 版物料表</a>及<a href="#fastParts">备料核对</a>。</p>
+<h2>设计能识别什么</h2>
+<ul>
+<li><strong>寄生通路。</strong> R1、R2 各 22 kΩ，R3、R4 各 330 kΩ。两相读数随信号源等效电阻而变化。稳态下忽略漏电和钳位时，两相差值近似等于驱动端电压变化乘以 <code>(22 kΩ + 源阻) / (352 kΩ + 源阻)</code>。若断线后的寄生网络恰好重现原信号源的电压和等效阻抗，两相仍无法辨认断线。</li>
+<li><strong>瞬时故障。</strong> U3 监测的是跟随器输出，越过共享参考时可经 Nano 外部中断标志留下事件。幅度不足、方向为负、时间过短、线路充放电、器件延迟和事件合并都可能漏报。标志不能还原峰值和脉宽。</li>
+<li><strong>正向限流与钳位。</strong> 上电稳态、二极管未导通、忽略输入偏置电流时，公共参考约为 V5 的 470/800。输入过高时，22 kΩ 电阻限流，1N4148 可将电流引至该分压点。节点电压随总注入电流升高，改变两路比较门限。这个网络没有负压、电源线过压、断电反灌、浪涌、静电放电或医疗隔离的验证结论。F1、F2 为供电支路热保护，有延迟。</li>
+<li><strong>驱动负载。</strong> 跟随器承担 ADC 和比较器负载，模块仍需承受切换偏置造成的双向电流。不能从板卡总耗电推断模拟输出能力。<a href="https://wiki.dfrobot.com/sen0244">模块规格</a>未给出该项额定值。应保留无实物仿真状态，直至核实负载误差、瞬态、电缆电容和高阻节点污染漏电等因素。</li>
+</ul>
+<p><a href="testing/fast/dc.json">直流端点记录</a>与<a href="testing/fast/pulse.json">脉冲回放数据</a>均为模型结果。检查发现越界不能据此唯一定位断点，读数未越界也不能证明接线完好。</p>
+<h2>工程复核记录</h2>
+<p>F 板 104 × 72 × 1.6 mm，顶视左上为原点，X 向右，Y 向下。四个 Ø3.6 mm 安装孔中心位于 X 为 5、99，Y 为 5、67 的四处交点。W1、W2 的 Ø1.2 mm 成品孔位于 X 为 97 的线上，每组脚距 5 mm。两层走线中电源与地线宽 0.64 mm，其余为 0.38 mm。过孔铜环外径 1.20 mm，孔径 0.50 mm。尺寸表和净距均为设计名义值，未扣除加工、焊接或装配偏差。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>复核项目</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>标准版联合包回读</td>
+<td>21 个位号，84 个通孔焊盘，21 个未接脚，17 个网络，139 段走线，5 个跨层过孔</td>
+</tr>
+<tr>
+<td>标准版图元净距</td>
+<td>异网最小 0.36 mm，铜至板边 4.18 mm，铜至居中 Ø6.5 mm 垫片投影约 3.60 mm，丝印至焊盘约 0.415 mm</td>
+</tr>
+<tr>
+<td>内存故障注入</td>
+<td>37 个反例均按预期原因拒绝。包含两图和 CSV 同错、二极管与比较器错接、断线、跨网、过孔丢失、线宽、孔位和丝印问题</td>
+</tr>
+<tr>
+<td>专业版 PCB_W01F</td>
+<td>V4.1.140 全离线默认 DRC 检查 126 项，未发现问题</td>
+</tr>
+<tr>
+<td>专业版 Sheet_1.SCH_W01F</td>
+<td>设计规则完成日志的致命错误、错误、警告、信息均为 0</td>
+</tr>
+</tbody></table></div>
+<p>专业版中用“文件 → 导入 → 嘉立创EDA（标准版）”选择本目录联合包。使用系统主题和“导入文档”，关闭自动关联封装及 3D 模型，另建本地工程。此次在 PCB 中执行“从原理图导入变更”后按动作分组，差异仅有 21 个元件的通道 ID。未勾选“包含设计规则”和“同时更新导线的网络”，只同步上述属性并保存。再分别打开 PCB、原理图执行“设计 → 检查DRC”。如果重建时出现其他差异，需要逐项核对，不能直接应用。专业版工程数据库只在本地保留。</p>
+<p>本地重建与核验在项目根目录运行，使用普通 Python 3。前两条命令只核对文件，不连接实物。</p>
+<pre><code class="language-sh">python3 -B electronics/fast/generate.py --check
+python3 -B electronics/fast/check.py
+</code></pre>
+<p>编辑 <a href="electronics/fast/generate.py">generate.py</a> 后，去掉 <code>--check</code> 会覆盖标准版两份 JSON、ZIP、逐脚表及三张 SVG。独立检查程序使用本项目的<a href="electronics/verify.py">公共连通性回读代码</a>。确认新的工程约束、外壳、物料、模型与检查结果后，才能用 <code>python3 -B electronics/fast/check.py --report</code> 写入新的检查记录。此命令不会执行专业版检查。专业版记录仅适用于已复核的本次联合包，不代表制板或使用许可。</p>
+</section><section id="fastFW"><h1>W01 F1 双相采集与离线核验</h1>
+<p><strong>仅限常压双杯清水与食盐水教学建模。</strong> 未在实物上验证。禁止接入人体、动物、体液、医疗管路或临床设备，禁止向实物端子注入过压、用短接模拟故障或带电换线。</p>
+<p><a href="firmware/fast/fast.cpp">采集程序</a> · <a href="firmware/fast/Capture.h">判据和串口编码</a> · <a href="testing/fast/receive.py">接收器</a> · <a href="testing/fast/avr/simulated_f.csv">模拟记录</a> · <a href="testing/fast/avr/timing.json">时序与故障注入</a></p>
+<p>此程序只对应独立 F 板的经典 Nano、ATmega328P、16 MHz、5 V 逻辑。D、E 与 F 的硬件接法、门限、数据格式均不兼容。F 使用独立的裸机入口，不与 Arduino 核心链接。F1 是固件声明，无法确认实际板型。</p>
+<h2>两条观察路径</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>引脚</th>
+<th>用途</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D5 / D6</td>
+<td>分别经 330 kΩ 激励 A、B，同步先高后低，每相 500 µs</td>
+<td>每对比较同路高相与低相 ADC 读数</td>
+</tr>
+<tr>
+<td>A0 / A1</td>
+<td>两路跟随器输出分别经串联电阻送入 ADC</td>
+<td>任一相 ≥580，或配对差值 ≤25 或 ≥120，标记该组</td>
+</tr>
+<tr>
+<td>D2 / INT0、D3 / INT1</td>
+<td>两路比较器输出，高有效</td>
+<td>读取上升沿标志和当前高电平，任一成立即记录</td>
+</tr>
+<tr>
+<td>D13</td>
+<td>Nano 自带的 L 灯，按高电平点亮假设</td>
+<td>采样越界、比较器命中、时序或队列丢组时保持约 1 s，重复触发重新计时</td>
+</tr>
+<tr>
+<td>D1 / TX</td>
+<td>38400 8N1，单向输出</td>
+<td>仅发送统计与状态，无命令接收功能</td>
+</tr>
+</tbody></table></div>
+<p>每相只采一次 A0 和一次 A1。组内先取同路高、低样本的差，后求最小值、最大值。即使均值接近正常，单个越界样本仍可触发。源信号在两相间快速变化也会改变差值，可能引起误报。相似读数或无提示不能证明线路完整。</p>
+<p><strong>比较器只记录出现过的事件。</strong> 固件将 EICRA 设为双上升沿，保持 EIMSK 为零，避免噪声引起连续中断。读取 EIFR 后仅对已读到的位写 1 清除，同时读取 PIND 的当前电平。比较器脉冲可以在两次 ADC 采样之间留下标志。连续高电平会跨组重复报告，多次同路边沿可能合并。事件归入读取标志的组，发生在组末的事件可能进入下一组。上电、复位、初始化完成前的脉冲无保证。寄存器定义见 <a href="https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf#page=54">Microchip ATmega328P 数据表外部中断章节</a>。</p>
+<h2>时序边界</h2>
+<p>Timer1 以 4 µs 为一计数，按绝对时刻交替安排每相的激励边沿和 +196 µs 的采样中断。ADC 使用 AVcc 参考和 128 分频，启动时单独丢弃一次预热转换。实际编译产物的 AVR8js 轨迹如下，转换起点按本相激励的实际边沿计算。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>事件</th>
+<th align="right">16 MHz 周期数</th>
+<th align="right">模拟时间</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>相邻边沿间隔</td>
+<td align="right">7996–8004</td>
+<td align="right">499.75–500.25 µs</td>
+</tr>
+<tr>
+<td>A0 转换开始</td>
+<td align="right">3152–3157</td>
+<td align="right">197.0000–197.3125 µs</td>
+</tr>
+<tr>
+<td>A1 转换开始</td>
+<td align="right">4868–4873</td>
+<td align="right">304.2500–304.5625 µs</td>
+</tr>
+<tr>
+<td>同一路相邻转换开始间隔</td>
+<td align="right">7999–8001</td>
+<td align="right">499.9375–500.0625 µs</td>
+</tr>
+</tbody></table></div>
+<p>上述是模拟 CPU 的转换启动时刻。芯片采样保持时刻、通道切换残留、晶振误差、模拟链带宽、比较器延迟和数字输入最小有效脉宽仍需实测。ADC 先后依次读两路，两路不同时采样。</p>
+<ul>
+<li>进入边沿或采样处理时，比定时点晚超过 4 个计数即丢组。ADC 启动时仍忙、等待转换达到 33 个计数仍忙、结果不合法、两次转换完成时相对预定边沿已超过 114 个计数，也丢组。下一组仍对齐原来的网格，若剩余不足 25 个计数则再跳过一组，避免压缩补采。</li>
+<li>定时差采用 16 位模减法，要求实际延迟小于 Timer1 一次回卷周期 262.144 ms。整机停摆、时钟异常或超过这个时间的阻塞可能不可见。没有独立看门狗、硬件停机或非易失日志。</li>
+<li>中断将一整组交给单槽队列，主循环独立格式化和发送。若队列仍占用，保留旧组、丢弃新组。比较器事件位和丢组位会累计到下一次成功入队。丢失期的 ADC 统计、低四位不跨组转存。未成功发出的最后一组、断电前残留信息、USB 桥和电脑端的丢失无法由本机保证送达。</li>
+</ul>
+<h2>F1 文件格式</h2>
+<p>每 40 对形成一组，标称 40 ms。每个样本是 0–1023 的 ADC 计数。每次启动发出一个表头，接收时新表头另开一段。</p>
+<pre><code class="language-text">profile,seq,ms,ha,la,pa,dna,dxa,hb,lb,pb,dnb,dxb,flags,crc16
+F1,1,40,286,222,286,64,64,458,394,458,64,64,64,239B
+</code></pre>
+<p>示例来自模拟串流，ADC 各项未越界，A 比较器事件位置 1。正文为 ASCII，每行以 CRLF 结尾，预留上界为 89 字节，包含行结束符。数字不加前导零、加号或空格，允许负的差值，不允许负零。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>profile</td>
+<td>固定为 F1</td>
+</tr>
+<tr>
+<td>seq、ms</td>
+<td>无符号 32 位。首组序号 0，丢组仍占用序号。逻辑时标 ms 为 seq × 40 对 2³² 取余，无法反映真实停顿或电脑收包时间</td>
+</tr>
+<tr>
+<td>ha、la、hb、lb</td>
+<td>A、B 各自的高、低相均值，以总和加 20 后整除 40</td>
+</tr>
+<tr>
+<td>pa、pb</td>
+<td>对应通道 80 个读数中的最大值</td>
+</tr>
+<tr>
+<td>dna、dxa、dnb、dxb</td>
+<td>各通道 40 个高相减低相差值的最小值和最大值，范围 −1023 至 1023</td>
+</tr>
+<tr>
+<td>flags</td>
+<td>0–255。位值 1、2、4、8 分别为 A 高值、A 差值异常、B 高值、B 差值异常。16 为时序丢组，32 为发送队列丢组，64、128 为 A、B 比较器事件</td>
+</tr>
+<tr>
+<td>crc16</td>
+<td>CRC-16/IBM-3740，大写四位十六进制。多项式 0x1021，初值 0xFFFF，不反射，末异或 0。覆盖 F1 首字节至 flags 末位，排除其后的逗号和行结束符</td>
+</tr>
+</tbody></table></div>
+<h2>本地复核</h2>
+<p>在项目根目录运行。首两项不需要 HEX。构建需要本机 AVR GCC 与 avr-libc，已用 7.3.0-atmel3.6.1-arduino7 工具链复核。脚本只编译，均不下载、烧录或扫描串口。</p>
+<pre><code class="language-sh">sh firmware/fast/test.sh
+python3 -B testing/fast/receive.py --self-test
+sh firmware/fast/build.sh &quot;$AVR_ROOT&quot;
+node testing/fast/avr/run.cjs
+</code></pre>
+<p>构建会更新 <code>firmware/build/W01F.hex</code> 和 <code>W01F.size.txt</code>。本版应用使用 2992 字节 Flash、180 字节静态 SRAM，未计栈空间。不同编译器或选项会改变 HEX、指令数和时序。模拟器默认核对已有 CSV 和 JSON，仅在重新评审后使用 <code>--report</code> 重建两份记录。</p>
+<p><a href="testing/fast/avr/run.cjs">模拟器</a>运行实际 HEX，输入合成 ADC 码、数字比较器信号和故障。主轨迹为 41 组、6560 次保留转换。内置 AVR8js 0.21.2 在 EIMSK 关闭时不会设置上升沿标志。测试保留原模拟器作为对照，另在脚本中仅对受屏蔽的输入上升沿置位相应 EIFR，不更改模拟器源文件。裸模型漏掉的 2 µs 数字输入脉冲在补充模型中得到记录。两个相邻脉冲能合并，持续高电平在两种模型中都能跨组记录。模拟还检查了清除 A 标志时 B 新事件能否保留、转换延迟、中断延迟、串口拥塞及跨丢组保留标志。<strong>这一对照不能证明实际前端或芯片能识别 2 µs 的源端故障。</strong></p>
+<h3>检查现有 CSV</h3>
+<pre><code class="language-sh">python3 -B testing/fast/receive.py testing/fast/avr/simulated_f.csv
+python3 -B testing/fast/receive.py - &lt; testing/fast/avr/simulated_f.csv
+</code></pre>
+<p>接收器只读普通文件或标准输入。有效行逐条以 JSON 写到标准输出。拒收、断点、异常和最终计数写到标准错误。每行检查 CRC、数值范围和编码，还会核对两个均值、峰值、两个差值极限能否由同一组 40 对读数产生。它允许 LF 和最后一行内容完整但无换行的文件。表头前的数据、坏行、重复和倒序会拒收。前一帧到下一帧的序号差按 2³² 取模，范围 1 至 2³¹−1 视为前进。跳号、段首非零和丢组位会标注缺口。下一条有效记录不会替坏行恢复连续性。</p>
+<p>收齐且连续时退出码为 0，即使存在已记录的高值或比较器提示。存在拒收或缺口时退出码为 1。离线文件不反映串口无数据的时长，也不能确认最后是否还有未收到的组。CRC 只检查传输一致性，不能确认来源或识别全部数据错误。</p>
+</section><section id="fastBox"><h1>W01 F 独立采集盒</h1>
+<p><a href="mechanical/fast/assembly.svg">实寸装配图与盖面纸标</a> · <a href="mechanical/fast/fast_case.stl">底盒 STL</a> · <a href="mechanical/fast/fast_lid.stl">面盖 STL</a> · <a href="mechanical/fast/validation.json">机械回读</a> · <a href="electronics/fast/pins.csv">逐脚表</a> · <a href="#fastParts">F 版备料</a></p>
+<p>仅供清水与食盐水双杯扩散教学。F 板单独使用。D 主机和 E 转接板不装入此盒。<strong>没有防水、医疗隔离或经验证的抗拉能力。禁止接入人体、动物、血液、体液、医疗管路或临床设备。</strong> 未打印、焊接、试装或通电验证。电子件、USB 口和接头全部留在干燥平面，远离杯子。装拆前断开 USB。</p>
+<p><img src="mechanical/fast/assembly.svg" alt="F 板俯视、盖面与走线剖面"></p>
+<h2>尺寸与打印</h2>
+<p>坐标单位为 mm。顶视盒体左上角为原点，X 向右，Y 向下，Z 从底面向上。A4 图按原始比例打印，先核对 50 mm 标尺。两份 STL 均已摆成平面向下。底盒和侧台为一体件，面盖外面向下打印，侧舌立起。主体外角 R6，壁厚、底厚及盖厚均为 2.4。以下是名义尺寸。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>部位</th>
+<th>尺寸</th>
+<th>首件要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>底盒</td>
+<td>128 × 98 × 36.4，实体 72.61 cm³</td>
+<td>主体宽 116，两个右侧过线台各向外伸出 12</td>
+</tr>
+<tr>
+<td>面盖</td>
+<td>116 × 98 × 13.4，实体 26.78 cm³</td>
+<td>含两片下伸 11 的侧舌。合盖总高 38.8，未计螺钉头、线束和扎带扣</td>
+</tr>
+<tr>
+<td>F 板</td>
+<td>104 × 72 × 1.6，左上角 (6, 13)</td>
+<td>柱顶 Z 10.4，板顶 Z 12，板顶至盖底 24.4</td>
+</tr>
+<tr>
+<td>板孔</td>
+<td>X 为 11、105，Y 为 18、80，四孔 Ø3.6</td>
+<td>Ø7.6 板柱。取 Ø6.5 绝缘垫片，居中后与最近焊盘间隔约 3.60</td>
+</tr>
+<tr>
+<td>盖孔</td>
+<td>(16, 7)、(101, 7)、(12, 91)、(104, 91)</td>
+<td>四孔 Ø4，Ø8 盖柱。上盖旋转 180° 后孔位不匹配</td>
+</tr>
+<tr>
+<td>视槽</td>
+<td>三条 37.6 × 3.6，中心 Y 43、49、55</td>
+<td>板载灯位置随 Nano 型号不同，合盖可能遮挡。先核实灯位，判断依据以串口记录为准</td>
+</tr>
+<tr>
+<td>USB</td>
+<td>左侧 Y 35–63，Z 12–36.4</td>
+<td>28 × 24.4 开口，复核包胶宽、高、伸入深度和插拔空间</td>
+</tr>
+<tr>
+<td>出线</td>
+<td>右侧 Y 22–40 和 58–76，台面 Z 19.4</td>
+<td>净口 18 × 6，舌端与窗口各相隔 0.9。台外沿 R2.4，穿带净孔 4.8 × 3，斜顶 45°</td>
+</tr>
+</tbody></table></div>
+<p>先用小样验证收缩、斜顶、孔底余量和螺纹强度。八处底孔设计 Ø2.5，限深攻 M3 × 0.5 内螺纹，清屑后再装板。用 8 颗 M3 × 8 盘头螺钉，头径 ≤6.5。板上加 4 片厚 0.5 的绝缘垫片，螺钉入柱 5.9，至盲孔底约 2.1。面盖入柱 5.6。实际螺纹长度和热塑材料强度需要试件验证。勿靠紧固件强压装配。</p>
+<h2>断电试配顺序</h2>
+<ol>
+<li>先在盒外核对 U1 针序、U2 缺口和 U3 小板。U1 使用两条直排母，USB 朝左。Nano 与座子组合高度按 ≤21 试算。U3 需一对一直通载板，居中包络 ≤14 × 15，高 ≤14。其余板上元件高度按 ≤14。实际选件存在偏心、引线成形和尺寸变化，先查 <a href="#fastParts">F 器件要求</a>。</li>
+<li>W1 接 A，W2 接 B。每路由上至下 G、+、SIG。用逐脚表逐根核对，裸导体穿过 Ø1.2 孔，绝缘层留在上方。焊尾低于板底按 ≤2.5 估计，距内底约 5.5。确认无桥接、散丝或压线，再将线路板与线束从上方落入。</li>
+<li>线径按绝缘外径 ≤2 试算。板顶先垂直走 2.4，再以中心线半径 6 转向右，水平段中心高 20.4。每路三根线平放在过线台，外线到台侧各留 3。装配量规另向上错开 0.5，检查有调整空间。按实际线材弯曲半径和剥线长度复核，勿在焊点折弯。</li>
+<li>每束用一条宽 2.5、厚 ≤1.2 的尼龙扎带。只围住绝缘外皮，扣头留在外侧，保留松弛段。查侧舌、三道视槽和四角螺钉的方向。面盖合拢后不应夹线、翘起或压住器件。纸标只能放在右侧连续平面上，勿挡视槽和紧固孔。</li>
+</ol>
+<h2>数字检查与边界</h2>
+<p>项目根目录运行 <code>python3 -B mechanical/fast/casework.py</code>，用标准库及仓库内几何工具在临时目录重建并逐字节比对。仅在有意修改设计、独立核对后，使用 <code>python3 -B mechanical/fast/casework.py --write</code> 覆盖两个 STL、装配图与回读结果。</p>
+<ul>
+<li>从 PCB 的嘉立创 JSON 重读板框、4 个安装孔、84 个焊盘、过孔和走线，和手动给定的安装基准交叉检查。19 个元件用矩形本体包络，另有 2 组直焊孔。板柱与最近铜面名义间隔约 3.05。最接近的两个本体为 U2 和 C3，间隔 1.255。C3 到 R5 第 1 脚焊盘约 0.778。均未扣制造公差。</li>
+<li>回读导出的三角面，核查封闭连通性、方向、自交、贯穿孔数、体积和外廓。恢复两件装配姿态，用截线核对槽口、孔、舌和过线台，用三角面的保守包围盒检查六根引线、两条扎带以及 USB 外壳量规。USB 量规宽 22、高 17，外壳内检查只到 X 6，未建模插头与 Nano 的配合。</li>
+<li>20 项负例包含六根线各上、下偏移一次，两条扎带各压入槽底，USB 向四边偏移，反装上盖和把 U3 换成宽 18 的居中载板。最后一项会碰到 C4。检查不能替代首件，尚未验证材料收缩、应力、焊点拉力、线缆回弹、插头匹配及真实灯位。</li>
+</ul>
+</section><section id="fastParts"><h1>W01 F 备料与选件</h1>
+<p><a href="docs/bom-f.csv">40 项物料表</a> · <a href="docs/cost-f.html">本地预算与备料</a> · <a href="electronics/fast/pins.csv">F 板逐脚表</a> · <a href="#fastBox">机盒与装配</a> · <a href="mechanical/fast/assembly.svg">实寸装配图</a></p>
+<p>F 是独立的清水、食盐水双杯教学采集配置。清单含 F 板和新机盒，不叠加 D 主板、E 转接板、旧主盒、旧偏置接头或电位器套件。<strong>未采购、生产或验证实物。禁止接入人体、动物、血液、体液、医疗管路或诊疗设备。</strong> 全部电子件保持干燥，禁止实物短路、注入过压或带电换线。</p>
+<h2>按用途备料</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>组合</th>
+<th>分项估算</th>
+<th align="right">合计</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无模块干测主机</td>
+<td>采集 ¥58.00，机装 ¥16.61</td>
+<td align="right">¥74.61</td>
+</tr>
+<tr>
+<td>双杯配置</td>
+<td>干测主机加模块、引线与水样用品 ¥188.46</td>
+<td align="right">¥263.07</td>
+</tr>
+<tr>
+<td>另配调理板辅助盒</td>
+<td>双杯配置加辅助盒及紧固件 ¥7.56</td>
+<td align="right">¥270.63</td>
+</tr>
+</tbody></table></div>
+<p>以上为单套规划估算，非询价。相同预算口径下比 D + E 双杯含辅助盒的 ¥276.03 少 ¥5.40。采购量、库存、运费、打样起订量、损耗、焊装人工和测试设备会改变实际成本。自备工具按零元列出。打印费按实体体积每 cm³ ¥0.15 逐件四舍五入。两套模块及探头合计假定 ¥160，占全套约 59%。模块自带线可满足要求时，可将对应引线单价改为零。</p>
+<p>沿用的打印件为<a href="mechanical/parts/cup_tray.stl">杯托</a>、可选<a href="mechanical/parts/aux_case.stl">辅助盒</a>和<a href="mechanical/parts/aux_lid.stl">辅助盒盖</a>。辅助盒仅容纳调理板，插头与走线需实物试配。杯托不接漏水，另备独立接水盘。新件见 <a href="mechanical/fast/fast_case.stl">F 底盒</a>及 <a href="mechanical/fast/fast_lid.stl">F 面盖</a>。</p>
+<h2>21 个位号的装配核对</h2>
+<p>以 F 主板顶视、USB 朝左、W1 在右上为准。板上 84 个镀通焊盘，另有 4 个 Ø3.6 mm 固定孔。每次装配先逐项核对 PCB、位号、封装、方向与连接。清单中厂牌、参考型号及立创编号用于检索，空白项尚未锁定，勿把通用封装名当成可直接下单的料号。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>位号</th>
+<th align="right">数量</th>
+<th>必须核实</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>U1</td>
+<td align="right">1</td>
+<td><a href="https://store.arduino.cc/products/arduino-nano">经典 Nano</a> 的 5 V、16 MHz ATmega328P 版本。两条 1×15 母座另列，行距 15.24、脚距 2.54 mm。USB 朝左，左上 D12，左下 D13。仅从本板 USB 供电</td>
+</tr>
+<tr>
+<td>U2</td>
+<td align="right">1</td>
+<td><a href="https://www.microchip.com/en-us/product/MCP6002">MCP6002-I/P</a> 双运放，直插 8 脚，缺口朝右，1 脚右上，8 脚右下。成品孔 Ø1.00 mm，勿把别的 SOIC 封装直接插入</td>
+</tr>
+<tr>
+<td>U3</td>
+<td align="right">1</td>
+<td><a href="https://www.microchip.com/en-us/product/MCP6562">MCP6562-E/SN</a> 双路推挽比较器，窄体 SOIC-8。另购一对一直通小板与两条 1×4 排针。F 板 U3 的 1 脚在左上，8 脚在右上</td>
+</tr>
+<tr>
+<td>F1、F2</td>
+<td align="right">2</td>
+<td><a href="https://www.bourns.com/docs/product-datasheets/mf-r.pdf">MF-R005-2</a> 正极支路热保护，额定条件下保持 50 mA，动作 100 mA。动作有延时，不能代替信号钳位</td>
+</tr>
+<tr>
+<td>C1 至 C4</td>
+<td align="right">4</td>
+<td>100 nF 无极性，C1、C2 在各模块供电支路，C3、C4 在有源器件侧。脚距 2.54，按本体 5.44 × 3.2 mm 复核</td>
+</tr>
+<tr>
+<td>R1、R2</td>
+<td align="right">2</td>
+<td>22 kΩ，信号输入串联</td>
+</tr>
+<tr>
+<td>R3、R4</td>
+<td align="right">2</td>
+<td>330 kΩ，诊断偏置</td>
+</tr>
+<tr>
+<td>R5、R6</td>
+<td align="right">各 1</td>
+<td>R5 用 <strong>330 Ω</strong> 接 V5，R6 用 <strong>470 Ω</strong> 接地，公共点为 CLAMP。尤其区分 330 Ω 和 330 kΩ</td>
+</tr>
+<tr>
+<td>R7、R8</td>
+<td align="right">2</td>
+<td>1 kΩ，缓冲输出到 ADC。全板 8 只电阻均按 ±1%、1/4 W、卧装脚距 10.16 mm</td>
+</tr>
+<tr>
+<td>D1、D2</td>
+<td align="right">2</td>
+<td><a href="https://www.vishay.com/docs/81857/1n4148.pdf">Vishay 1N4148</a> 轴向 DO-35。黑环阴极接第 2 脚 CLAMP，阳极接各路输入节点。仅正向钳位，不能据此推断电源线、断电反灌、负压或强瞬态均受保护</td>
+</tr>
+<tr>
+<td>W1、W2</td>
+<td align="right">2 组</td>
+<td>直焊散线，无板载插座。每组由上至下 G、+、SIG。只对接匹配的调理板，禁止直连裸探头。逐脚核对模块端插头，勿凭线色</td>
+</tr>
+</tbody></table></div>
+<h2>重点检查 U3 载板</h2>
+<ul>
+<li>U3 主板接口是排针，芯片本身为贴片。载板必须将 SOIC 的 1 至 8 脚分别直通主板的 1 至 8 脚。核对两个观察面的方向以及排针的焊接面，不能只看缺口。不上电时先验证空载板逐脚导通且相邻脚无短接，检查焊接后的细间距引脚。</li>
+<li>载板以排针阵列中心为基准，向左右各不超过 7 mm，向上下各不超过 7.5 mm。两排行距 7.62、脚距 2.54 mm。安装后从主板表面到顶端不超过 14 mm，背面和主板之间保留绝缘间隙。偏心载板需要重新核算。居中宽 18 mm 的载板已在模型中与 C4 发生干涉。</li>
+<li>方针边长若为 0.64 mm，名义对角约 0.905 mm，放入 Ø1.05 mm 孔的单边余量只有约 0.072 mm。按 <a href="https://onlinedocs.microchip.com/oxy/GUID-EE295466-B7D6-458A-9AEB-0980CBA88393-en-US-2/GUID-6590621B-58BB-447D-988E-ACCD4E51C8A6-high.pdf">Microchip 8 脚 PDIP 封装图</a>，U2 下引线宽厚上限试算对角约 0.677 mm。以上未扣电镀、倾斜、孔位、翘曲和排针公差。先测量和试插，不能硬压。</li>
+</ul>
+<h2>采购前尚需实测</h2>
+<p><a href="https://wiki.dfrobot.com/sen0244">DFRobot SEN0244 规格</a>列出 0–2.3 V 输出和模块工作电流，未说明信号脚在两个方向可承受的负载。必须逐个确认输出误差、偏置切换后稳定时间和接线寄生影响。确认前保留在无模块仿真阶段。实际输出能力不应从模块总耗电推算。任何故障输入都只在软件中合成。</p>
+</section><section id="eda"><h1>嘉立创 EDA · W01 Rev D 设计记录</h1>
 <p><strong>当前水样附件。</strong> D 主板不动，另加 <a href="#adapter">E 双路转接板</a>及 W01E 固件。两套嘉立创工程分开导入。本页以下关于 100 kΩ 水样线及旧主板图上的同类注释仅供旧版对照，E 板用 10 kΩ。主板检查结论不涵盖 E。</p>
 <p><strong><a href="electronics/W01_LCEDA_Std.zip">下载标准版联合包</a></strong>，可在嘉立创 EDA 专业版全离线模式导入。源码包只含标准版工程与重建工具。只用于两路共地电压采集，禁止接入患者、血液、医疗管路或医疗设备。没有下单，没有打板。</p>
 <h2>版次和检查记录</h2>

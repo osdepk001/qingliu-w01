@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>清流 W01 D 主板与 E 水样附件 · 双杯扩散教学台架</title>
+<title>清流 W01 F 与历史 D/E 方案 · 双杯扩散教学台架</title>
 <style>
 :root{color-scheme:light;--ink:#152f39;--muted:#4d6770;--line:#d6e4e5;--a:#006f65;--b:#535dcc;--focus:#197bdd}
 *{box-sizing:border-box}
@@ -164,7 +164,7 @@ footer .i{width:15px}
         <rect width="36" height="36" rx="11" fill="#006e66"/>
         <g fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round"><path d="M7 18C14 9 19 27 29 16M8 24C15 15 20 33 28 22"/><path d="M10 12C14 7 19 15 23 14" stroke="#9dead3"/></g><circle cx="27" cy="10" r="2" fill="#9dead3"/>
       </svg>
-      清流 <small>W01</small><b>D + E</b>
+      清流 <small>W01</small><b>F</b>
     </div>
     <div class="tools">
       <a class="nav" href="testing/water/index.html">故障回放</a>
@@ -176,6 +176,10 @@ footer .i{width:15px}
   </nav>
 </header>
 <main>
+  <div class="wrap" style="padding-block:16px;display:flex;gap:12px 22px;flex-wrap:wrap;font-size:14px"><strong>当前方案 · F 独立采集板</strong>
+      <a href="electronics/fast/assembly.svg">装配图</a><a href="electronics/fast/W01F_LCEDA_Std.zip">嘉立创联合包</a>
+      <a href="mechanical/fast/assembly.svg">F 机盒</a><a href="guide.html#fastFW">F 固件</a><a href="guide.html#fast">验证边界</a>
+      <span>仅使用 F1 文件。下方 D/E 图纸用于历史对照。</span></div>
   <section class="hero">
     <div class="intro wrap">
       <div class="copy">
@@ -183,8 +187,10 @@ footer .i{width:15px}
         <h1>用两杯水，观察<br><span>盐分如何穿过薄膜</span></h1>
         <p class="lead">试验袋装食盐水，对照袋装清水。两只杯子各放一支探头，记录袋外水样的原始 ADC 计数，比较两条曲线随时间的变化。</p>
         <div class="actions">
-          <a class="button primary" href="dashboard/index.html"><svg class="i"><use href="#plot"/></svg>查看合成演示</a>
-          <a class="button" href="mechanical/viewer.html"><svg class="i"><use href="#box"/></svg>旋转三维模型</a>
+          <a class="button primary" href="testing/fast/index.html"><svg class="i"><use href="#plot"/></svg>F 版故障仿真</a>
+          <a class="button" href="docs/cost-f.html">F 版物料与预算</a>
+          <a class="button" href="dashboard/index.html">D/E 观察台</a>
+          <a class="button" href="mechanical/viewer.html"><svg class="i"><use href="#box"/></svg>D 版三维模型</a>
         </div>
         <p class="limit"><svg class="i"><use href="#warn"/></svg><span><strong>非医疗用途。</strong>仅限清水和食盐水教学，禁止接入人体、血液或医疗管路。</span></p>
       </div>
@@ -302,7 +308,7 @@ footer .i{width:15px}
       </div>
     </section>
     <footer>
-      <span>清流 W01 D 主板与 E 水样附件 · 可离线使用，不自动上传数据。手册中的外部参考资料需联网查阅。</span>
+      <span>清流 W01 F 与历史 D/E 方案 · 可离线使用，不自动上传数据。手册中的外部参考资料需联网查阅。</span>
       <a href="#top">回到顶部<svg class="i"><use href="#up"/></svg></a>
     </footer>
   </div>

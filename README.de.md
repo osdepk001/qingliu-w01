@@ -1,18 +1,28 @@
-# Qingliu W01 D + E · Digitaler Prototyp für einen Diffusionsversuch mit zwei Bechern
+# Qingliu W01 F · Digitaler Prototyp für einen Diffusionsversuch mit zwei Bechern
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Deutsch** · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
 *Die Offline-Oberfläche, das Handbuch und die Begleitdokumentation sind auf vereinfachtem Chinesisch verfügbar.*
 
-Laden Sie den Quellcode herunter, entpacken Sie das Archiv und öffnen Sie die Datei `index.html` im Stammverzeichnis mit einem Browser. Wenn Sie den Quellcode online durchsehen, können Sie direkt den [Bestückungsplan](electronics/assembly.svg), die [Erläuterungen zur Simulation](testing/README.md) und die [Stückliste](docs/bom.csv) aufrufen.
+> **W01 darf weder zur Hämodialyse noch zur Diagnostik oder Behandlung eingesetzt werden. Der Anschluss an Menschen, Tiere, Blut, Körperflüssigkeiten, medizinische Schlauchsysteme oder klinische Geräte ist verboten.** Diese Version hat keinen Blutkreislauf, keine Aktoren für eine Behandlung, keine medizinische Schutzisolierung und keinen Schutz gegen Wasser. Es liegt ausschließlich ein digitaler Prototyp vor. Es wurden keine Teile beschafft, keine Muster gefertigt, keine Firmware auf ein Gerät übertragen und keine Teile gedruckt oder probeweise montiert. Messungen an realer Hardware stehen aus. Die [weiterführenden Forschungsansätze](docs/roadmap.md) erläutern die Einsatzgrenzen und enthalten Vorschläge zur Zusammenarbeit mit Einrichtungen.
 
-**[Lokale Projektstartseite öffnen](index.html)** · [3D-Montageansicht](mechanical/viewer.html) · [Offline-Messanzeige](dashboard/index.html) · [Material und Budget](docs/cost.html) · [Handbuch](guide.html)
+**Aktueller Entwurf · Eigenständige Platine F.** Entpacken Sie den Quellcode und öffnen Sie die F-Simulation im Browser. F verwendet die eigene Firmware `W01F.hex` und das Datenformat `F1`. Halten Sie Platinen, Verdrahtung, Firmware und Aufzeichnungen von F und D/E getrennt. Alle Ergebnisse stammen aus digitalen Simulationen. Es wurde keine Hardware gebaut oder erprobt.
+
+[F-Simulation](testing/fast/index.html) · [Schaltplan und PCB](electronics/fast/W01F_LCEDA_Std.zip) · [Gehäusemontage](mechanical/fast/assembly.svg) · [Stückliste mit 40 Positionen](docs/bom-f.csv) · [Kosten anpassen](docs/cost-f.html) · [Prüfbedingungen und Grenzen](testing/fast/README.md)
+
+**Leitungsbruch und kurze Impulse.** Durch Umschalten der Vorspannung erkannte das Modell einen Leitungsbruch trotz eines parasitären Pfads von 68 kΩ. Ein Pfad von 10 kΩ kann den Fehler weiterhin verdecken. Bei allen 1.000 untersuchten Startzeitpunkten erkannte der Komparator einen 20 µs langen Impuls auf Versorgungsspannung. Kurze Unterbrechungen und andere Störungen können unbemerkt bleiben.
+
+**Eingangsschaltung.** Vorwiderstand und Diode begrenzen den Strom und die positive Eingangsspannung unter den simulierten Bedingungen. Andere Überspannungen können ungeschützt bleiben. Ein Puffer entlastet den Modulausgang. Wie viel Strom dieser liefern und aufnehmen kann, muss noch gemessen werden. U3 verwendet den Microchip `MCP6562-E/SN` im schmalen SOIC-8-Gehäuse auf einer eigenen Adapterplatine, die jeden Pin direkt mit dem gleich nummerierten DIP-8-Anschluss verbindet.
+
+**Kostenschätzung.** 74,61 CNY für das Gerät ohne Module zum Trockentest, 263,07 CNY für den Versuch mit zwei Bechern oder 270,63 CNY mit optionalem Zusatzgehäuse. Lieferantenangebote liegen noch nicht vor.
 
 Langfristiges Ziel des Projekts ist es, die Kosten der Dialyseversorgung zu senken. Dazu verfolgen wir zwei voneinander unabhängig überprüfbare Ansätze. W01 veranschaulicht die Diffusion kleiner Ionen mit Wasser und Kochsalzlösung in offenen Bechern bei Umgebungsdruck. Damit lassen sich die zweikanalige Messwerterfassung und die lokale Aufzeichnung überprüfen. Ein separates [Werkzeug zum Kostenvergleich für Einrichtungen](docs/lifecycle.html) dient der Analyse von Beschaffung, Betrieb, Wartung, Verbrauchsmaterial und tatsächlicher Auslastung. Die Materialkosten des Versuchsaufbaus erlauben keinen Rückschluss auf den Preis medizinischer Leistungen.
 
-> **W01 darf weder zur Hämodialyse noch zur Diagnostik oder Behandlung eingesetzt werden. Der Anschluss an Menschen, Tiere, Blut, Körperflüssigkeiten, medizinische Schlauchsysteme oder klinische Geräte ist verboten.** Diese Version hat keinen Blutkreislauf, keine Aktoren für eine Behandlung, keine medizinische Schutzisolierung und keinen Schutz gegen Wasser. Es liegt ausschließlich ein digitaler Prototyp vor. Es wurden keine Teile beschafft, keine Muster gefertigt, keine Firmware auf ein Gerät übertragen und keine Teile gedruckt oder probeweise montiert. Messungen an realer Hardware stehen aus. Die [weiterführenden Forschungsansätze](docs/roadmap.md) erläutern die Einsatzgrenzen und enthalten Vorschläge zur Zusammenarbeit mit Einrichtungen.
+## Frühere Entwürfe · Hauptplatine D und Adapter E
 
-## Adapter E für die Hauptplatine D
+Laden Sie den Quellcode herunter, entpacken Sie das Archiv und öffnen Sie die Datei `index.html` im Stammverzeichnis mit einem Browser. Wenn Sie den Quellcode online durchsehen, können Sie direkt den [Bestückungsplan](electronics/assembly.svg), die [Erläuterungen zur Simulation](testing/README.md) und die [Stückliste](docs/bom.csv) aufrufen.
+
+**[Lokale Projektstartseite öffnen](index.html)** · [3D-Montageansicht](mechanical/viewer.html) · [Offline-Messanzeige](dashboard/index.html) · [Material und Budget](docs/cost.html) · [Handbuch](guide.html)
 
 [Simulation von E](testing/water/index.html) · [Schaltplan und Leiterplatte E](electronics/water/W01E_LCEDA_Std.zip) · [Verdrahtung und Prüfung der E-Platine](electronics/water/README.md) · [Bestückungsplan](electronics/water/assembly.svg) · [Gehäusezeichnung](mechanical/water/assembly.svg) · [Modell und Grenzen](testing/water/README.md) · [Simulierte CSV-Datei](testing/water/simulated_water.csv)
 
@@ -40,7 +50,7 @@ Das folgende Schaltbild der Messleitung und die Tabelle beziehen sich auf die fr
 
 Bei 10 Hz entsprechen 86.400 Gruppen etwa 2,4 Stunden. Die neuen Bohrungen sind 0,20 mm größer als für die vorgesehene Anschlussklemme empfohlen. Pass- und Lötversuche an realen Teilen stehen aus. Ob das Modul den erforderlichen Strom sowohl liefern als auch aufnehmen kann, ist noch ungeklärt.
 
-## Erste Schritte
+## Erste Schritte mit D und E
 
 1. Öffnen Sie [index.html](index.html) lokal im Browser. Sie benötigen weder Server noch Benutzerkonto oder Netzwerk. Sehen Sie sich die Demo mit synthetischen Daten an, drehen Sie das Modell oder passen Sie das Budget an. Prüfen Sie zuerst die Datenquelle in der Messanzeige. Synthetische Daten sind kein Nachweis für reale Messungen.
 2. Starten Sie 嘉立创 EDA (LCEDA Professional) im reinen Offline-Modus und importieren Sie das [gemeinsame Archiv für Schaltplan und Leiterplatte im Standardformat](electronics/W01_LCEDA_Std.zip). Die 126 Prüfungen der Leiterplatte in Version D ergaben im Editor keine Auffälligkeiten. Die Schaltplanprüfung meldete weder Fehler noch Warnungen. Die [Entwurfsdokumentation](electronics/README.md) beschreibt den Neuaufbau. Zur Ansicht können Sie [Schaltplan](electronics/schematic.svg), [Leiterplatte](electronics/pcb.svg) und [Bestückungsplan](electronics/assembly.svg) direkt öffnen.
@@ -49,7 +59,7 @@ Bei 10 Hz entsprechen 86.400 Gruppen etwa 2,4 Stunden. Die neuen Bohrungen sind 
 
 ## Prüfungen wiederholen
 
-Siehe [Zusammenfassung der Offline-Prüfungen](docs/validation.txt). Für die lokale Wiederholung ohne Netzwerk benötigen Sie Python ab 3.9, einen C++11-Compiler und Node.js ab 18. Das Prüfprogramm aktualisiert zwei JSON-Prüfberichte und öffnet keine serielle Schnittstelle. Beim erneuten Kompilieren werden beide HEX-Dateien und die Angaben zur Speicherbelegung aktualisiert.
+Siehe [Zusammenfassung der Offline-Prüfungen](docs/validation.txt). Für die lokale Wiederholung ohne Netzwerk benötigen Sie Python ab 3.9, einen C++11-Compiler und Node.js ab 18. Das Prüfprogramm aktualisiert zwei JSON-Prüfberichte und öffnet keine serielle Schnittstelle. `tools/build-local.sh` erzeugt `W01.hex`, `W01E.hex` und `W01F.hex` mit Angaben zur Speicherbelegung. Der vollständige Regressionstest benötigt alle drei HEX-Dateien.
 
 ```sh
 # Zuerst Quellcode, Entwurf, Mechanik, Stückliste und Benutzeroberfläche prüfen
@@ -62,7 +72,7 @@ sh testing/check.sh
 
 Das Quellcodepaket enthält weder einen Compiler noch den Arduino-Core oder eine fertig gelinkte HEX-Datei. Verwenden Sie zur Prüfung der Zielfirmware avr-gcc 7.3.0-atmel3.6.1-arduino7 und Arduino AVR Boards 1.8.8. Siehe [Firmware-Anleitung](firmware/README.md). Der vollständige Regressionstest überprüft die SHA-256-Prüfsummen der Build-Ergebnisse. Das statische HTML-Handbuch ist bereits erstellt. Nach Änderungen am Markdown können Sie es lokal mit Node.js und dem Paket marked durch Ausführen von `node tools/guide.cjs` aktualisieren.
 
-Führen Sie nach Änderungen an der Stückliste die beiden folgenden Befehle zur Neuerstellung und anschließend alle Prüfungen aus. Bei Änderungen an Bauteiltypen oder am Entwurf müssen Sie außerdem die unabhängig festgelegten Sollwerte aktualisieren, die Footprints erneut prüfen und die Prüfungen in der Professional-Version wiederholen. Die mitgelieferten [Dateiprüfsummen](electronics/review.json) dienen ausschließlich dazu, Abweichungen vom Original zu erkennen. Wenn Sie Entwurfsdateien ändern, meldet die aktuelle Prüfung diese Abweichungen absichtlich. Überschreiben Sie die Prüfsummen nicht einfach, um die technische Überprüfung zu umgehen.
+Erstellen Sie nach Änderungen an der F-Stückliste die Kostenseite mit `python3 -B docs/cost-f.py` neu. Führen Sie nach Änderungen an der Stückliste für D und E die beiden folgenden Befehle zur Neuerstellung und anschließend alle Prüfungen aus. Bei Änderungen an Bauteiltypen oder am Entwurf müssen Sie außerdem die unabhängig festgelegten Sollwerte aktualisieren, die Footprints erneut prüfen und die Prüfungen in der Professional-Version wiederholen. Die mitgelieferten [Dateiprüfsummen](electronics/review.json) dienen ausschließlich dazu, Abweichungen vom Original zu erkennen. Wenn Sie Entwurfsdateien ändern, meldet die aktuelle Prüfung diese Abweichungen absichtlich. Überschreiben Sie die Prüfsummen nicht einfach, um die technische Überprüfung zu umgehen.
 
 ```sh
 python3 -B tools/parts.py
@@ -73,9 +83,9 @@ Die optionalen Browser-Regressionstests setzen lokal installiertes Playwright un
 
 ## Quellcode und Daten
 
-Dieser Quellcodestand enthält die LCEDA-Standard-Projekte für D und E, bearbeitbare Modelle, Firmware-Quellcode, Tests und synthetische Daten. Von früheren Versionen sind nur die für den Bericht erforderlichen Vergleichsdaten enthalten. Die Projektdatenbank der Professional-Version, ursprüngliche Ausführungsprotokolle und von Nutzern erfasste Dateien sind nicht enthalten.
+Dieser Quellcodestand enthält die LCEDA-Standard-Projekte für D, E und F, bearbeitbare Modelle, Firmware-Quellcode, Tests und synthetische Daten. Von früheren Versionen sind nur die für den Bericht erforderlichen Vergleichsdaten enthalten. Die Projektdatenbank der Professional-Version, ursprüngliche Ausführungsprotokolle und von Nutzern erfasste Dateien sind nicht enthalten.
 
-Die Messanzeige kann offline verwendet werden. Geben Sie keine Patientendaten ein. Git ignoriert manuell exportierte Dateien nach dem Muster `W01-*.csv` sowie `local-data/` standardmäßig. Prüfen Sie vor dem Einchecken von Änderungen trotzdem alle neu hinzugefügten Dateien. Mit `python3 -B tools/pack.py` erstellen Sie anhand einer festen Dateiliste ein Quellcodepaket mit einer Liste der SHA-256-Prüfsummen.
+Die Messanzeige kann offline verwendet werden. Geben Sie keine Patientendaten ein. Git ignoriert manuell exportierte Dateien nach dem Muster `W01-*.csv` sowie `local-data/` standardmäßig. Prüfen Sie vor dem Einchecken von Änderungen trotzdem alle neu hinzugefügten Dateien. Mit `python3 -B tools/pack.py` erstellen Sie anhand einer festen Dateiliste das Quellcodepaket `W01_F_sources_local.zip` mit einer Liste der SHA-256-Prüfsummen.
 
 ## Lizenz
 

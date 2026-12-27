@@ -1,0 +1,4 @@
+   text	   data	    bss	    dec	    hex	filename
+   2820	    172	      8	   3000	    bb8	W01F.elf
+Application flash 2992 / 30720 bytes
+Static SRAM 180 / 2048 bytes (excludes stack and heap)

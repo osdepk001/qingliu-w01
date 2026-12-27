@@ -5,8 +5,8 @@ root=Path(__file__).resolve().parent.parent
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--portable', action='store_true', help='accepted for compatibility, always builds a source bundle')
 args=parser.parse_args()
-folder='W01_E/'
-bundle=root/'W01_E_sources_local.zip'
+folder='W01_F/'
+bundle=root/'W01_F_sources_local.zip'
 # Only these reviewed paths ship. Never include later CSV logs or project backups.
 paths="""
 .gitattributes
@@ -225,6 +225,54 @@ testing/water/simulated_water.csv
 testing/water/steps.json
 testing/water/vectors.json
 testing/water/verify.py
+docs/bom-f.csv
+docs/cost-f.cjs
+docs/cost-f.html
+docs/cost-f.py
+docs/fast-parts.md
+electronics/fast/README.md
+electronics/fast/W01F_LCEDA_Std.zip
+electronics/fast/assembly.svg
+electronics/fast/check.py
+electronics/fast/checks.json
+electronics/fast/eda/PCB_W01F.json
+electronics/fast/eda/SCH_W01F.json
+electronics/fast/generate.py
+electronics/fast/pcb.svg
+electronics/fast/pins.csv
+electronics/fast/schematic.svg
+firmware/build/W01F.size.txt
+firmware/fast/Capture.h
+firmware/fast/README.md
+firmware/fast/build.sh
+firmware/fast/fast.cpp
+firmware/fast/regression.cpp
+firmware/fast/test.sh
+mechanical/fast/README.md
+mechanical/fast/assembly.svg
+mechanical/fast/casework.py
+mechanical/fast/fast_case.stl
+mechanical/fast/fast_lid.stl
+mechanical/fast/validation.json
+testing/fast/README.md
+testing/fast/avr/run.cjs
+testing/fast/avr/simulated_f.csv
+testing/fast/avr/timing.json
+testing/fast/browser.cjs
+testing/fast/dc.json
+testing/fast/decoder-test.cjs
+testing/fast/decoder.js
+testing/fast/drive.py
+testing/fast/index.html
+testing/fast/model.py
+testing/fast/pulse.cpp
+testing/fast/pulse.json
+testing/fast/pulse.py
+testing/fast/receive.py
+testing/fast/report.py
+testing/fast/report.tpl
+testing/fast/review.json
+testing/fast/verify.py
 """.splitlines()
 items=[root/path for path in paths if path]
 executables={'firmware/build_avr.sh','firmware/test.sh','tools/build-local.sh','tools/check.sh'}
@@ -237,8 +285,12 @@ expected=dict(review['sha256'])
 for name,digest in json.loads((root/'testing/water/review.json').read_text())['sha256'].items():
     assert expected.get(name,digest)==digest
     expected[name]=digest
+for name,digest in json.loads((root/'testing/fast/review.json').read_text())['sha256'].items():
+    assert expected.get(name,digest)==digest
+    expected[name]=digest
 expected.pop('firmware/build/W01.hex')
 expected.pop('firmware/build/W01E.hex')
+expected.pop('firmware/build/W01F.hex')
 assert set(expected)<={p.relative_to(root).as_posix() for p in items}
 # Fixed metadata avoids disclosing local mtimes, and makes repeated builds comparable.
 # Validate before replacing a prior delivery. A failed build leaves that file intact.

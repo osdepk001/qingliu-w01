@@ -1,18 +1,28 @@
-# Qingliu W01 D + E · Maquette numérique pour une expérience pédagogique de diffusion dans deux béchers
+# Qingliu W01 F · Maquette numérique pour une expérience pédagogique de diffusion dans deux béchers
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · **Français** · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
 *L’interface hors ligne, le manuel et les documents complémentaires sont en chinois simplifié.*
 
-Téléchargez le code source, décompressez l’archive et ouvrez le fichier `index.html` à la racine du projet dans un navigateur. Si vous parcourez le dépôt en ligne, vous pouvez consulter directement le [plan d’implantation](electronics/assembly.svg), les [explications sur les simulations](testing/README.md) et la [nomenclature des composants](docs/bom.csv).
+> **W01 ne doit servir ni à l’hémodialyse, ni au diagnostic, ni au traitement. Il est interdit de le raccorder à une personne, à un animal, à un circuit médical ou à un équipement clinique, ou de le mettre en contact avec du sang ou des liquides biologiques.** Cette version ne comporte aucun circuit sanguin, aucun actionneur thérapeutique, aucune isolation électrique de qualité médicale et aucune protection contre l’eau. Seule la maquette numérique est terminée. Aucun composant n’a été acheté, aucun prototype n’a été fabriqué et aucun micrologiciel n’a été chargé sur une carte. Aucune pièce n’a été imprimée en 3D ou montée à blanc et aucun essai n’a été réalisé sur du matériel réel. Les [pistes de recherche](docs/roadmap.md) précisent les limites d’utilisation et les possibilités de collaboration avec des établissements.
 
-**[Ouvrir la page d’accueil locale](index.html)** · [Montage et démontage en 3D](mechanical/viewer.html) · [Tableau de bord hors ligne](dashboard/index.html) · [Matériel et budget](docs/cost.html) · [Manuel](guide.html)
+**Version actuelle · Carte F autonome.** Décompressez les sources et ouvrez la simulation F dans votre navigateur. F utilise son propre micrologiciel `W01F.hex` et le format de données `F1`. Gardez séparés les cartes, câblages, micrologiciels et enregistrements de F et des versions D et E. Tous les résultats proviennent de simulations numériques. Aucun prototype physique n’a été fabriqué ni testé.
+
+[Simulation F](testing/fast/index.html) · [Schéma et circuit imprimé](electronics/fast/W01F_LCEDA_Std.zip) · [Montage du boîtier](mechanical/fast/assembly.svg) · [Nomenclature de 40 lignes](docs/bom-f.csv) · [Budget modifiable](docs/cost-f.html) · [Hypothèses et limites des essais](testing/fast/README.md)
+
+**Coupures et impulsions brèves.** En alternant la tension de polarisation, le modèle détecte une coupure malgré un chemin parasite de 68 kΩ. Un chemin de 10 kΩ peut encore la masquer. Le comparateur a détecté une impulsion de 20 µs atteignant la tension d’alimentation pour chacun des 1 000 instants de départ simulés. Certaines coupures brèves et autres perturbations peuvent passer inaperçues.
+
+**Circuit d’entrée.** La résistance en série limite le courant et la diode écrête les surtensions positives dans les conditions simulées. La protection ne couvre pas toutes les surtensions. Un étage tampon réduit la charge du module. Il reste à mesurer les courants que sa sortie peut fournir et absorber. U3 utilise un `MCP6562-E/SN` de Microchip en boîtier SOIC-8 étroit. Une carte adaptatrice distincte relie directement chaque broche à la borne DIP-8 de même numéro.
+
+**Coût estimatif.** Le boîtier équipé pour les essais à sec sans modules revient à 74,61 CNY, la configuration à deux béchers à 263,07 CNY et celle avec boîtier auxiliaire à 270,63 CNY. Aucun devis fournisseur n’a été obtenu.
 
 L’objectif à long terme du projet est de réduire le coût des services de dialyse. Il comporte deux volets qui peuvent être vérifiés indépendamment. W01 illustre la diffusion de petits ions dans des béchers ouverts à la pression atmosphérique, avec de l’eau et une solution de sel de cuisine. Il permet d’étudier l’acquisition sur deux voies et l’enregistrement local. Un [outil de comparaison des coûts pour les établissements](docs/lifecycle.html) permet d’analyser séparément les achats, l’exploitation, la maintenance, les consommables et l’utilisation réelle. Le coût des matériaux du banc d’essai ne permet pas de déduire le prix d’une prestation médicale.
 
-> **W01 ne doit servir ni à l’hémodialyse, ni au diagnostic, ni au traitement. Il est interdit de le raccorder à une personne, à un animal, à un circuit médical ou à un équipement clinique, ou de le mettre en contact avec du sang ou des liquides biologiques.** Cette version ne comporte aucun circuit sanguin, aucun actionneur thérapeutique, aucune isolation électrique de qualité médicale et aucune protection contre l’eau. Seule la maquette numérique est terminée. Aucun composant n’a été acheté, aucun prototype n’a été fabriqué et aucun micrologiciel n’a été chargé sur une carte. Aucune pièce n’a été imprimée en 3D ou montée à blanc et aucun essai n’a été réalisé sur du matériel réel. Les [pistes de recherche](docs/roadmap.md) précisent les limites d’utilisation et les possibilités de collaboration avec des établissements.
+## Versions précédentes · Carte principale D et adaptateur E
 
-## Carte adaptatrice E pour la carte principale D
+Téléchargez le code source, décompressez l’archive et ouvrez le fichier `index.html` à la racine du projet dans un navigateur. Si vous parcourez le dépôt en ligne, vous pouvez consulter directement le [plan d’implantation](electronics/assembly.svg), les [explications sur les simulations](testing/README.md) et la [nomenclature des composants](docs/bom.csv).
+
+**[Ouvrir la page d’accueil locale](index.html)** · [Montage et démontage en 3D](mechanical/viewer.html) · [Tableau de bord hors ligne](dashboard/index.html) · [Matériel et budget](docs/cost.html) · [Manuel](guide.html)
 
 [Simulation E](testing/water/index.html) · [Schéma et circuit imprimé E](electronics/water/W01E_LCEDA_Std.zip) · [Câblage et contrôles de la carte E](electronics/water/README.md) · [Implantation des composants](electronics/water/assembly.svg) · [Plan du boîtier](mechanical/water/assembly.svg) · [Modèle et limites](testing/water/README.md) · [CSV simulé](testing/water/simulated_water.csv)
 
@@ -40,7 +50,7 @@ Le schéma de câblage et le tableau qui suivent concernent l’ancien câble de
 
 À 10 Hz, 86 400 groupes correspondent à environ 2,4 heures. Le diamètre des nouveaux trous dépasse de 0,20 mm la valeur recommandée pour le bornier envisagé. L’ajustement et la soudure restent à vérifier sur pièces réelles. La capacité du module à fournir et à absorber le courant requis reste à confirmer.
 
-## Première utilisation
+## Premiers pas avec D et E
 
 1. Ouvrez [index.html](index.html) localement dans le navigateur. Aucun serveur, compte ni accès au réseau n’est nécessaire. Vous pouvez explorer la démonstration avec des données synthétiques, faire pivoter le modèle ou modifier le budget. Vérifiez d’abord la provenance des échantillons sur le tableau de bord. Les données synthétiques ne peuvent pas servir de preuve de mesures réelles.
 2. Dans 嘉立创 EDA (LCEDA Professional), en mode entièrement hors ligne, importez l’[archive au format Standard regroupant le schéma et le circuit imprimé](electronics/W01_LCEDA_Std.zip). Les 126 contrôles de l’éditeur sur le circuit imprimé de révision D n’ont révélé aucun problème. La vérification du schéma n’a signalé ni erreur ni avertissement. Le [dossier de conception](electronics/README.md) décrit les étapes de reconstruction. Pour examiner la carte, ouvrez directement le [schéma](electronics/schematic.svg), le [circuit imprimé](electronics/pcb.svg) et le [plan d’implantation](electronics/assembly.svg).
@@ -49,7 +59,7 @@ Le schéma de câblage et le tableau qui suivent concernent l’ancien câble de
 
 ## Refaire les vérifications
 
-Consultez le [résumé des vérifications hors ligne](docs/validation.txt). Pour relancer ces contrôles sur votre ordinateur sans connexion au réseau, il vous faut Python 3.9 ou une version ultérieure, un compilateur C++11 et Node.js 18 ou une version ultérieure. Le programme de vérification actualise deux rapports de validation JSON sans ouvrir de port série. La recompilation met à jour les deux fichiers HEX et les relevés d’occupation de la mémoire.
+Consultez le [résumé des vérifications hors ligne](docs/validation.txt). Pour relancer ces contrôles sur votre ordinateur sans connexion au réseau, il vous faut Python 3.9 ou une version ultérieure, un compilateur C++11 et Node.js 18 ou une version ultérieure. Le programme de vérification actualise deux rapports de validation JSON sans ouvrir de port série. `tools/build-local.sh` génère `W01.hex`, `W01E.hex` et `W01F.hex` avec les relevés d’occupation de la mémoire. Les tests de régression complets nécessitent les trois fichiers HEX.
 
 ```sh
 # Vérifier d’abord le code source, la conception, la mécanique, la nomenclature et l’interface
@@ -62,7 +72,7 @@ sh testing/check.sh
 
 L’archive des sources ne contient ni compilateur, ni cœur Arduino, ni fichier HEX issu de l’édition de liens. Pour vérifier le micrologiciel cible, utilisez avr-gcc 7.3.0-atmel3.6.1-arduino7 et Arduino AVR Boards 1.8.8. Consultez le [guide du micrologiciel](firmware/README.md). Les tests de régression complets vérifient les empreintes SHA-256 des fichiers produits par la compilation. La page statique du manuel est déjà générée. Après avoir modifié les fichiers Markdown, vous pouvez la mettre à jour en exécutant `node tools/guide.cjs` avec Node.js et le paquet marked installés localement.
 
-Après toute modification de la nomenclature, exécutez les deux commandes de génération ci-dessous, puis relancez l’ensemble des vérifications. Si vous changez une référence ou la conception, mettez aussi à jour les résultats attendus établis indépendamment, réexaminez les empreintes des composants et relancez les contrôles de l’édition Professional. Les [empreintes numériques des fichiers](electronics/review.json) fournies servent uniquement à détecter les écarts par rapport à la version d’origine. Si vous modifiez les fichiers de conception, les contrôles de la version actuelle signaleront ces différences comme prévu. N’écrasez pas les empreintes numériques pour contourner l’examen technique.
+Après modification de la nomenclature F, régénérez la page de budget avec `python3 -B docs/cost-f.py`. Pour les modifications de la nomenclature D et E, exécutez les deux commandes de génération ci-dessous, puis relancez l’ensemble des vérifications. Si vous changez une référence ou la conception, mettez aussi à jour les résultats attendus établis indépendamment, réexaminez les empreintes des composants et relancez les contrôles de l’édition Professional. Les [empreintes numériques des fichiers](electronics/review.json) fournies servent uniquement à détecter les écarts par rapport à la version d’origine. Si vous modifiez les fichiers de conception, les contrôles de la version actuelle signaleront ces différences comme prévu. N’écrasez pas les empreintes numériques pour contourner l’examen technique.
 
 ```sh
 python3 -B tools/parts.py
@@ -73,9 +83,9 @@ Les tests de régression facultatifs dans le navigateur nécessitent une install
 
 ## Code source et données
 
-Cet instantané des sources comprend les projets D et E au format LCEDA Standard, les modèles modifiables, les sources du micrologiciel, les tests et les données synthétiques. Pour les versions précédentes, seules les données de comparaison nécessaires au rapport sont fournies. La base de données du projet de l’édition Professional, les journaux d’exécution d’origine et les fichiers de mesures des utilisateurs ne sont pas inclus.
+Cet instantané des sources comprend les projets D, E et F au format LCEDA Standard, les modèles modifiables, les sources du micrologiciel, les tests et les données synthétiques. Pour les versions précédentes, seules les données de comparaison nécessaires au rapport sont fournies. La base de données du projet de l’édition Professional, les journaux d’exécution d’origine et les fichiers de mesures des utilisateurs ne sont pas inclus.
 
-Le tableau de bord fonctionne hors ligne. N’y saisissez aucune donnée de patient. Git ignore par défaut les fichiers `W01-*.csv` exportés manuellement et le répertoire `local-data/`. Vérifiez tout de même les nouveaux fichiers avant de valider vos modifications. La commande `python3 -B tools/pack.py` génère une archive des sources à partir d’une liste fixe de fichiers et y joint un relevé des empreintes SHA-256.
+Le tableau de bord fonctionne hors ligne. N’y saisissez aucune donnée de patient. Git ignore par défaut les fichiers `W01-*.csv` exportés manuellement et le répertoire `local-data/`. Vérifiez tout de même les nouveaux fichiers avant de valider vos modifications. La commande `python3 -B tools/pack.py` génère l’archive `W01_F_sources_local.zip` à partir d’une liste fixe de fichiers et y joint un relevé des empreintes SHA-256.
 
 ## Licence
 

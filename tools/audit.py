@@ -18,7 +18,7 @@ class Links(HTMLParser):
                 assert v not in self.ids,v
                 self.ids.add(v)
 docs={}
-for folder in ['.','mechanical','docs','dashboard','testing','testing/water']:
+for folder in ['.','mechanical','docs','dashboard','testing','testing/water','testing/fast']:
     for p in (root/folder).glob('*.html'):
         parser=Links();s=p.read_text('utf-8');parser.feed(s)
         assert 'Content-Security-Policy' in s,p
@@ -35,7 +35,7 @@ for p,parser in docs.items():
         assert target.exists() and root in target.parents,(p.name,v)
         if frag:assert frag in docs[target].ids,frag
         links+=1
-for folder in ['mechanical','electronics','mechanical/water','electronics/water']:
+for folder in ['mechanical','electronics','mechanical/water','electronics/water','mechanical/fast','electronics/fast']:
     for p in (root/folder).glob('*.svg'):ElementTree.parse(p)
 print('PASS',len(docs),'HTML files,',links,'local targets, SVG syntax')
 with (root/'docs/bom.csv').open(encoding='utf-8-sig') as f:rows=list(csv.reader(f))[1:]

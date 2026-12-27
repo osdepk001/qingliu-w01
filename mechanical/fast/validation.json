@@ -1,0 +1,136 @@
+{
+  "units": "mm",
+  "scope": "F teaching model. Dry enclosure only. No physical tests.",
+  "parts": {
+    "fast_case": {
+      "size_mm": [
+        128.0,
+        98.0,
+        36.4
+      ],
+      "triangles": 8362,
+      "manifold": true,
+      "connected": true,
+      "positive_winding": true,
+      "through_holes": 2,
+      "possible_pairs_tested": 98778,
+      "intersections": 0,
+      "solid_cm3": 72.61
+    },
+    "fast_lid": {
+      "size_mm": [
+        116.0,
+        98.0,
+        13.4
+      ],
+      "triangles": 3332,
+      "manifold": true,
+      "connected": true,
+      "positive_winding": true,
+      "through_holes": 7,
+      "possible_pairs_tested": 63236,
+      "intersections": 0,
+      "solid_cm3": 26.78
+    }
+  },
+  "fit": {
+    "board_mm": [
+      104.0,
+      72.0,
+      1.6
+    ],
+    "board_origin_mm": [
+      6.0,
+      13.0,
+      10.4
+    ],
+    "mounts": [
+      [
+        11.0,
+        18.0
+      ],
+      [
+        11.0,
+        80.0
+      ],
+      [
+        105.0,
+        18.0
+      ],
+      [
+        105.0,
+        80.0
+      ]
+    ],
+    "cover_holes": [
+      [
+        16.0,
+        7.0
+      ],
+      [
+        101.0,
+        7.0
+      ],
+      [
+        12.0,
+        91.0
+      ],
+      [
+        104.0,
+        91.0
+      ]
+    ],
+    "screw_head_max_d_mm": 6.5,
+    "washer_to_pad_mm": 3.5962,
+    "standoff_to_pad_mm": 3.0462,
+    "lid_boss_to_board_mm": 2.0,
+    "lid_min_inradius_mm": 1.99571,
+    "pad_count": 84,
+    "body_envelopes": 19,
+    "min_body_gap": [
+      1.255,
+      "C3",
+      "U2"
+    ],
+    "min_body_to_other_pad": [
+      0.7784,
+      "C3",
+      "R5",
+      1
+    ],
+    "shelf_mm": [
+      12.0,
+      18.0,
+      19.4
+    ],
+    "wires_checked": 6,
+    "ties_checked": 2,
+    "negative_controls": {
+      "wire": 12,
+      "tie": 2,
+      "usb": 4,
+      "reversed_lid": 1,
+      "wide_carrier": 1
+    },
+    "observation_slots": 3,
+    "active_hardware": false,
+    "standoff_to_any_copper_mm": 3.0462
+  },
+  "bom": {
+    "rows": 40,
+    "groups_cny": {
+      "F 采集": "58.00",
+      "F 机装": "16.61",
+      "水实验": "188.46",
+      "辅助盒": "7.56"
+    },
+    "total_cny": "270.63"
+  },
+  "board_sha256": "7171eeb88d225e11bfe6818d236c829e6bff3ea9326f41148e33dceeddebc421",
+  "bom_sha256": "c70e952f83ff3c7834693157b3950c8bd2f81c79f1bfe8347b9e9085cf727e81",
+  "sha256": {
+    "assembly.svg": "b6b59c028f810c0f2e64b3ca9b1245cc4212a70343671a320aaa6b59625b46f9",
+    "fast_case.stl": "a7a827a5a3444d732a7cf9ff7df0e5879b3ed01b837d356b7a59caf3dc68b17b",
+    "fast_lid.stl": "2e5473b0df04038b528904037c9ba7c72c0071e3c23ab0cda327cabeda162059"
+  }
+}

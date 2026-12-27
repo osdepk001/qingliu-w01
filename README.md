@@ -1,4 +1,4 @@
-# 清流 W01 D + E · 双杯扩散教学数字样机
+# 清流 W01 F · 双杯扩散教学数字样机
 
 **简体中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
@@ -6,11 +6,19 @@
 
 **[打开本地项目首页](index.html)**　·　[三维拆装](mechanical/viewer.html)　·　[离线观察台](dashboard/index.html)　·　[物料与预算](docs/cost.html)　·　[使用手册](guide.html)
 
+**当前方案采用 F 独立教学采集板。** 解压后打开下方的离线仿真页。F 用自己的 W01F 固件和 F1 记录格式。不得与 D、E 版混接或混用固件、数据。仅作清水、食盐水双杯教学，禁止接入人或动物、体液、医疗管路和临床设备。未打样、烧录、打印、试装或实测。
+
+[F 故障扫描及帧回放](testing/fast/index.html) · [嘉立创原理图和 PCB](electronics/fast/W01F_LCEDA_Std.zip) · [F 机盒装配](mechanical/fast/assembly.svg) · [40 项物料](docs/bom-f.csv) · [F 预算](docs/cost-f.html) · [仿真边界](testing/fast/README.md)
+
+双相激励在指定模型中可识别 68 kΩ 寄生通路掩盖的断线，10 kΩ 反例仍可漏检。比较器在 20 µs 高值脉冲模型的 1,000 个起点均触发，短时开路仍可漏检。正向限流和二极管钳位有工作范围。缓冲器降低了模块负载，双向驱动仍需实测。U3 用 MCP6562-E/SN 窄体 SOIC-8 和同脚序转接载板。
+
+无模块干测主机估算 74.61 元，双杯配置 263.07 元，含可选辅助盒 270.63 元，未询价。F 的独立程序、工程文件和历史记录分目录存放。统一构建脚本生成三份 HEX，完整回归需三份同时存在。预算表修改后另运行 `python3 -B docs/cost-f.py`。
+
 本项目把长期目标“降低透析服务成本”拆成两项可以独立复核的工作。W01 用常压敞口杯、清水和食盐水演示小离子扩散，验证双通道采集与本地记录。另有[机构成本比较工具](docs/lifecycle.html)，用于分析采购、运维、耗材和实际使用量，不引用台架材料费推断医疗服务价格。
 
 > **W01 不能用于血液透析或诊疗。禁止接入人体、动物、血液、体液、医疗管路或临床设备。** 本版没有血路、治疗执行器、医疗隔离或防水能力。仅完成数字样机。未采购、打样、烧录、打印、试装或实测。设备安全边界和机构合作建议见[后续研究](docs/roadmap.md)。
 
-## E 水样转接板与 D 主板
+## 历史配置 · E 水样转接板与 D 主板
 
 [七种故障回放](testing/water/index.html) · [转接板嘉立创工程](electronics/water/W01E_LCEDA_Std.zip) · [E 板接线与复核](electronics/water/README.md) · [焊线图](electronics/water/assembly.svg) · [独立盒](mechanical/water/assembly.svg) · [电路假设与漏报边界](testing/water/README.md) · [合成 CSV](testing/water/simulated_water.csv)
 
@@ -36,7 +44,7 @@
 
 **D 版历史说明。** 原 D 十列 CSV 沿用 C 版格式，文件内没有 C、D 版本号。旧采样率与电路不同，两个版本不可混作一组实验。10 Hz 下 86,400 组约 2.4 小时。新孔比候选端子的推荐孔大 0.20 mm，尚待实物试配、试焊，模块双向电流能力未确认。
 
-## 第一次打开
+## D/E 版的使用方法
 
 1. 在浏览器本地打开 [index.html](index.html)，无需服务器、账号或网络。查看合成演示、旋转模型或修改预算。请先确认观察页的样本来源，合成数据不能作为实测证据。
 2. 嘉立创 EDA 专业版全离线模式导入[原理图与 PCB 标准版联合包](electronics/W01_LCEDA_Std.zip)。原 D 主板 PCB 的 126 项编辑器检查未发现问题，原理图检查未报错或警告。[设计记录](electronics/README.md)含重建步骤。查看板卡可直接打开[原理图](electronics/schematic.svg)、[PCB](electronics/pcb.svg)和[装配图](electronics/assembly.svg)。
@@ -69,9 +77,9 @@ python3 -B tools/sync_cost.py
 
 ## 源码与数据
 
-这份 D 主板和 E 水样附件的源码快照含嘉立创标准版工程、可编辑模型、固件源码、测试和合成数据。此前版次仅提供报告所需的对照数据。专业版项目数据库、原始运行日志和用户采集文件均不随附。
+这份 F 独立板及历史 D、E 方案的源码快照含嘉立创标准版工程、可编辑模型、固件源码、测试和合成数据。此前版次仅提供报告所需的对照数据。专业版项目数据库、原始运行日志和用户采集文件均不随附。
 
-观察台支持离线使用。请勿录入患者资料。手动导出的 `W01-*.csv` 与 `local-data/` 默认被 Git 忽略。提交修改前仍须检查新增文件。运行 `python3 -B tools/pack.py` 可按固定清单生成带 SHA-256 校验表的源码包。
+观察台支持离线使用。请勿录入患者资料。手动导出的 `W01-*.csv` 与 `local-data/` 默认被 Git 忽略。提交修改前仍须检查新增文件。运行 `python3 -B tools/pack.py` 可按固定清单生成带 SHA-256 校验表的源码包 `W01_F_sources_local.zip`。
 
 ## 许可证
 

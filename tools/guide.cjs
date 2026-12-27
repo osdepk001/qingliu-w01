@@ -3,6 +3,11 @@ const fs = require('node:fs'), path = require('node:path');
 const {marked} = require('marked');
 const root = path.resolve(__dirname,'..');
 const items = [
+ ['testing/fast/README.md','F 边界与回放','fast'],
+ ['electronics/fast/README.md','F 采集板','fastPCB'],
+ ['firmware/fast/README.md','F 独立固件','fastFW'],
+ ['mechanical/fast/README.md','F 机盒','fastBox'],
+ ['docs/fast-parts.md','F 备料','fastParts'],
  ['electronics/README.md','嘉立创工程','eda'],
  ['electronics/water/README.md','E 转接板','adapter'],
  ['testing/water/README.md','E 读数边界','waterE'],

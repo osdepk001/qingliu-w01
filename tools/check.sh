@@ -24,4 +24,15 @@ python3 -B mechanical/water/casework.py
 python3 -B testing/water/model.py
 python3 -B testing/water/report.py --check
 python3 -B testing/water/verify.py
+python3 -B electronics/fast/generate.py --check
+python3 -B electronics/fast/check.py
+python3 -B mechanical/fast/casework.py
+python3 -B docs/cost-f.py --check
+sh firmware/fast/test.sh
+python3 -B testing/fast/model.py
+python3 -B testing/fast/drive.py --self-test
+python3 -B testing/fast/receive.py --self-test
+node testing/fast/decoder-test.cjs
+python3 -B testing/fast/report.py --check
+python3 -B testing/fast/verify.py
 python3 -B tools/audit.py

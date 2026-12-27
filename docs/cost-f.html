@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>清流 W01 F · 备料与预算</title>
+<style>
+:root{--ink:#153344;--mid:#516c78;--accent:#007567;--line:#d6e4e7;--pale:#e6f5f1}
+*{box-sizing:border-box}body{margin:0;background:#f2f7f7;color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--accent);text-decoration:none;font-weight:600}a:hover{text-decoration:underline;text-underline-offset:4px}
+button,input{font:inherit;color:inherit;border:1px solid #bfd2d5;border-radius:8px;background:white;padding:8px 13px}
+input{min-width:0}button,summary,label{cursor:pointer}button:hover:enabled{border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:white}button.primary:hover:enabled{background:#025a51;color:white}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #2789c9;outline-offset:2px}h1,h2,p{margin:0}
+.wrapper{width:min(94%,1176px);margin:auto}.flex,nav,.actions,.legend,.row,.progress{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row{justify-content:space-between}
+header{background:white;border-bottom:1px solid var(--line)}nav{min-height:66px;gap:20px;padding:10px 0}nav a{font-size:13px}nav a:first-child{font-size:20px;color:var(--ink);display:flex;align-items:center;gap:9px;margin-right:auto}
+.logo{width:29px;height:29px}.brand{font-size:12px;font-weight:700;letter-spacing:1px;background:#e0f4ed;padding:4px 9px;border-radius:6px;color:var(--accent)}
+main{padding:26px 0 40px}.kicker{font-size:12px;font-weight:650;letter-spacing:1px;color:var(--mid)}h1{font-size:29px;letter-spacing:-.5px}h2{font-size:19px}
+.intro{font-size:13px;color:var(--mid);margin-top:6px}.summary{display:grid;grid-template-columns:1fr 1.26fr;border-radius:18px;overflow:hidden;border:1px solid var(--line);margin:18px 0 14px;background:white}
+.stats,.share{padding:22px 24px;min-width:0}.stats{background:#12384a;color:white;display:grid;align-content:center;gap:8px}
+.stats .kicker{color:#b7d6e2}.big{line-height:1.25;font-size:clamp(31px,4.3vw,47px);font-weight:700;letter-spacing:-1.4px;overflow-wrap:anywhere}
+.subtotal{font-size:14px;color:#cae1e9}.subtotal strong{font-size:17px;color:#8fe6d5;overflow-wrap:anywhere}.share label{display:flex;align-items:center;gap:6px;font-weight:600}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);margin:0;flex:none;cursor:pointer}
+#bar{display:flex;gap:2px;overflow:hidden;height:11px;border-radius:8px;background:#edf2f3;margin:18px 0}
+#bar span{background:var(--tint);flex-basis:0}.legend{display:grid;grid-template-columns:1fr 1fr;gap:9px 24px}
+.legend div{display:flex;align-items:center;gap:7px;color:var(--mid);font-size:13px;min-width:0}.legend b{margin-left:auto;overflow-wrap:anywhere;color:var(--ink)}
+.legend div::before{content:"";background:var(--tint);width:9px;height:9px;border-radius:3px;flex:none}
+.g0{--tint:#326690}.g1{--tint:#6b74bd}.g2{--tint:#008575}.g3{--tint:#ca8337}
+.note{padding:2px 0 17px;color:var(--mid);font-size:13px}.note strong{color:#98521b}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.pad{padding:19px 21px 12px}.progress{color:var(--mid);font-size:13px}
+progress{width:102px;max-width:100%;height:8px;accent-color:var(--accent);border:0;border-radius:8px;overflow:hidden}
+progress::-webkit-progress-bar{background:#dae9e8}progress::-webkit-progress-value{background:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;align-items:center}.filters button{font-size:13px;padding:7px 12px;background:#f3f7f8;color:#435e69;border-color:transparent}
+.filters [aria-pressed=true]{color:white;background:#165369}.filters [aria-pressed=true]:hover:enabled{color:white}
+.search{display:flex;gap:5px;margin-left:auto;flex:0 1 355px;max-width:100%}.search input{width:100%;font-size:14px}#clear{white-space:nowrap;background:white;border-color:var(--line)}
+.status{margin:10px 0 0;color:var(--mid);font-size:12px}.error{color:#a22621;font-weight:600}
+table{width:100%;table-layout:fixed;border-collapse:collapse}th,td{vertical-align:top;text-align:left;border-top:1px solid #e2ecee;padding:14px 11px;overflow-wrap:anywhere}
+th{background:#f3f7f8;color:#546e79;font-weight:600;padding:10px 11px;font-size:13px}
+th:first-child,td:first-child{text-align:center;width:6%}th:nth-child(2){width:24%}th:nth-child(3){width:34%}th:nth-child(4){width:9%}th:nth-child(5){width:13%}
+td:last-child,th:last-child{padding-right:22px;text-align:right}td:last-child{font-size:16px;font-weight:650}tbody tr:hover{background:#f8fcfb}
+td small,details{display:block;color:var(--mid);font-size:12px;margin-top:4px}.tag{font-size:12px;color:var(--accent);font-weight:600}
+details p{margin:5px 0}summary{color:var(--accent)}.price{width:100%;text-align:right;padding:7px 9px}.price[aria-invalid=true]{border:2px solid #bc422d;background:#fff2ec}
+tr.done td:nth-child(2){border-left:3px solid #1f9c88}tr.excluded{background:#f3f5f5;color:#607780}
+#empty{padding:42px;text-align:center;color:var(--mid)}footer{padding:18px 0;color:var(--mid);font-size:13px}
+.print,.mobile{display:none}[hidden]{display:none!important}
+@media screen and (max-width:910px){.summary{grid-template-columns:1fr 1.4fr}.legend{gap:9px 14px}.search{margin-left:0;flex:1 1 100%}th:nth-child(5){width:15%}th:nth-child(3){width:30%}td:last-child,th:last-child{padding-right:14px}.share,.stats{padding:18px}td,th{padding:12px 8px}}
+@media screen and (max-width:720px){
+body{font-size:14px}.wrapper{width:calc(100% - 28px)}nav{gap:9px 16px}nav a:first-child{flex-basis:100%}nav a{font-size:12px}
+main{padding-top:18px}h1{font-size:25px}.actions{gap:7px}.actions button{font-size:13px;padding:8px 11px}.summary{grid-template-columns:1fr;margin-top:15px}.stats,.share,.pad{padding:16px}
+.legend{gap:8px 16px}.legend div{flex-wrap:wrap;font-size:12px;gap:4px}.progress{gap:6px}
+.filters button{padding:7px 9px}.search input,.price{font-size:16px}table,tbody{display:block}thead{display:none}
+tr{display:grid;grid-template-columns:1fr minmax(85px,1fr) 1fr;padding:13px 15px;gap:10px;border-top:1px solid var(--line);position:relative}
+td{display:block;padding:0;border:0;min-width:0}td:first-child{position:absolute;top:18px;right:18px;width:20px}
+td:nth-child(2),td:nth-child(3){grid-column:1/-1}td:nth-child(2){padding-right:30px}td:nth-child(2) b{font-size:16px}
+td:nth-child(3){font-size:13px}tr.done td:nth-child(2){padding-left:8px}td:last-child{padding:0}.mobile{display:block;font-size:12px;color:var(--mid);margin-bottom:4px;font-weight:500}
+td:nth-child(4),td:last-child{font-size:14px}.price{padding:5px}.search{flex-basis:100%}input[type=checkbox]{width:20px;height:20px}}
+@media print{
+@page{size:A4 portrait;margin:12mm}body{font-size:9pt;color:black;background:white}.wrapper{width:100%}main{padding:0}
+header,.actions,.filters,.status,.price,.progress progress,.share label,#bar,summary,footer,#empty,.intro{display:none!important}
+.summary{margin:6px 0;break-inside:avoid}.stats,.share{background:white;color:black;padding:9px}.big{font-size:23pt}.stats .kicker,.subtotal,.subtotal strong{color:black}
+.legend{gap:3px 10px}.legend div{font-size:8pt}.note{padding:3px 0;font-size:8pt}.panel{border:0;overflow:visible}.pad{padding:6px 0}
+h1{font-size:16pt}h2{font-size:12pt}.print{display:block}tr[hidden]:not(.excluded){display:table-row!important}tr.excluded{display:none!important}thead{display:table-header-group}tr{break-inside:avoid}
+th,td,th:last-child,td:last-child{font-size:8pt;padding:5px 3px;text-align:left}td small,.tag{font-size:7.5pt}details{display:none}input[type=checkbox]{display:none}}
+</style></head>
+<body>
+<header><nav class="wrapper" aria-label="项目导航">
+<a href="../index.html"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0a6c65"/><path d="M6 10h9l4 5h7M6 21h7l4-5h9" fill="none" stroke="#d4fff5" stroke-width="2.2"/><circle cx="7" cy="10" r="2.4" fill="white"/><circle cx="25" cy="21" r="2.4" fill="white"/></svg>清流 <span class="brand">W01 F</span></a>
+<a href="../testing/fast/index.html">仿真报告</a><a href="../mechanical/fast/assembly.svg">机盒装配图</a><a href="fast-parts.md">选件说明</a><a href="bom-f.csv" download>原始 CSV ↓</a>
+</nav></header>
+<main class="wrapper">
+<div class="row"><div><p class="kicker">独立采集板　/　单套估算</p><h1>备料与预算</h1></div>
+<div class="actions"><button id="reset">恢复默认</button><button id="print">打印</button><button class="primary" id="save">导出调整 CSV ↓</button></div></div>
+<p class="intro">输入单价后自动重算，已有的工具可填 0。改动和勾选仅保存在当前页面，刷新前请导出。</p>
+<section class="summary" aria-label="预算总览">
+<div class="stats"><p class="kicker" id="scope">双杯配置 · 含辅助盒</p><p id="total" class="big" aria-live="polite"></p><p class="subtotal">其中无模块干测主机　<strong id="dry"></strong></p></div>
+<div class="share"><div class="row"><h2>分组小计</h2><label><input id="aux" type="checkbox" checked>计入辅助盒</label></div>
+<div id="bar" aria-hidden="true"></div><div id="legend" class="legend"></div></div>
+</section>
+<p class="note"><strong>未询价，未试装。</strong> 仅供清水和食盐水教学，禁止接入人体、血液或医疗设备。F 板独立使用，不叠加 D、E 物料。估算未计运费、起订量和人工。</p>
+<section class="panel"><div class="pad"><div class="row"><h2>物料清单</h2><div class="progress"><span id="count"></span><progress id="meter" aria-label="已备物料项数"></progress></div></div>
+<div class="filters" id="filters"><div class="search"><input type="search" autocomplete="off" id="find" placeholder="查位号、名称、规格或型号" aria-label="搜索物料"><button id="clear">清空</button></div></div>
+<p class="status" id="status" role="status"></p><p id="invalid" role="alert" class="error" hidden></p></div>
+<noscript>请启用本地 JavaScript 或下载原始物料表。</noscript>
+<table><thead><tr><th>已备</th><th>位号与物料</th><th>封装与规格</th><th>数量</th><th>单价（元）</th><th>小计（元）</th></tr></thead><tbody id="items"></tbody></table>
+<p hidden id="empty">没有符合条件的物料。可清空搜索或切换分组。</p></section>
+<footer>打印与导出包含当前配置的全部物料，不受筛选影响。勾选仅记录备料进度，不扣减预算。装配前核对实物、规格与极性。</footer>
+</main>
+<script id="data" type="application/json">[["配置分组","位号或标识","名称","封装或型号","规格","数量","单位","假设单价_元","预算小计_元","备注_非实时报价","制造商参考","参考型号","立创编号","来料检查","资料链接"],["F 采集","F-PCB","双层采集裸板","W01 F","FR-4，104 × 72 × 1.6 mm，双面铜，4 个 Ø3.6 mm 安装孔","1","片","10.00","10.00","按单片分摊，未计起订量、运费及工装。不叠加 D 或 E 板","","","","查版本及 USB 朝向。核对 21 个位号、84 个焊盘、孔径和板边。未实测",""],["F 采集","U1","Nano 经典版兼容板","NANO-2X15-P2.54-W15.24","ATmega328P，5 V / 16 MHz，含 USB 串口及两排已焊公针","1","块","22.00","22.00","兼容板估价，USB 朝左，板载 D13 指示灯需核对实际位置","Arduino","A000005","C19189484","原型参考。预算按兼容板，另核对 5 V、16 MHz、USB 朝左、两排针序及接口尺寸，勿买 Nano Every 或 3.3 V 版","https://store.arduino.cc/products/arduino-nano"],["F 采集","U1 插座","单排直排母","1×15，P2.54","两排中心距 15.24 mm，建议高度约 8.5 mm，引脚适配 Ø1.05 mm 成品孔","2","条","0.60","1.20","焊在 F 板 U1 两排孔上，公针随模块","Samtec","SSW-115-01-F-S","C6236582","核对尾脚最大对角与 Ø1.05 成品孔、插合深度、插座高度及 USB 口。只算两条母座","https://www.samtec.com/products/ssw-115-01-f-s"],["F 采集","U2","双通道运放","DIP8-P2.54-W7.62","MCP6002-I/P，PDIP-8，2.54 mm 脚距，7.62 mm 行距","1","只","4.50","4.50","直接焊接，不计 IC 座。按封装后缀区分 U2、U3","Microchip","MCP6002-I/P","","F 板顶视 U2 的 1 脚在右上。核对 Ø1.00 mm 成品孔与成形脚距、缺口、相邻 C3 间隙","https://www.microchip.com/en-us/product/MCP6002"],["F 采集","U3","双路推挽比较器","SOIC-8 窄体，另配载板","MCP6562-E/SN，脚距 1.27 mm。主 PCB 使用 2×4 排针接口","1","只","8.00","8.00","SOIC 芯片焊在下列载板上，预算按散件估算","Microchip","MCP6562-E/SN","","核验推挽型号、封装与 1 脚。不可直接插入主板；不以开漏或不同针序器件替代","https://www.microchip.com/en-us/product/MCP6562"],["F 采集","U3 载板","窄体转直插件小板","SOIC-8 转 DIP-8 直通","2×4 孔，脚距 2.54、行距 7.62 mm，顶视横向 ≤14、纵向 ≤15 mm，装妥高 ≤14 mm","1","片","1.50","1.50","空载板，不含比较器和排针。型号未锁定，不含额外电阻或指示灯","","","","核对上下两面与各 1 脚。断电逐脚验证 1 对 1 直通、无错接及邻脚短接，确认垫高与背面净空",""],["F 采集","U3 排针","直排针","1×4，P2.54","2 条，方针边长按 0.64 mm 试算，尾脚需同时适配小板及 F 板 Ø1.05 mm 孔","2","条","0.15","0.30","上下两面焊接，非 8 脚 IC 座。核对总高度","","","","量针脚最大对角与成品孔下限；焊后尾脚不超板底 2.5 mm，不得强压小板",""],["F 采集","F1 F2","支路自恢复保险丝","PPTC-RADIAL-P5.08","23 °C 保持 50 mA、动作 100 mA，初始 7.3–11.1 Ω，径向直插","2","只","1.50","3.00","每路独立串入正极。热动作有延迟，不提供隔离或反接保护","Bourns","MF-R005-2","C913267","核对 5.1 mm 标称脚距、厚度 ≤3.1 mm、宽度 ≤8 mm、焊脚成形和本体偏心。不可短接试验","https://www.bourns.com/docs/product-datasheets/mf-r.pdf"],["F 采集","C1 C2 C3 C4","电源去耦电容","MLCC-P2.54","100 nF，X7R，≥16 V，±10%，直插无极性","4","只","0.20","0.80","每路模块和两颗芯片各一只","KEMET","C320C104K5R5TA","C600221","参考件 50 V，脚距 2.54 mm，厚度上限 3.18 mm。核对 C3 与 U2、C4 与 U3 载板净距及器件偏心","https://search.kemet.com/download/specsheet/C320C104K5R5TA"],["F 采集","R1 R2","信号串联电阻","AXIAL-P10.16","22 kΩ，±1%，1/4 W，轴向直插，卧装","2","只","0.05","0.10","模块 SIG 至输入节点，每路一只","","","","逐只测阻，分清 Ω 和 kΩ。查脚距 10.16 mm、Ø0.9 mm 成品孔和本体不大于 7 × 2.6 mm",""],["F 采集","R3 R4","诊断偏置电阻","AXIAL-P10.16","330 kΩ，±1%，1/4 W，轴向直插，卧装","2","只","0.05","0.10","偏置引脚经此高阻至输入节点，每路一只","","","","逐只测阻，分清 Ω 和 kΩ。查脚距 10.16 mm、Ø0.9 mm 成品孔和本体不大于 7 × 2.6 mm",""],["F 采集","R5","钳位分压上臂","AXIAL-P10.16","330 Ω，±1%，1/4 W，轴向直插，卧装","1","只","0.05","0.05","V5 至 CLAMP。与 R3、R4 相差一千倍","","","","逐只测阻，分清 Ω 和 kΩ。查脚距 10.16 mm、Ø0.9 mm 成品孔和本体不大于 7 × 2.6 mm",""],["F 采集","R6","钳位分压下臂","AXIAL-P10.16","470 Ω，±1%，1/4 W，轴向直插，卧装","1","只","0.05","0.05","CLAMP 至 GND","","","","逐只测阻，分清 Ω 和 kΩ。查脚距 10.16 mm、Ø0.9 mm 成品孔和本体不大于 7 × 2.6 mm",""],["F 采集","R7 R8","缓冲输出串联电阻","AXIAL-P10.16","1 kΩ，±1%，1/4 W，轴向直插，卧装","2","只","0.05","0.10","缓冲输出至各路 ADC","YAGEO","MFR-25FBF52-1K","C1364484","逐只测阻，分清 Ω 和 kΩ。查脚距 10.16 mm、Ø0.9 mm 成品孔和本体不大于 7 × 2.6 mm","https://www.lcsc.com/product-detail/C1364484.html"],["F 采集","D1 D2","正向钳位二极管","DO-35-P10.16","1N4148，玻璃轴向直插，脚距 10.16 mm","2","只","0.15","0.30","2 脚接共享 CLAMP，保护范围受输入源与电路负载限制","Vishay","1N4148","","黑色环带为阴极，核对 2 脚与板上标识，检验极性和漏电。不可带电短接试验","https://www.vishay.com/docs/81857/1n4148.pdf"],["F 采集","USB","USB 数据线","与 U1 及电脑匹配","供电及串口数据，常见 Mini-B，按实物核对","1","根","5.00","5.00","不可只支持充电。已有可改为 0 元","","","","供电及串口数据，常见 Mini-B，按实物核对",""],["F 采集","耗材","焊锡及助焊剂","按台分摊","焊接主板用，焊锡、助焊剂和清洁耗材。不要给螺钉端子夹持段挂锡","1","份","1.00","1.00","分摊引线、两板焊接用的焊锡、助焊剂和清洁用品。U3 需细间距焊接与检查","","","","焊接主板用，焊锡、助焊剂和清洁耗材。不要给螺钉端子夹持段挂锡",""],["F 采集","检测","数字万用表和绝缘夹线","自备","直流电压、低阻、电阻和二极管挡","1","套","0.00","0.00","已有按零元计，需补购时在预算页改价","","","","先查量程、表笔插座和引线电阻",""],["F 采集","加工","焊接、剥线与防护工具","自备","控温烙铁、支架、斜口钳、剥线钳、镊子、护目镜、排烟装置","1","套","0.00","0.00","已有按零元计，需补购时在预算页改价","","","","按线端形式准备配套压接工具及端头，核实实际夹持范围",""],["F 采集","机装","紧固、试配和量具","自备","卡尺、钢尺、螺丝刀、M3×0.5 盲孔丝锥、限深工具、试块","1","套","0.00","0.00","已有按零元计，需补购时在预算页改价","","","","试配底孔和螺钉啮合，避免贯穿。打印件按单件计价",""],["F 采集","电脑","本机与 USB 接口","自备","带上游过流保护的 USB 数据口及串口环境，必要时配合适的数据转接器","1","套","0.00","0.00","已有按零元计，需补购时在预算页改价","","","","只从 Nano 的 USB 口供电，核实压降与识别。勿从线孔反向供电",""],["F 机装","fast_case","F 底盒","fast_case.stl","128 × 98 × 36.4 mm，实体 72.61 cm³","1","件","10.89","10.89","两个过线台与底盒一体，四根板柱和四根盖柱。仅适用干区","","","","核对 USB 口、引线、盲孔、板柱和扎带通道",""],["F 机装","fast_lid","F 面盖","fast_lid.stl","116 × 98 × 13.4 mm，实体 26.78 cm³","1","件","4.02","4.02","含两片下伸侧舌，合盖高 38.8 mm，不计螺钉。上面有三条观察槽","","","","核对方向、四个孔和右侧下伸舌，检查夹线、指示灯遮挡和顶部余量",""],["F 机装","F 板紧固","盘头螺钉","M3 × 8 mm","下杆长 8 mm，头径 ≤6.5 mm，螺距 0.5 mm","8","颗","0.15","1.20","F 板与盖各四颗。板上螺钉配绝缘垫片","","","","底孔 Ø2.5 mm，限深攻丝，检查余深、开裂与松动",""],["F 机装","F 板垫片","绝缘垫片","M3 尼龙","外径 ≤6.5 mm，内径约 3.2 mm，厚 0.5 mm","4","片","0.10","0.40","置于 F 板顶面与螺钉头之间","","","","核对头部覆盖和焊盘间隙，避免压到导线",""],["F 机装","F 板扎带","尼龙扎带","自锁式","宽 2.5 mm，厚 ≤1.2 mm，长约 100 mm","2","条","0.05","0.10","右侧两束，每组三根线共用一条","","","","试穿净孔 4.8 × 3 mm，仅固定绝缘外皮，不压伤导线",""],["水实验","S-A / B","模拟测量模块与探头","DFRobot SEN0244","每套含 1 块模拟转接板和 1 支匹配探头，5 V 供电","2","套","80.00","160.00","每套估 80 元。双杯分别观测，两路在 F 板共地","DFRobot","SEN0244","","每套查 1 块转接板、1 支配套探头及随附线。转接板在干区，勿直接接裸探头","https://wiki.dfrobot.com/sen0244"],["水实验","W1 W2","模块直焊引线","PH2.0 3P 转散线","每路一根，单线绝缘外径 ≤2 mm，模块端按实物查插头，F 板端为 Ø1.2 mm 直焊孔","2","根","2.00","4.00","顶视上至下 G、+、SIG。W1 对应 A，W2 对应 B。核实随附线后避免重复采购","","","","查脚序、线长、绝缘与弯曲半径，不以线色认极性。试配需确认接口负载、寄生电容及模块双向驱动能力",""],["水实验","杯 A / B","透明敞口杯","同型平底杯","平底，插入段外径建议 65–70 mm，杯身和上沿 ≤74 mm，放入膜袋与探头后留余量","2","只","3.00","6.00","A 为试验，B 为空白对照，勿作饮具","","","","平底，插入段外径建议 65–70 mm，杯身和上沿 ≤74 mm，放入膜袋与探头后留余量",""],["水实验","cup_tray","双杯定位托","cup_tray.stl","170 × 88 × 12.4 mm，实体 47.04 cm³","1","件","7.06","7.06","仅定位，不提供防漏功能","","","","170 × 88 × 12.4 mm，实体 47.04 cm³",""],["水实验","实验用液","清水、食盐和食盐水","按次分摊","教学用清水、普通食盐及擦拭耗材","1","份","1.00","1.00","仅计一次实验，不可饮用","","","","教学用清水、普通食盐及擦拭耗材",""],["水实验","量具","配液和测量工具","自备","能量取 10 至 150 mL 的量具、能称取 0.5 g 的秤、独立配液容器","1","组","0.00","0.00","按已有工具计。若需添购可在预算页改价","","","","能量取 10 至 150 mL 的量具、能称取 0.5 g 的秤、独立配液容器",""],["水实验","接水盘","独立接水盘","自备","内底大于 170 × 88 mm，可放下双杯定位托并承接溢水","1","个","0.00","0.00","按已有工具计。定位托不承担接水功能","","","","放入杯托后能承接示例 320 mL 总液量并留余量，确认无渗漏",""],["水实验","教学膜袋","教学用半透膜袋","非医疗教学耗材","同批次允许小离子透过的袋，适配演示杯","2","只","2.00","4.00","仅用于盐水扩散教学，按一次用量估算","","","","同批次允许小离子透过的袋，适配演示杯",""],["水实验","夹具","封袋夹","适配教学膜袋","每袋按两个袋口计，宽度匹配袋宽","4","只","0.60","2.40","单端已封的膜袋按实际用量改价","","","","每袋按两个袋口计，宽度匹配袋宽",""],["水实验","固定夹","探头定位夹","非导电材质","每杯一只，用于固定各自探头和引线","2","只","1.50","3.00","与膜袋保持间隔","","","","两夹向外，确认探头与袋、壁、杯底互不挤压",""],["水实验","干区垫","绝缘泡棉贴","闭孔绝缘背胶","约 3 mm 厚，每块转接板单独固定","2","片","0.50","1.00","转接板始终置于干区，泡棉不提供防水保护","","","","约 3 mm 厚，每块转接板单独固定",""],["辅助盒","aux_case","调理板辅助盒","aux_case.stl","68 × 88 × 26 mm，实体 32.19 cm³","1","件","4.83","4.83","可选，两块板共用，先核对转接板及插头尺寸","","","","68 × 88 × 26 mm，实体 32.19 cm³",""],["辅助盒","aux_lid","调理板辅助盒上盖","aux_lid.stl","68 × 88 × 2.4 mm，实体 14.19 cm³","1","件","2.13","2.13","可选，须和辅助盒配套","","","","68 × 88 × 2.4 mm，实体 14.19 cm³",""],["辅助盒","辅助盒紧固","盘头螺钉","M3 × 8 mm","下杆长度 8 mm，与主盒紧固件同规格","4","颗","0.15","0.60","只用于辅助盒上盖，按 M3 × 0.5 螺距核实","","","","下杆长度 8 mm，与主盒紧固件同规格",""]]</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const [header,...rows]=JSON.parse($("data").textContent);
+const groups=["F 采集","F 机装","水实验","辅助盒"];
+const yuan=c=>"¥"+(c/100).toFixed(2);
+const amount=s=>{if(!/^\d{1,6}(?:\.\d{1,2})?$/.test(s))return null;
+  const [whole,part=""]=s.split(".");return 100*Number(whole)+Number(part.padEnd(2,"0"));};
+const add=(parent,node,text="",cls="")=>{const e=document.createElement(node);e.textContent=text;e.className=cls;parent.append(e);return e};
+const totals=groups.map((g,i)=>{
+  const mark=add($("bar"),"span","","g"+i);
+  const entry=add($("legend"),"div",g,"g"+i);
+  return {mark,value:add(entry,"b")};
+});
+let filter=-1;
+const tabs=["全部",...groups].map((label,i)=>{
+  const b=document.createElement("button");b.textContent=label;
+  b.onclick=()=>{filter=i-1;refresh()};
+  $("filters").insertBefore(b,$("filters").lastElementChild);return b;
+});
+const list=rows.map((r,i)=>{
+  const [group,id,name,pack,spec,n,unit,cost,,note,company,model,stock,check]=r;
+  const tr=add($("items"),"tr");tr.dataset.ref=id;
+  const box=add(tr,"td"),ready=add(box,"input");ready.type="checkbox";ready.setAttribute("aria-label","已备 "+id);
+  const tick=add(box,"span","","print");
+  const desc=add(tr,"td");add(desc,"div",id+"　·　"+group,"tag");add(desc,"b",name);
+  add(desc,"small",[company,model,stock].filter(Boolean).join(" · ")||"按规格选型");
+  const col=add(tr,"td");add(col,"div",pack);add(col,"small",spec);
+  const fold=add(col,"details");add(fold,"summary","来料核对");add(fold,"p",check);add(fold,"p",note);
+  add(col,"small",check,"print");
+  const qty=add(tr,"td");add(qty,"span","数量","mobile");add(qty,"b",n+" "+unit);
+  const entry=add(tr,"td");add(entry,"span","单价（元）","mobile");
+  const input=add(entry,"input","","price");
+  input.value=cost;input.inputMode="decimal";input.autocomplete="off";
+  input.setAttribute("aria-label",id+" 单价（元）");input.setAttribute("aria-describedby","invalid");
+  const fixed=add(entry,"span","","print");
+  const last=add(tr,"td");add(last,"span","小计（元）","mobile");const subtotal=add(last,"span");
+  input.oninput=ready.onchange=refresh;
+  input.onblur=()=>{const c=amount(input.value);if(c!==null)input.value=(c/100).toFixed(2)};
+  return {r,tr,ready,tick,input,fixed,subtotal,fold,g:groups.indexOf(group),query:r.slice(0,14).join(" ").toLowerCase()};
+});
+function refresh(){
+  const q=$("find").value.trim().toLowerCase(),aux=$("aux").checked;
+  const sum=[0,0,0,0],errors=[],invalid=new Set();
+  let count=0,included=0,visible=0;
+  for(const item of list){
+    const {r,tr,g,input,ready,subtotal,fixed,tick}=item,c=amount(input.value);
+    item.use=aux||g!==3;
+    tr.classList.toggle("excluded",!item.use);tr.classList.toggle("done",ready.checked&&item.use);
+    tr.hidden=(filter>=0&&filter!==g)||!item.query.includes(q);
+    if(!tr.hidden)visible++;
+    input.disabled=ready.disabled=!item.use;
+    const bad=item.use&&c===null;
+    input.setAttribute("aria-invalid",String(bad));
+    fixed.textContent=c===null?"无效":(c/100).toFixed(2);
+    tick.textContent=ready.checked?"☑":"☐";
+    if(!item.use){subtotal.textContent="未计入";continue}
+    included++;if(ready.checked)count++;
+    if(bad){errors.push(r[1]);invalid.add(g);subtotal.textContent="待修改";continue}
+    const total=c*Number(r[5]);sum[g]+=total;subtotal.textContent=yuan(total);
+  }
+  tabs.forEach((b,i)=>b.setAttribute("aria-pressed",String(filter===i-1)));
+  $("scope").textContent="双杯配置 · "+(aux?"含辅助盒":"不含辅助盒");
+  $("total").textContent=errors.length?"待修改":yuan(sum.reduce((a,b)=>a+b,0));
+  $("dry").textContent=invalid.has(0)||invalid.has(1)?"待修改":yuan(sum[0]+sum[1]);
+  totals.forEach(({mark,value},i)=>{
+    value.textContent=invalid.has(i)?"待修改":i===3&&!aux?"未计入":yuan(sum[i]);
+    mark.hidden=errors.length>0||sum[i]===0;
+    mark.style.flexGrow=String(sum[i]);
+  });
+  $("count").textContent="已备 "+count+" / "+included+" 项";$("meter").max=included;$("meter").value=count;
+  $("status").textContent="显示 "+visible+" / "+list.length+" 项　·　已计入 "+included+" 项　·　单价最多两位小数";
+  $("empty").hidden=!!visible;
+  $("invalid").hidden=!errors.length;
+  $("invalid").textContent=errors.length?"请检查 "+errors.join("、")+" 的单价，填写 0 至 999999.99。":"";
+  $("save").disabled=$("print").disabled=!!errors.length;
+}
+$("find").oninput=$("aux").onchange=refresh;
+$("clear").onclick=()=>{$("find").value="";refresh();$("find").focus()};
+$("print").onclick=()=>window.print();
+$("reset").onclick=()=>{
+  for(const {r,input,ready,fold} of list){input.value=r[7];ready.checked=false;fold.open=false}
+  filter=-1;$("find").value="";$("aux").checked=true;refresh();
+};
+$("save").onclick=()=>{
+  refresh();if($("save").disabled)return;
+  const records=[[...header,"已备"]];
+  for(const {r,input,ready,use} of list){
+    if(!use)continue;
+    const copy=r.slice(),c=amount(input.value);
+    copy[7]=(c/100).toFixed(2);copy[8]=(c*Number(r[5])/100).toFixed(2);
+    records.push([...copy,ready.checked?"是":"否"]);
+  }
+  const quote=s=>'"'+s.replaceAll('"','""')+'"';
+  const text=records.map(r=>r.map(quote).join(",")).join("\r\n")+"\r\n";
+  const url=URL.createObjectURL(new Blob(["\ufeff",text],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.download="W01-F-预算.csv";a.href=url;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+refresh();
+</script></body></html>

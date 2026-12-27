@@ -14,4 +14,5 @@ if [ -z "${AVR_TOOLCHAIN:-}" ] || [ -z "${AVR_CORE:-}" ]; then
   echo 'Example: AVR_TOOLCHAIN=/path/to/avr-toolchain AVR_CORE=/path/to/ArduinoCore-avr sh tools/build-local.sh' >&2
   exit 2
 fi
-exec sh "$(dirname "$0")/../firmware/build_avr.sh" "$AVR_TOOLCHAIN" "$AVR_CORE"
+sh "$(dirname "$0")/../firmware/build_avr.sh" "$AVR_TOOLCHAIN" "$AVR_CORE"
+sh "$(dirname "$0")/../firmware/fast/build.sh" "$AVR_TOOLCHAIN"

@@ -1,18 +1,28 @@
-# Qingliu W01 D + E · Prototipo digital para enseñar la difusión con dos vasos
+# Qingliu W01 F · Prototipo digital para enseñar la difusión con dos vasos
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Español** · [Português (Brasil)](README.pt-BR.md)
 
 *La interfaz sin conexión, el manual y los documentos de apoyo están en chino simplificado.*
 
-Descarga y descomprime el código fuente. Después, abre el archivo `index.html` del directorio raíz en el navegador. Si consultas el código en línea, puedes ver directamente el [plano de montaje](electronics/assembly.svg), la [descripción de las simulaciones](testing/README.md) y la [lista de componentes](docs/bom.csv).
+> **El W01 no se puede utilizar para hemodiálisis, diagnóstico ni tratamiento. Está prohibido conectarlo a personas, animales, sangre, fluidos corporales, circuitos médicos o equipos clínicos.** Esta versión carece de circuito sanguíneo, actuadores terapéuticos, aislamiento de grado médico y protección frente al agua. Solo se ha completado el prototipo digital. No se han adquirido componentes, fabricado prototipos físicos, grabado el firmware en una placa, impreso piezas, realizado montajes de prueba ni tomado mediciones físicas. Consulta los límites de seguridad del equipo y las propuestas de colaboración con instituciones en [investigaciones futuras](docs/roadmap.md).
 
-**[Abrir la página local del proyecto](index.html)** · [Montaje y desmontaje en 3D](mechanical/viewer.html) · [Panel de observación sin conexión](dashboard/index.html) · [Materiales y presupuesto](docs/cost.html) · [Manual de uso](guide.html)
+**Versión actual · Placa F independiente.** Descomprime el código fuente y abre la simulación de F en el navegador. F utiliza su propio firmware `W01F.hex` y el formato de registro `F1`. Mantén separados las placas, el cableado, el firmware y los registros de F y de las versiones D y E. Todos los resultados proceden de simulaciones digitales. Aún no se ha construido ni probado ningún prototipo físico.
+
+[Simulación de F](testing/fast/index.html) · [Esquema y PCB](electronics/fast/W01F_LCEDA_Std.zip) · [Montaje de la caja](mechanical/fast/assembly.svg) · [Lista de 40 partidas](docs/bom-f.csv) · [Presupuesto editable](docs/cost-f.html) · [Supuestos y límites de las pruebas](testing/fast/README.md)
+
+**Cortes y pulsos breves.** Al alternar la tensión de polarización, el modelo detectó un cable cortado pese a una vía parásita de 68 kΩ. Una vía de 10 kΩ aún puede ocultar el fallo. El comparador detectó un pulso de 20 µs que alcanzaba la tensión de alimentación en los 1.000 instantes de inicio simulados. Algunos cortes breves y otras perturbaciones pueden pasar inadvertidos.
+
+**Circuito de entrada.** La resistencia en serie limita la corriente y el diodo recorta las sobretensiones positivas en las condiciones simuladas. La protección no cubre todas las sobretensiones. Un seguidor de tensión reduce la carga del módulo. Falta medir la corriente que su salida puede suministrar y absorber. U3 utiliza un `MCP6562-E/SN` de Microchip en encapsulado SOIC-8 estrecho. Una placa adaptadora independiente conecta cada patilla directamente al terminal DIP-8 del mismo número.
+
+**Coste estimado.** La unidad para pruebas en seco sin módulos cuesta unos 74,61 CNY, la configuración de dos vasos 263,07 CNY y el conjunto con la caja auxiliar opcional 270,63 CNY. No se han solicitado ofertas a proveedores.
 
 El objetivo a largo plazo es reducir el coste de los servicios de diálisis. El proyecto lo aborda mediante dos líneas de trabajo que se pueden revisar por separado. El W01 utiliza dos vasos abiertos a presión atmosférica, agua limpia y agua con sal para mostrar la difusión de iones pequeños y verificar la adquisición de datos en dos canales y el registro local. La [herramienta de comparación de costes para instituciones](docs/lifecycle.html) permite analizar las compras, la operación y el mantenimiento, los consumibles y el uso real. El coste de los materiales del banco de pruebas no se utiliza para estimar el precio de los servicios médicos.
 
-> **El W01 no se puede utilizar para hemodiálisis, diagnóstico ni tratamiento. Está prohibido conectarlo a personas, animales, sangre, fluidos corporales, circuitos médicos o equipos clínicos.** Esta versión carece de circuito sanguíneo, actuadores terapéuticos, aislamiento de grado médico y protección frente al agua. Solo se ha completado el prototipo digital. No se han adquirido componentes, fabricado prototipos físicos, grabado el firmware en una placa, impreso piezas, realizado montajes de prueba ni tomado mediciones físicas. Consulta los límites de seguridad del equipo y las propuestas de colaboración con instituciones en [investigaciones futuras](docs/roadmap.md).
+## Diseños anteriores · Placa principal D y adaptador E
 
-## Adaptador E para la placa principal D
+Descarga y descomprime el código fuente. Después, abre el archivo `index.html` del directorio raíz en el navegador. Si consultas el código en línea, puedes ver directamente el [plano de montaje](electronics/assembly.svg), la [descripción de las simulaciones](testing/README.md) y la [lista de componentes](docs/bom.csv).
+
+**[Abrir la página local del proyecto](index.html)** · [Montaje y desmontaje en 3D](mechanical/viewer.html) · [Panel de observación sin conexión](dashboard/index.html) · [Materiales y presupuesto](docs/cost.html) · [Manual de uso](guide.html)
 
 [Simulación de E](testing/water/index.html) · [Esquema y PCB de E](electronics/water/W01E_LCEDA_Std.zip) · [Conexiones y pruebas de la placa E](electronics/water/README.md) · [Montaje de la placa](electronics/water/assembly.svg) · [Plano de la caja](mechanical/water/assembly.svg) · [Modelo y límites](testing/water/README.md) · [CSV simulado](testing/water/simulated_water.csv)
 
@@ -40,7 +50,7 @@ El esquema de cableado y la tabla siguientes corresponden al cable anterior de 1
 
 A 10 Hz, 86 400 grupos equivalen a unas 2,4 horas. El diámetro de los orificios nuevos supera en 0,20 mm el recomendado para el terminal propuesto. Todavía hay que comprobar el ajuste y la soldadura con piezas reales. Tampoco se ha confirmado que el módulo pueda suministrar y absorber la corriente necesaria.
 
-## Primeros pasos
+## Primeros pasos con D y E
 
 1. Abre [index.html](index.html) localmente en el navegador. No necesitas servidor, cuenta ni conexión de red. Puedes explorar la demostración con datos sintéticos, girar el modelo o modificar el presupuesto. Comprueba primero el origen de las muestras en el panel de observación. Los datos sintéticos no sirven como prueba de mediciones reales.
 2. En JLCEDA Professional, activa el modo totalmente sin conexión e importa el [paquete conjunto de esquema y PCB de la edición estándar](electronics/W01_LCEDA_Std.zip). Las 126 comprobaciones del editor para la PCB de la revisión D no detectaron problemas. La comprobación del esquema no indicó errores ni advertencias. El [registro del diseño](electronics/README.md) incluye los pasos de reconstrucción. Para ver la placa, puedes abrir directamente el [esquema](electronics/schematic.svg), la [PCB](electronics/pcb.svg) y el [plano de montaje](electronics/assembly.svg).
@@ -49,7 +59,7 @@ A 10 Hz, 86 400 grupos equivalen a unas 2,4 horas. El diámetro de los orificios
 
 ## Cómo repetir las comprobaciones
 
-Consulta el [resumen de las comprobaciones sin conexión](docs/validation.txt). Para repetirlas localmente necesitas Python 3.9+, un compilador de C++11 y Node.js 18+. El programa de comprobación actualiza dos informes de validación en JSON y no abre el puerto serie. Al recompilar se actualizan los dos archivos HEX y sus informes de uso de memoria.
+Consulta el [resumen de las comprobaciones sin conexión](docs/validation.txt). Para repetirlas localmente necesitas Python 3.9+, un compilador de C++11 y Node.js 18+. El programa de comprobación actualiza dos informes de validación en JSON y no abre el puerto serie. `tools/build-local.sh` genera `W01.hex`, `W01E.hex` y `W01F.hex` con sus informes de uso de memoria. La regresión completa requiere los tres archivos HEX.
 
 ```sh
 # Comprueba primero el código fuente, el diseño, la mecánica, la lista de materiales y la interfaz
@@ -60,9 +70,9 @@ AVR_TOOLCHAIN=/path/to/avr-toolchain AVR_CORE=/path/to/ArduinoCore-avr sh tools/
 sh testing/check.sh
 ```
 
-El paquete de código fuente no incluye el compilador, el núcleo de Arduino ni el HEX ya enlazado. Para verificar el firmware de destino, usa avr-gcc 7.3.0-atmel3.6.1-arduino7 y Arduino AVR Boards 1.8.8. Consulta la [documentación del firmware](firmware/README.md). La regresión completa verifica el SHA-256 del archivo compilado. La página estática del manual ya está generada. Si modificas el Markdown, puedes actualizarla con Node.js y el paquete marked instalados localmente mediante `node tools/guide.cjs`.
+El paquete de código fuente no incluye el compilador, el núcleo de Arduino ni el HEX ya enlazado. Para verificar el firmware de destino, usa avr-gcc 7.3.0-atmel3.6.1-arduino7 y Arduino AVR Boards 1.8.8. Consulta la [documentación del firmware](firmware/README.md). La regresión completa verifica la suma SHA-256 de cada archivo compilado. La página estática del manual ya está generada. Si modificas el Markdown, puedes actualizarla con Node.js y el paquete marked instalados localmente mediante `node tools/guide.cjs`.
 
-Tras modificar la lista de materiales, ejecuta estos dos comandos de generación y repite todas las comprobaciones. Si cambias un modelo de componente o el diseño, también debes actualizar los resultados esperados definidos de forma independiente, volver a revisar los encapsulados y sus huellas en la placa y ejecutar las comprobaciones de la edición profesional. Las [huellas digitales de los archivos](electronics/review.json) incluidas en la entrega solo sirven para detectar cambios respecto a la versión original. Si modificas archivos de diseño, las comprobaciones de esta versión indicarán las diferencias. No sobrescribas las huellas digitales para eludir la revisión técnica.
+Si cambias la lista de F, regenera la página del presupuesto con `python3 -B docs/cost-f.py`. Si modificas la lista de materiales de D y E, ejecuta estos dos comandos de generación y repite todas las comprobaciones. Si cambias un modelo de componente o el diseño, también debes actualizar los resultados esperados definidos de forma independiente, volver a revisar los encapsulados y sus huellas en la placa y ejecutar las comprobaciones de la edición profesional. Las [huellas digitales de los archivos](electronics/review.json) incluidas en la entrega solo sirven para detectar cambios respecto a la versión original. Si modificas archivos de diseño, las comprobaciones de esta versión indicarán las diferencias. No sobrescribas las huellas digitales para eludir la revisión técnica.
 
 ```sh
 python3 -B tools/parts.py
@@ -73,9 +83,9 @@ Las pruebas de regresión opcionales del navegador requieren Playwright y Chrome
 
 ## Código fuente y datos
 
-Esta copia del código fuente incluye los proyectos D y E de la edición estándar de JLCEDA, modelos editables, código fuente del firmware, pruebas y datos sintéticos. De las revisiones anteriores solo se incluyen los datos comparativos necesarios para los informes. No se adjuntan la base de datos del proyecto de la edición profesional, los registros originales de ejecución ni los archivos de datos adquiridos por los usuarios.
+Esta copia del código fuente incluye los proyectos D, E y F de la edición estándar de JLCEDA, modelos editables, código fuente del firmware, pruebas y datos sintéticos. De las revisiones anteriores solo se incluyen los datos comparativos necesarios para los informes. No se adjuntan la base de datos del proyecto de la edición profesional, los registros originales de ejecución ni los archivos de datos adquiridos por los usuarios.
 
-El panel de observación funciona sin conexión. No introduzcas datos de pacientes. Git ignora de forma predeterminada los archivos `W01-*.csv` exportados manualmente y el directorio `local-data/`. Aun así, revisa los archivos nuevos antes de confirmar cambios. Ejecuta `python3 -B tools/pack.py` para generar un paquete de código fuente a partir de una lista fija de archivos, con una tabla de sumas de comprobación SHA-256.
+El panel de observación funciona sin conexión. No introduzcas datos de pacientes. Git ignora de forma predeterminada los archivos `W01-*.csv` exportados manualmente y el directorio `local-data/`. Aun así, revisa los archivos nuevos antes de confirmar cambios. Ejecuta `python3 -B tools/pack.py` para generar el paquete `W01_F_sources_local.zip` a partir de una lista fija de archivos, con una tabla de sumas de comprobación SHA-256.
 
 ## Licencia
 

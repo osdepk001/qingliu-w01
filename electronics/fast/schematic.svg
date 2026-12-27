@@ -1,0 +1,475 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1960 1390" width="1960" height="1390" stroke-linecap="round" stroke-linejoin="round" font-family="Arial, sans-serif"><title>W01 F / 独立采集板原理图</title>
+<rect x="0" y="0" width="1960" height="1390" rx="0" fill="#ffffff" stroke="none"/>
+<text x="60" y="60" font-size="25.080000000000002" font-weight="bold" fill="#173D50" text-anchor="start">QINGLIU    /    W01 F      +      WATER LAB     /     DUAL INPUT RECORDER</text>
+<text x="60" y="95" font-size="14.520000000000001" font-weight="400" fill="#9E4347" text-anchor="start">USB POWER ONLY     /     DRY ENCLOSURE     /     NO MEDICAL USE</text>
+<text x="1640" y="60" font-size="14.520000000000001" font-weight="400" fill="#173D50" text-anchor="start">104 x 72 mm       /       1 OF 1</text>
+<polyline points="60 120 1900 120" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="560 157 560 1295" stroke="#CEDBDB" stroke-width="1.8" fill="none"/>
+<polyline points="1380 157 1380 1295" stroke="#CEDBDB" stroke-width="1.8" fill="none"/>
+<text x="60" y="177" font-size="17.16" font-weight="bold" fill="#077769" text-anchor="start">01    NANO CLASSIC     /     USB UP</text>
+<polyline points="406 704 414 696" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="406 696 414 704" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="406 674 414 666" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="406 666 414 674" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="406 644 414 636" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="406 636 414 644" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="410 610 460 610" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="474" y="603" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">GND</text>
+<polyline points="410 580 460 580" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="474" y="573" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">TRIP_A</text>
+<polyline points="410 550 460 550" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="474" y="543" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">TRIP_B</text>
+<polyline points="406 524 414 516" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="406 516 414 524" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="410 490 460 490" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="474" y="483" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">BIAS_A</text>
+<polyline points="410 460 460 460" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="474" y="453" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">BIAS_B</text>
+<polyline points="406 434 414 426" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="406 426 414 434" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="406 404 414 396" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="406 396 414 404" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="406 374 414 366" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="406 366 414 374" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="406 344 414 336" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="406 336 414 344" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="406 314 414 306" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="406 306 414 314" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="406 284 414 276" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="406 276 414 284" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 284 194 276" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 276 194 284" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 314 194 306" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 306 194 314" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 344 194 336" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 336 194 344" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="190 370 70 370" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="84" y="363" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">ADC_A</text>
+<polyline points="190 400 70 400" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="84" y="393" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">ADC_B</text>
+<polyline points="186 434 194 426" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 426 194 434" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 464 194 456" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 456 194 464" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 494 194 486" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 486 194 494" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 524 194 516" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 516 194 524" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 554 194 546" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 546 194 554" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 584 194 576" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 576 194 584" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="190 610 70 610" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="84" y="603" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">V5</text>
+<polyline points="186 644 194 636" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 636 194 644" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="190 670 70 670" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="84" y="663" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">GND</text>
+<polyline points="186 704 194 696" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="186 696 194 704" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="60" y="810" font-size="17.16" font-weight="bold" fill="#077769" text-anchor="start">02    SHARED CLAMP    /    LOCAL BYPASS</text>
+<polyline points="80 930 140 930" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="94" y="923" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">V5</text>
+<polyline points="220 930 260 930" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="274" y="923" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">CLAMP</text>
+<polyline points="260 930 360 930" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="440 930 470 930" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="484" y="923" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">GND</text>
+<polyline points="80 1080 200 1080" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="280 1080 360 1080" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="94" y="1073" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">V5</text>
+<text x="374" y="1073" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">GND</text>
+<text x="445" y="1085" font-size="13.200000000000001" font-weight="400" fill="#077769" text-anchor="start">BY U2</text>
+<polyline points="80 1210 200 1210" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="280 1210 360 1210" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="94" y="1203" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">V5</text>
+<text x="374" y="1203" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">GND</text>
+<text x="445" y="1215" font-size="13.200000000000001" font-weight="400" fill="#077769" text-anchor="start">BY U3</text>
+<text x="610" y="177" font-size="17.16" font-weight="bold" fill="#077769" text-anchor="start">03    CHANNEL A     /     POWER, BIAS AND POSITIVE LIMIT</text>
+<polyline points="780 310 840 310" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="854" y="303" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">GND</text>
+<polyline points="780 370 930 370" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="944" y="363" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">V_A</text>
+<polyline points="930 370 1040 370" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="1120 370 1270 370" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1284" y="363" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">V5</text>
+<polyline points="990 260 1110 260" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="1190 260 1270 260" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1004" y="253" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">V_A</text>
+<text x="1284" y="253" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">GND</text>
+<polyline points="780 430 830 430" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="844" y="423" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">SIG_A</text>
+<polyline points="830 430 940 430" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="1020 430 1080 430" stroke="#077769" stroke-width="1.8" fill="none"/>
+<circle cx="1080" cy="430" r="3" fill="#077769" stroke="none" stroke-width="0"/>
+<text x="1094" y="423" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">P_A</text>
+<polyline points="1080 430 1150 430" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="1230 430 1270 430" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1284" y="423" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">CLAMP</text>
+<polyline points="1080 430 1080 530" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="1080 530 1150 530" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="1230 530 1270 530" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1284" y="523" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">BIAS_A</text>
+<text x="630" y="535" font-size="17.16" font-weight="bold" fill="#077769" text-anchor="start">D5</text>
+<text x="700" y="535" font-size="14.520000000000001" font-weight="400" fill="#173D50" text-anchor="start">SWITCHED BIAS</text>
+<polyline points="820 645 940 645" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="1020 645 1100 645" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="834" y="638" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">OUT_A</text>
+<text x="1114" y="638" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">ADC_A</text>
+<text x="630" y="650" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">ADC INPUT</text>
+<text x="610" y="767" font-size="17.16" font-weight="bold" fill="#077769" text-anchor="start">04    CHANNEL B     /     POWER, BIAS AND POSITIVE LIMIT</text>
+<polyline points="780 900 840 900" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="854" y="893" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">GND</text>
+<polyline points="780 960 930 960" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="944" y="953" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">V_B</text>
+<polyline points="930 960 1040 960" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="1120 960 1270 960" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1284" y="953" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">V5</text>
+<polyline points="990 850 1110 850" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="1190 850 1270 850" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1004" y="843" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">V_B</text>
+<text x="1284" y="843" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">GND</text>
+<polyline points="780 1020 830 1020" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="844" y="1013" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">SIG_B</text>
+<polyline points="830 1020 940 1020" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="1020 1020 1080 1020" stroke="#077769" stroke-width="1.8" fill="none"/>
+<circle cx="1080" cy="1020" r="3" fill="#077769" stroke="none" stroke-width="0"/>
+<text x="1094" y="1013" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">P_B</text>
+<polyline points="1080 1020 1150 1020" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="1230 1020 1270 1020" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1284" y="1013" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">CLAMP</text>
+<polyline points="1080 1020 1080 1120" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="1080 1120 1150 1120" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="1230 1120 1270 1120" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1284" y="1113" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">BIAS_B</text>
+<text x="630" y="1125" font-size="17.16" font-weight="bold" fill="#077769" text-anchor="start">D6</text>
+<text x="700" y="1125" font-size="14.520000000000001" font-weight="400" fill="#173D50" text-anchor="start">SWITCHED BIAS</text>
+<polyline points="820 1235 940 1235" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="1020 1235 1100 1235" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="834" y="1228" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">OUT_B</text>
+<text x="1114" y="1228" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">ADC_B</text>
+<text x="630" y="1240" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">ADC INPUT</text>
+<text x="1420" y="177" font-size="17.16" font-weight="bold" fill="#077769" text-anchor="start">05    UNITY BUFFER</text>
+<polyline points="1530 330 1420 330" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1434" y="323" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">OUT_A</text>
+<polyline points="1530 390 1420 390" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1434" y="383" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">OUT_A</text>
+<polyline points="1530 450 1420 450" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1434" y="443" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">P_A</text>
+<polyline points="1530 510 1420 510" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1434" y="503" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">GND</text>
+<polyline points="1770 510 1820 510" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1834" y="503" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">P_B</text>
+<polyline points="1770 450 1820 450" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1834" y="443" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">OUT_B</text>
+<polyline points="1770 390 1820 390" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1834" y="383" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">OUT_B</text>
+<polyline points="1770 330 1820 330" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1834" y="323" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">V5</text>
+<text x="1420" y="630" font-size="14.520000000000001" font-weight="400" fill="#077769" text-anchor="start">DIP8   /   PCB NOTCH RIGHT</text>
+<text x="1420" y="670" font-size="14.520000000000001" font-weight="400" fill="#173D50" text-anchor="start">OUTA TO INA-     /     OUTB TO INB-</text>
+<text x="1420" y="767" font-size="17.16" font-weight="bold" fill="#077769" text-anchor="start">06    DUAL TRIP</text>
+<polyline points="1530 920 1420 920" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1434" y="913" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">TRIP_A</text>
+<polyline points="1530 980 1420 980" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1434" y="973" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">CLAMP</text>
+<polyline points="1530 1040 1420 1040" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1434" y="1033" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">OUT_A</text>
+<polyline points="1530 1100 1420 1100" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1434" y="1093" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">GND</text>
+<polyline points="1770 1100 1820 1100" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1834" y="1093" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">OUT_B</text>
+<polyline points="1770 1040 1820 1040" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1834" y="1033" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">CLAMP</text>
+<polyline points="1770 980 1820 980" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1834" y="973" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">TRIP_B</text>
+<polyline points="1770 920 1820 920" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="1834" y="913" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">V5</text>
+<text x="1420" y="1220" font-size="14.520000000000001" font-weight="400" fill="#077769" text-anchor="start">SOIC8    /    1 TO 1 CARRIER ONLY</text>
+<text x="1420" y="1260" font-size="14.520000000000001" font-weight="400" fill="#173D50" text-anchor="start">PUSH-PULL    /    TRIP A TO D2    /    TRIP B TO D3</text>
+<polyline points="60 1320 1900 1320" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="60" y="1358" font-size="14.520000000000001" font-weight="400" fill="#173D50" text-anchor="start">TOP VIEW    /    USB LEFT ON PCB    /    NO EXTERNAL SUPPLY    /    KEEP V_A AND V_B SEPARATE</text>
+<text x="1440" y="1358" font-size="14.520000000000001" font-weight="400" fill="#9E4347" text-anchor="start">W01 F     /     SOFTWARE STUDY ONLY</text>
+<path d="M 1110 260 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 1190 260 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="1130 260 1146 260" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="1146 248 1146 272" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="1170 260 1154 260" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="1154 248 1154 272" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="1130" y="239" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">C1</text>
+<text x="1130" y="284" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">100n</text>
+<path d="M 1110 850 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 1190 850 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="1130 850 1146 850" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="1146 838 1146 862" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="1170 850 1154 850" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="1154 838 1154 862" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="1130" y="829" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">C2</text>
+<text x="1130" y="874" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">100n</text>
+<path d="M 200 1080 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 280 1080 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="220 1080 236 1080" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="236 1068 236 1092" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="260 1080 244 1080" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="244 1068 244 1092" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="220" y="1059" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">C3</text>
+<text x="220" y="1104" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">100n</text>
+<path d="M 200 1210 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 280 1210 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="220 1210 236 1210" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="236 1198 236 1222" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="260 1210 244 1210" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="244 1198 244 1222" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="220" y="1189" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">C4</text>
+<text x="220" y="1234" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">100n</text>
+<path d="M 1150 430 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 1230 430 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="1170 430 1180 430 1180 420 1199 430 1180 440 1180 430" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="1199 420 1199 440" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="1199 430 1210 430" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="1170" y="409" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">D1</text>
+<text x="1170" y="454" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">1N4148</text>
+<path d="M 1150 1020 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 1230 1020 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="1170 1020 1180 1020 1180 1010 1199 1020 1180 1030 1180 1020" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="1199 1010 1199 1030" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="1199 1020 1210 1020" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="1170" y="999" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">D2</text>
+<text x="1170" y="1044" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">1N4148</text>
+<path d="M 1040 370 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 1120 370 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="1060 370 1100 370" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="1065 363 1065 377 1095 377 1095 363 1065 363" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="1064 384 1069 384 1091 356" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="1060" y="349" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">F1</text>
+<text x="1060" y="394" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">PPTC 50mA</text>
+<path d="M 1040 960 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 1120 960 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="1060 960 1100 960" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="1065 953 1065 967 1095 967 1095 953 1065 953" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="1064 974 1069 974 1091 946" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="1060" y="939" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">F2</text>
+<text x="1060" y="984" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">PPTC 50mA</text>
+<path d="M 940 430 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 1020 430 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="960 430 964 430 964 423 996 423 996 437 964 437 964 430" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="996 430 1000 430" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="960" y="409" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">R1</text>
+<text x="960" y="454" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">22k</text>
+<path d="M 940 1020 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 1020 1020 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="960 1020 964 1020 964 1013 996 1013 996 1027 964 1027 964 1020" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="996 1020 1000 1020" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="960" y="999" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">R2</text>
+<text x="960" y="1044" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">22k</text>
+<path d="M 1150 530 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 1230 530 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="1170 530 1174 530 1174 523 1206 523 1206 537 1174 537 1174 530" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="1206 530 1210 530" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="1170" y="509" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">R3</text>
+<text x="1170" y="554" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">330k</text>
+<path d="M 1150 1120 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 1230 1120 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="1170 1120 1174 1120 1174 1113 1206 1113 1206 1127 1174 1127 1174 1120" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="1206 1120 1210 1120" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="1170" y="1099" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">R4</text>
+<text x="1170" y="1144" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">330k</text>
+<path d="M 140 930 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 220 930 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="160 930 164 930 164 923 196 923 196 937 164 937 164 930" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="196 930 200 930" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="160" y="909" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">R5</text>
+<text x="160" y="954" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">330R</text>
+<path d="M 360 930 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 440 930 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="380 930 384 930 384 923 416 923 416 937 384 937 384 930" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="416 930 420 930" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="380" y="909" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">R6</text>
+<text x="380" y="954" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">470R</text>
+<path d="M 940 645 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 1020 645 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="960 645 964 645 964 638 996 638 996 652 964 652 964 645" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="996 645 1000 645" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="960" y="624" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">R7</text>
+<text x="960" y="669" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">1k</text>
+<path d="M 940 1235 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 1020 1235 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="960 1235 964 1235 964 1228 996 1228 996 1242 964 1242 964 1235" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="996 1235 1000 1235" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="960" y="1214" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">R8</text>
+<text x="960" y="1259" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">1k</text>
+<rect x="210" y="250" width="180" height="470" rx="0" fill="#FFFDF6" stroke="#9E4347"/>
+<rect x="270" y="250" width="60" height="14" rx="0" fill="#FFFDF6" stroke="#9E4347"/>
+<path d="M 410 700 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="378" y="704" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">TX</text>
+<text x="406" y="695" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">1</text>
+<path d="M 410 670 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="378" y="674" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">RX</text>
+<text x="406" y="665" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">2</text>
+<path d="M 410 640 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="378" y="644" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">RST</text>
+<text x="406" y="635" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">3</text>
+<path d="M 410 610 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="378" y="614" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">GND</text>
+<text x="406" y="605" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">4</text>
+<path d="M 410 580 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="378" y="584" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">D2</text>
+<text x="406" y="575" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">5</text>
+<path d="M 410 550 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="378" y="554" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">D3</text>
+<text x="406" y="545" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">6</text>
+<path d="M 410 520 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="378" y="524" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">D4</text>
+<text x="406" y="515" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">7</text>
+<path d="M 410 490 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="378" y="494" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">D5</text>
+<text x="406" y="485" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">8</text>
+<path d="M 410 460 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="378" y="464" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">D6</text>
+<text x="406" y="455" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">9</text>
+<path d="M 410 430 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="378" y="434" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">D7</text>
+<text x="406" y="425" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">10</text>
+<path d="M 410 400 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="378" y="404" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">D8</text>
+<text x="406" y="395" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">11</text>
+<path d="M 410 370 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="378" y="374" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">D9</text>
+<text x="406" y="365" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">12</text>
+<path d="M 410 340 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="378" y="344" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">D10</text>
+<text x="406" y="335" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">13</text>
+<path d="M 410 310 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="378" y="314" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">D11</text>
+<text x="406" y="305" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">14</text>
+<path d="M 410 280 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="378" y="284" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">D12</text>
+<text x="406" y="275" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">15</text>
+<path d="M 190 280 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="222" y="284" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">D13</text>
+<text x="194" y="275" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">16</text>
+<path d="M 190 310 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="222" y="314" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">3V3</text>
+<text x="194" y="305" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">17</text>
+<path d="M 190 340 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="222" y="344" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">AREF</text>
+<text x="194" y="335" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">18</text>
+<path d="M 190 370 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="222" y="374" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">A0</text>
+<text x="194" y="365" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">19</text>
+<path d="M 190 400 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="222" y="404" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">A1</text>
+<text x="194" y="395" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">20</text>
+<path d="M 190 430 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="222" y="434" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">A2</text>
+<text x="194" y="425" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">21</text>
+<path d="M 190 460 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="222" y="464" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">A3</text>
+<text x="194" y="455" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">22</text>
+<path d="M 190 490 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="222" y="494" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">A4</text>
+<text x="194" y="485" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">23</text>
+<path d="M 190 520 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="222" y="524" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">A5</text>
+<text x="194" y="515" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">24</text>
+<path d="M 190 550 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="222" y="554" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">A6</text>
+<text x="194" y="545" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">25</text>
+<path d="M 190 580 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="222" y="584" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">A7</text>
+<text x="194" y="575" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">26</text>
+<path d="M 190 610 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="222" y="614" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">5V</text>
+<text x="194" y="605" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">27</text>
+<path d="M 190 640 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="222" y="644" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">RST</text>
+<text x="194" y="635" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">28</text>
+<path d="M 190 670 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="222" y="674" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">GND</text>
+<text x="194" y="665" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">29</text>
+<path d="M 190 700 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="222" y="704" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">VIN</text>
+<text x="194" y="695" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">30</text>
+<text x="218" y="216" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">U1</text>
+<text x="218" y="236" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">Nano Classic 5V</text>
+<rect x="1550" y="295" width="200" height="250" rx="0" fill="#FFFDF6" stroke="#9E4347"/>
+<rect x="1630" y="295" width="40" height="14" rx="0" fill="#FFFDF6" stroke="#9E4347"/>
+<path d="M 1530 330 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1562" y="334" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">OUTA</text>
+<text x="1534" y="325" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">1</text>
+<path d="M 1530 390 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1562" y="394" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">INA-</text>
+<text x="1534" y="385" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">2</text>
+<path d="M 1530 450 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1562" y="454" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">INA+</text>
+<text x="1534" y="445" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">3</text>
+<path d="M 1530 510 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1562" y="514" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">VSS</text>
+<text x="1534" y="505" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">4</text>
+<path d="M 1770 510 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1738" y="514" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">INB+</text>
+<text x="1766" y="505" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">5</text>
+<path d="M 1770 450 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1738" y="454" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">INB-</text>
+<text x="1766" y="445" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">6</text>
+<path d="M 1770 390 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1738" y="394" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">OUTB</text>
+<text x="1766" y="385" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">7</text>
+<path d="M 1770 330 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1738" y="334" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">VDD</text>
+<text x="1766" y="325" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">8</text>
+<text x="1555" y="255" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">U2</text>
+<text x="1555" y="275" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">MCP6002-I/P</text>
+<rect x="1550" y="885" width="200" height="250" rx="0" fill="#FFFDF6" stroke="#9E4347"/>
+<rect x="1630" y="885" width="40" height="14" rx="0" fill="#FFFDF6" stroke="#9E4347"/>
+<path d="M 1530 920 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1562" y="924" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">OUTA</text>
+<text x="1534" y="915" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">1</text>
+<path d="M 1530 980 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1562" y="984" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">INA-</text>
+<text x="1534" y="975" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">2</text>
+<path d="M 1530 1040 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1562" y="1044" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">INA+</text>
+<text x="1534" y="1035" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">3</text>
+<path d="M 1530 1100 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1562" y="1104" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">VSS</text>
+<text x="1534" y="1095" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">4</text>
+<path d="M 1770 1100 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1738" y="1104" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">INB+</text>
+<text x="1766" y="1095" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">5</text>
+<path d="M 1770 1040 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1738" y="1044" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">INB-</text>
+<text x="1766" y="1035" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">6</text>
+<path d="M 1770 980 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1738" y="984" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">OUTB</text>
+<text x="1766" y="975" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">7</text>
+<path d="M 1770 920 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1738" y="924" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">VDD</text>
+<text x="1766" y="915" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">8</text>
+<text x="1555" y="845" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">U3</text>
+<text x="1555" y="865" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">MCP6562-E/SN</text>
+<rect x="630" y="290" width="130" height="160" rx="0" fill="#FFFDF6" stroke="#9E4347"/>
+<path d="M 780 310 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="748" y="314" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">G</text>
+<text x="776" y="305" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">1</text>
+<path d="M 780 370 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="748" y="374" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">+</text>
+<text x="776" y="365" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">2</text>
+<path d="M 780 430 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="748" y="434" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">SIG</text>
+<text x="776" y="425" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">3</text>
+<text x="640" y="250" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">W1</text>
+<text x="640" y="270" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">MODULE A</text>
+<rect x="630" y="880" width="130" height="160" rx="0" fill="#FFFDF6" stroke="#9E4347"/>
+<path d="M 780 900 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="748" y="904" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">G</text>
+<text x="776" y="895" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">1</text>
+<path d="M 780 960 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="748" y="964" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">+</text>
+<text x="776" y="955" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">2</text>
+<path d="M 780 1020 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="748" y="1024" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">SIG</text>
+<text x="776" y="1015" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">3</text>
+<text x="640" y="840" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">W2</text>
+<text x="640" y="860" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">MODULE B</text>
+</svg>

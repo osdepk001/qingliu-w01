@@ -21,3 +21,6 @@ W01-*.csv
 /w01-bundle-*/
 /firmware/build/*.hex
 /SHA256SUMS.txt
+# Offline editor backups and local native databases
+*.epro2
+/electronics/*_backup/
