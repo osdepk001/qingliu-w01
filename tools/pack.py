@@ -5,8 +5,8 @@ root=Path(__file__).resolve().parent.parent
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--portable', action='store_true', help='accepted for compatibility, always builds a source bundle')
 args=parser.parse_args()
-folder='W01_RevD/'
-bundle=root/'W01_RevD_sources_local.zip'
+folder='W01_E/'
+bundle=root/'W01_E_sources_local.zip'
 # Only these reviewed paths ship. Never include later CSV logs or project backups.
 paths="""
 .gitattributes
@@ -192,6 +192,39 @@ testing/serial/mutations.py
 testing/serial/result.json
 testing/serial/run.py
 testing/session.txt
+electronics/water/README.md
+electronics/water/W01E_LCEDA_Std.zip
+electronics/water/assembly.svg
+electronics/water/check.py
+electronics/water/checks.json
+electronics/water/eda/PCB_W01E.json
+electronics/water/eda/SCH_W01E.json
+electronics/water/generate.py
+electronics/water/pcb.svg
+electronics/water/pins.csv
+electronics/water/schematic.svg
+firmware/build/W01E.size.txt
+firmware/tests/water.cpp
+mechanical/water/README.md
+mechanical/water/assembly.svg
+mechanical/water/casework.py
+mechanical/water/validation.json
+mechanical/water/water_case.stl
+mechanical/water/water_lid.stl
+testing/water/README.md
+testing/water/browser.cjs
+testing/water/coverage.py
+testing/water/emulation.json
+testing/water/index.html
+testing/water/model.py
+testing/water/protocol.py
+testing/water/report.py
+testing/water/report.tpl
+testing/water/review.json
+testing/water/simulated_water.csv
+testing/water/steps.json
+testing/water/vectors.json
+testing/water/verify.py
 """.splitlines()
 items=[root/path for path in paths if path]
 executables={'firmware/build_avr.sh','firmware/test.sh','tools/build-local.sh','tools/check.sh'}
@@ -201,7 +234,11 @@ assert len(items)==len(set(items))
 assert all(p.is_file() and not p.is_symlink() and root in p.resolve().parents for p in items)
 review=json.loads((root/'electronics/review.json').read_text())
 expected=dict(review['sha256'])
+for name,digest in json.loads((root/'testing/water/review.json').read_text())['sha256'].items():
+    assert expected.get(name,digest)==digest
+    expected[name]=digest
 expected.pop('firmware/build/W01.hex')
+expected.pop('firmware/build/W01E.hex')
 assert set(expected)<={p.relative_to(root).as_posix() for p in items}
 # Fixed metadata avoids disclosing local mtimes, and makes repeated builds comparable.
 # Validate before replacing a prior delivery. A failed build leaves that file intact.

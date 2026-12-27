@@ -127,7 +127,7 @@
   "scope": "Synthetic Arduino API, virtual clock and UART only. No board or HEX execution.",
   "sources_sha256": {
     "W01.ino": "e31f9f6bf49f2e4b1fe7bd3eaa880de89a416bcd83f7152fa72c2fc6b1076722",
-    "W01Core.h": "802e40e08438ee28d8379ab2be26b03461b7c32a03011e799d63455dea9c6ecd",
+    "W01Core.h": "fc4a611502bf64cbde1b3b309c31a6b22aaf6a0c5a3ed2c87aef170715e26fe6",
     "Arduino.h": "7a2d48ce96ee260e631ba94ea33f177e8647615b51c55fb50cb29a97ae2e288d",
     "stress.cpp": "6926f148aabbad8dc3b18c110d97d3939d783f9d589e85bf56ff2fb9baf4331d"
   },

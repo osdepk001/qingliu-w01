@@ -1,0 +1,293 @@
+{
+  "scope": "E water adapter simulation only. No hardware tested.",
+  "units": "V, ohm, A, F unless otherwise indicated; positive signal current leaves module",
+  "grid": {
+    "ref": [
+      4.5,
+      5.0
+    ],
+    "pptc": [
+      7.3,
+      11.1
+    ],
+    "load": [
+      0.003,
+      0.006
+    ],
+    "hs": [
+      4653.0,
+      4747.0
+    ],
+    "hb": [
+      9900.0,
+      10100.0
+    ],
+    "board": [
+      4653.0,
+      4747.0
+    ],
+    "down": [
+      21780.0,
+      22220.0
+    ],
+    "leak": [
+      -3e-07,
+      3e-07
+    ],
+    "sig": [
+      0.0,
+      2.3
+    ],
+    "source": [
+      0.0,
+      1000.0
+    ]
+  },
+  "extended_leak_A": [
+    -1e-06,
+    1e-06
+  ],
+  "capacitance_F": [
+    4.23e-06,
+    5.17e-06
+  ],
+  "nominal": {
+    "ref": 5.0,
+    "pptc": 9.2,
+    "load": 0.003,
+    "hs": 4700.0,
+    "hb": 10000.0,
+    "board": 4700.0,
+    "down": 22000.0,
+    "leak": 0.0,
+    "sig": 0.0,
+    "source": 0.0
+  },
+  "endpoints_per_grid": 1024,
+  "low_max": 120,
+  "high_min": 560,
+  "rail_min": 720,
+  "adc_error_counts": 8,
+  "cases": [
+    {
+      "id": "normal",
+      "expected": "ok",
+      "counts": [223, 523],
+      "ideal_030uA": [232, 514],
+      "ideal_up_to_1uA": [231, 515],
+      "points": 2048
+    },
+    {
+      "id": "sig_open",
+      "expected": "high",
+      "counts": [589, 625],
+      "ideal_030uA": [599, 616],
+      "ideal_up_to_1uA": [597, 617],
+      "points": 2048
+    },
+    {
+      "id": "rail",
+      "expected": "rail",
+      "counts": [817, 850],
+      "ideal_030uA": [825, 842],
+      "ideal_up_to_1uA": [825, 842],
+      "points": 2048
+    },
+    {
+      "id": "ground",
+      "expected": "low",
+      "counts": [0, 8],
+      "ideal_030uA": [0, 0],
+      "ideal_up_to_1uA": [0, 0],
+      "points": 2048
+    },
+    {
+      "id": "return_open",
+      "expected": "low",
+      "counts": [0, 13],
+      "ideal_030uA": [0, 1],
+      "ideal_up_to_1uA": [0, 5],
+      "points": 2048
+    },
+    {
+      "id": "return_4700k",
+      "expected": "low",
+      "counts": [0, 17],
+      "ideal_030uA": [3, 6],
+      "ideal_up_to_1uA": [0, 9],
+      "points": 2048
+    },
+    {
+      "id": "return_4000k",
+      "expected": "low",
+      "counts": [0, 18],
+      "ideal_030uA": [3, 7],
+      "ideal_up_to_1uA": [0, 10],
+      "points": 2048
+    },
+    {
+      "id": "return_1000k",
+      "expected": "low",
+      "counts": [8, 34],
+      "ideal_030uA": [19, 23],
+      "ideal_up_to_1uA": [16, 26],
+      "points": 2048
+    },
+    {
+      "id": "return_220k",
+      "expected": "low",
+      "counts": [76, 104],
+      "ideal_030uA": [87, 93],
+      "ideal_up_to_1uA": [84, 96],
+      "points": 2048
+    },
+    {
+      "id": "normal_zero",
+      "expected": "ok",
+      "counts": [223, 281],
+      "ideal_030uA": [232, 272],
+      "ideal_up_to_1uA": [231, 273],
+      "points": 1024
+    },
+    {
+      "id": "normal_2300mV",
+      "expected": "ok",
+      "counts": [460, 523],
+      "ideal_030uA": [469, 514],
+      "ideal_up_to_1uA": [468, 515],
+      "points": 1024
+    },
+    {
+      "id": "matched_before",
+      "expected": "ok",
+      "counts": [338, 354],
+      "ideal_030uA": [346, 346],
+      "ideal_up_to_1uA": [346, 346],
+      "points": 1
+    },
+    {
+      "id": "matched_after",
+      "expected": "high",
+      "counts": [602, 618],
+      "ideal_030uA": [610, 610],
+      "ideal_up_to_1uA": [610, 610],
+      "points": 1
+    }
+  ],
+  "old_matched_source": {
+    "matched_signal_V": 1.0477777462,
+    "D": [176, 176],
+    "E": [346, 610]
+  },
+  "E_matched_signal_V": [
+    3.200731,
+    3.646566
+  ],
+  "limitations": [
+    {
+      "id": "excess_source_100k",
+      "actual": 570,
+      "indication": "high"
+    },
+    {
+      "id": "excess_leak_60uA",
+      "actual": 270,
+      "indication": "ok"
+    },
+    {
+      "id": "parasitic_68k",
+      "actual": 236,
+      "indication": "ok"
+    },
+    {
+      "id": "missing_bias_2300mV",
+      "actual": 330,
+      "indication": "ok"
+    },
+    {
+      "id": "missing_bias_zero",
+      "actual": 0,
+      "indication": "low"
+    }
+  ],
+  "drive": {
+    "signal_uA": [
+      -306.474539,
+      -68.965854
+    ],
+    "bias_uA": [
+      170.62643,
+      359.306151
+    ],
+    "Vplus_V": [
+      4.429849,
+      4.976586
+    ],
+    "input_V": [
+      1.244554,
+      2.895633
+    ],
+    "supply_current_mA": [
+      3.172869,
+      6.357727
+    ],
+    "nominal_connected_tau_ms": [
+      24.33742,
+      31.545069
+    ],
+    "step_signal_uA": [
+      -407.103605,
+      25.909732
+    ],
+    "initial_ADC_zero_uA": [
+      -205.101344,
+      115.157456
+    ],
+    "return_open_uA": [
+      -341.895428,
+      -134.530618
+    ],
+    "rail_control_uA": [
+      -1067.905695,
+      -370.179686
+    ],
+    "ground_control_uA": [
+      -0.0,
+      494.30475
+    ]
+  },
+  "delay_bounds": {
+    "sig_open": {
+      "enter_ms": [116, 510],
+      "clear_ms": [34, 428]
+    },
+    "rail": {
+      "enter_ms": [37, 431],
+      "clear_ms": [70, 464]
+    },
+    "ground": {
+      "enter_ms": [31, 425],
+      "clear_ms": [26, 420]
+    },
+    "return_open": {
+      "enter_ms": [180, 574],
+      "clear_ms": [27, 421]
+    },
+    "return_4700k": {
+      "enter_ms": [183, 577],
+      "clear_ms": [26, 420]
+    },
+    "return_4000k": {
+      "enter_ms": [184, 578],
+      "clear_ms": [26, 420]
+    },
+    "return_1000k": {
+      "enter_ms": [197, 591],
+      "clear_ms": [24, 418]
+    },
+    "return_220k": {
+      "enter_ms": [344, 738],
+      "clear_ms": [12, 406]
+    }
+  }
+}

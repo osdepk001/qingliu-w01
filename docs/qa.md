@@ -1,4 +1,6 @@
-# 清流 W01 Rev D · 首件验收记录
+# 清流 W01 D 主板与 E 水样附件 · 首件验收记录
+
+**仅限清水教学。** 主板沿用 D 版。干测使用 W01，水样使用独立 E 转接板和 W01E，不能把旧 100 kΩ 接头串入 E 板。先在无液体、无模块条件下完成主机干测。未确认 SIG 输出负载能力、针序、供电、试装和绝缘之前，不进行模块接入和水样试验。
 
 **模板交付时未实测。** 每份记录只对应一台清水教学样机，本轮状态见第 7 节。不能用于人体、动物、血液、体液、医疗管路或临床设备。软件测试、仿真和图纸检查不能代替下列实物记录。
 
@@ -116,7 +118,7 @@
 
 ## 6　可选模块及双杯准备
 
-只有前面的供电、接线和采集异常全部排除后才进行本阶段。断电移除干测附件，按[双杯实验](water-lab.md)检查两套 SEN0244。先核对[偏置线图](../electronics/harness.svg)和[模块双向驱动要求](../testing/analog/harness.md)。模块输出负载未确认前不接入。下表 F1–F8 为验收项目编号。先完成 F5–F8 的断电与资料核对，再在无液体环境验证模块供电，再断电移除测试线并合盖。PPTC 压降算例不能替代实际电压测量。
+只有前面的供电、接线和采集异常全部排除后才进行本阶段。断电移除干测附件，按[双杯实验](water-lab.md)检查两套 SEN0244。先核对[偏置线图](../electronics/water/assembly.svg)和[模块双向驱动要求](../testing/water/README.md)。模块输出负载未确认前不接入。下表 F1–F8 为验收项目编号。先完成 F5–F8 的断电与资料核对，再在无液体环境验证模块供电，再断电移除测试线并合盖。PPTC 压降算例不能替代实际电压测量。
 
 | 记录项 | 填写 | 记录项 | 填写 |
 | --- | --- | --- | --- |
@@ -130,12 +132,12 @@
 | F2 模块供电 | 分别核对两路带载电压。SEN0244 标称供电 3.3–5.5 V。检查接头松动、异常压降和发热 | <input size="14" aria-label="F2 模块供电" autocomplete="off"> | <select aria-label="F2结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select> |
 | F3 线束与合盖 | 干区绝缘固定，每路三线平铺，一条 2.5 宽扎带，扣头留在通道外，无压痕或夹线。线缆下弯，辅助盒另用 4 颗 M3 × 8 | <input size="14" aria-label="F3 线束与合盖" autocomplete="off"> | <select aria-label="F3结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select> |
 | F4 干湿分区 | 杯托另置接水盘，A 一条凸线接 J1，B 两条凸线接 J2。仅允许探头指定部分浸液，两杯不连通 | <input size="14" aria-label="F4 干湿分区" autocomplete="off"> | <select aria-label="F4结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select> |
-| F5 线束绝缘 | 模块侧 HS、HB 逐路独立固定。检查两端针序、正负线端到端连通、无短接和无裸露。测阻前线束两端均脱离板卡 | <input size="14" aria-label="F5 线束绝缘" autocomplete="off"> | <select aria-label="F5结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select> |
+| F5 线束绝缘 | 记录 E 固件配置、转接板固定、盖和扎带配合。检查两端针序、正负线端到端连通、无短接和无裸露。测阻前线束两端均脱离板卡 | <input size="14" aria-label="F5 线束绝缘" autocomplete="off"> | <select aria-label="F5结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select> |
 | F6 线端 HS | 独立水样线的 SIG 至回板 IN 线端各约 4.7 kΩ，依次记录 A、B，不得直接短接 | <input size="14" aria-label="F6 线端 HS" autocomplete="off"> | <select aria-label="F6结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select> |
-| F7 线端 HB | 独立水样线的本路 V+ 至回板 IN 线端各约 100 kΩ，SIG 到 V+ 各约 104.7 kΩ。依次记录 A、B 或附件号 | <input size="14" aria-label="F7 线端 HB" autocomplete="off"> | <select aria-label="F7结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select> |
+| F7 线端 HB | 独立水样线的本路 V+ 至回板 IN 线端各约 10 kΩ，SIG 到 V+ 各约 14.7 kΩ。依次记录 A、B 或附件号 | <input size="14" aria-label="F7 线端 HB" autocomplete="off"> | <select aria-label="F7结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select> |
 | F8 输出驱动 | 记录两路模块能吸收及提供所需电流的证据和适配结论。3–6 mA 整机耗流不能作证明，未确认则停止双杯准备 | <input size="14" aria-label="F8 输出驱动" autocomplete="off"> | <select aria-label="F8结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select> |
 
-模型下，模块 SIG 为 0 V 通常为 30–33 计数。偏置结点回主板 IN 的信号线断开，且节点漏电在 ±0.30 µA 内时约为 0–1。若 SIG 在 HS 前断开且 HB 仍有电，可能保留 171–181 而漏报。若 HB 断开且 SIG 为 0 V，则可能误报。不得带电断线或短接来重现模型。
+确认记录的配置标识为 E，且电路与配置相符。理论稳态正常包络 223–523，偏置前断线 589–625，回板线开路并有 4.7 MΩ 寄生通路时 0–17，IN 等于 V+ 时 817–850。这些仅作仿真对照。断线、短接和异常电压只在程序中注入，严禁实物复现。
 
 ## 7　问题闭环与结论
 

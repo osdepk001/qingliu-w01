@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1390 1024" width="1390" height="1024" stroke-linecap="round" stroke-linejoin="round" font-family="Arial, sans-serif"><title>W01 E / 水样转接板原理图</title>
+<rect x="0" y="0" width="1390" height="1024" rx="0" fill="#ffffff" stroke="none"/>
+<text x="60" y="55" font-size="23.76" font-weight="bold" fill="#173D50" text-anchor="start">W01    /    E     +     DUAL CHANNEL WATER ADAPTER</text>
+<text x="60" y="87" font-size="14.520000000000001" font-weight="400" fill="#9E4347" text-anchor="start">TEACHING ONLY     /     DRY ENCLOSURE     /     NO MEDICAL USE</text>
+<text x="1110" y="55" font-size="14.520000000000001" font-weight="400" fill="#173D50" text-anchor="start">48 x 56 mm      /      1 OF 1</text>
+<polyline points="60 110 1330 110" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="60" y="154" font-size="18.48" font-weight="bold" fill="#077769" text-anchor="start">01       CHANNEL  A</text>
+<polyline points="360 220 700 220" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="700 220 1040 220" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="714" y="213" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">GA</text>
+<polyline points="360 340 470 340" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="470 340 590 340" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="484" y="333" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">VA</text>
+<circle cx="590" cy="340" r="3" fill="#077769" stroke="none" stroke-width="0"/>
+<polyline points="360 460 470 460" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="470 460 590 460" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="484" y="453" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">IN_A</text>
+<circle cx="590" cy="460" r="3" fill="#077769" stroke="none" stroke-width="0"/>
+<polyline points="590 340 1040 340" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="590 340 590 360" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="590 440 590 460" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="590 460 790 460" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="870 460 950 460" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="950 460 1040 460" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="964" y="453" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">SIG_A</text>
+<polyline points="60 502 1330 502" stroke="#C6DCD9" stroke-width="1.8" fill="none"/>
+<text x="60" y="534" font-size="18.48" font-weight="bold" fill="#077769" text-anchor="start">02       CHANNEL  B</text>
+<polyline points="360 600 700 600" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="700 600 1040 600" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="714" y="593" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">GB</text>
+<polyline points="360 720 470 720" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="470 720 590 720" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="484" y="713" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">VB</text>
+<circle cx="590" cy="720" r="3" fill="#077769" stroke="none" stroke-width="0"/>
+<polyline points="360 840 470 840" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="470 840 590 840" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="484" y="833" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">IN_B</text>
+<circle cx="590" cy="840" r="3" fill="#077769" stroke="none" stroke-width="0"/>
+<polyline points="590 720 1040 720" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="590 720 590 740" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="590 820 590 840" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="590 840 790 840" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="870 840 950 840" stroke="#077769" stroke-width="1.8" fill="none"/>
+<polyline points="950 840 1040 840" stroke="#077769" stroke-width="1.8" fill="none"/>
+<text x="964" y="833" font-size="13" font-weight="700" fill="#173D50" text-anchor="start">SIG_B</text>
+<polyline points="60 882 1330 882" stroke="#C6DCD9" stroke-width="1.8" fill="none"/>
+<text x="60" y="942" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">W1 / W2    HOST     G  +  IN</text>
+<text x="500" y="942" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">W3 / W4    MODULE     G  +  SIG</text>
+<text x="970" y="942" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">AXIAL    1%    0.25 W    P10.16</text>
+<text x="60" y="983" font-size="14.520000000000001" font-weight="400" fill="#9E4347" text-anchor="start">NO EXTRA POWER     /     KEEP VA AND VB SEPARATE     /     USE WITH W01 REV D HOST ONLY</text>
+<path d="M 590 360 v 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 590 440 v -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="590 380 590 384 583 384 583 416 597 416 597 384 590 384" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="590 416 590 420" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="610" y="396" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">HB1</text>
+<text x="610" y="416" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">10k</text>
+<path d="M 590 740 v 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 590 820 v -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="590 760 590 764 583 764 583 796 597 796 597 764 590 764" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="590 796 590 800" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="610" y="776" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">HB2</text>
+<text x="610" y="796" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">10k</text>
+<path d="M 790 460 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 870 460 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="810 460 814 460 814 453 846 453 846 467 814 467 814 460" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="846 460 850 460" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="814" y="440" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">HS1</text>
+<text x="814" y="485" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">4.7k</text>
+<path d="M 790 840 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<path d="M 870 840 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<polyline points="810 840 814 840 814 833 846 833 846 847 814 847 814 840" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<polyline points="846 840 850 840" stroke="#9E4347" stroke-width="1.8" fill="none"/>
+<text x="814" y="820" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">HS2</text>
+<text x="814" y="865" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">4.7k</text>
+<rect x="180" y="200" width="160" height="280" rx="0" fill="#FFFDF6" stroke="#9E4347"/>
+<path d="M 360 220 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="328" y="224" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">G</text>
+<text x="356" y="215" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">1</text>
+<path d="M 360 340 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="328" y="344" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">+</text>
+<text x="356" y="335" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">2</text>
+<path d="M 360 460 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="328" y="464" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">IN</text>
+<text x="356" y="455" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">3</text>
+<text x="196" y="290" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">W1</text>
+<text x="196" y="310" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">HOST A</text>
+<rect x="180" y="580" width="160" height="280" rx="0" fill="#FFFDF6" stroke="#9E4347"/>
+<path d="M 360 600 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="328" y="604" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">G</text>
+<text x="356" y="595" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">1</text>
+<path d="M 360 720 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="328" y="724" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">+</text>
+<text x="356" y="715" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">2</text>
+<path d="M 360 840 h -20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="328" y="844" font-size="14" font-weight="400" fill="#683F53" text-anchor="end">IN</text>
+<text x="356" y="835" font-size="11" font-weight="400" fill="#683F53" text-anchor="start">3</text>
+<text x="196" y="670" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">W2</text>
+<text x="196" y="690" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">HOST B</text>
+<rect x="1060" y="200" width="160" height="280" rx="0" fill="#FFFDF6" stroke="#9E4347"/>
+<path d="M 1040 220 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1072" y="224" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">G</text>
+<text x="1044" y="215" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">1</text>
+<path d="M 1040 340 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1072" y="344" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">+</text>
+<text x="1044" y="335" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">2</text>
+<path d="M 1040 460 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1072" y="464" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">SIG</text>
+<text x="1044" y="455" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">3</text>
+<text x="1076" y="290" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">W3</text>
+<text x="1076" y="310" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">MODULE A</text>
+<rect x="1060" y="580" width="160" height="280" rx="0" fill="#FFFDF6" stroke="#9E4347"/>
+<path d="M 1040 600 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1072" y="604" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">G</text>
+<text x="1044" y="595" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">1</text>
+<path d="M 1040 720 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1072" y="724" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">+</text>
+<text x="1044" y="715" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">2</text>
+<path d="M 1040 840 h 20" stroke="#9E4347" stroke-width="1.6" fill="none"/>
+<text x="1072" y="844" font-size="14" font-weight="400" fill="#683F53" text-anchor="start">SIG</text>
+<text x="1044" y="835" font-size="11" font-weight="400" fill="#683F53" text-anchor="end">3</text>
+<text x="1076" y="670" font-size="14.520000000000001" font-weight="bold" fill="#173D50" text-anchor="start">W4</text>
+<text x="1076" y="690" font-size="14.520000000000001" font-weight="bold" fill="#077769" text-anchor="start">MODULE B</text>
+</svg>

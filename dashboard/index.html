@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>清流 W01 Rev D · 双杯扩散观察台</title>
+<title>清流 W01 D / E · 双杯扩散观察台</title>
 <style>
 :root{color-scheme:light;--ink:#152f39;--muted:#56707b;--line:#dfe8ea;--a:#008579;--b:#555ecd;--warn:#98500c;--focus:#127dd7}
 *{box-sizing:border-box}
@@ -213,7 +213,7 @@ td small.out{color:var(--warn);font-weight:600}
         <path d="M10 12C14 7 19 15 23 14" stroke="#9dead3"/>
       </g><circle cx="27" cy="10" r="2" fill="#9dead3"/>
     </svg>
-    <span class="brand">清流</span><span class="model">W01 · Rev D</span><span class="div"></span><span class="desc">水溶液扩散观察台</span>
+    <span class="brand">清流</span><span class="model" id="profile">W01 · D / E</span><span class="div"></span><span class="desc">水溶液扩散观察台</span>
     <span class="local"><svg class="i"><use href="#timer"/></svg>仅在本地运行</span><span class="div"></span>
     <button class="plain" id="openHelp"><svg class="i"><use href="#help"/></svg>使用说明</button>
   </header>
@@ -279,7 +279,7 @@ td small.out{color:var(--warn);font-weight:600}
     </div>
     <div id="latestFlag" role="status" hidden></div>
     <div id="wirePanel">
-      <div id="wireHistory"><strong>连续低值</strong> <span id="wireA"></span> <span id="wireB"></span></div>
+      <div id="wireHistory"><strong id="wireTitle">连续低值</strong> <span id="wireA"></span> <span id="wireB"></span></div>
       <span id="wireHint">仅按远端偏置水样线解释 · 连续 3 组全低时提示</span>
       <div id="wireWarning" role="status" hidden></div>
     </div>
@@ -303,7 +303,7 @@ td small.out{color:var(--warn);font-weight:600}
         <span class="status" id="near"><svg class="i"><use id="rangeIcon" href="#timer"/></svg><span id="range"></span></span>
         <span id="lost" class="status"></span><span id="delay" class="status"></span><span id="skipped" class="status"></span>
       </div>
-      <span>约 10 Hz · 组内任一读数 ≤ 5 或 ≥ 1018 时提示</span>
+      <span id="limits">约 10 Hz · 组内任一读数 ≤ 5 或 ≥ 1018 时提示</span>
     </div>
     <p id="quality" hidden></p>
   </section>
@@ -338,29 +338,53 @@ td small.out{color:var(--warn);font-weight:600}
   <p><strong>仅供教学。</strong>只使用清水、食盐水或电位器测试信号。电子盒、电脑和线缆接头置于干区。禁止连接人体、血液或治疗设备。</p>
   <p><strong>读数。</strong>A0、A1 每 100 ms 启动一组，均值为 16 次有效 ADC 读数的四舍五入值，范围为最低至最高计数。上方显示最新均值与各自首组的差。曲线表示均值，浅色竖线表示同一连续段在该像素内的极值范围，橙点表示触及阈值的极值。点击图例可隐藏一路，图中纵轴会自动缩放。移到曲线上或按方向键查看样本。合成数据仅用于体验界面。</p>
   <p><strong>串口。</strong>在支持 Web Serial 的桌面浏览器中关闭占用串口的其他程序，点击连接并选择本板端口。只读，38400 8N1。开端口可能触发板卡复位。结束时先断开，再导出数据。</p>
-  <p><strong>文件。</strong>使用 Rev D 十列 CSV，每行以 CRLF 结束，可带表头 <code>seq,ms,a0,a1,flags,min0,max0,min1,max1,crc16</code>。末列为前九列的 CRC 校验值，拒绝旧版五列数据。只载入同一次连续采样，最多 86,400 组，按 10 Hz 约 2.4 小时。导出保留有效行的原始字段，缺样处不补值。网页无法自动确认下载已完成，保存串口数据后请核对文件。</p>
+  <p><strong>文件。</strong>使用 D 或 E 十列 CSV，每行以 CRLF 结束，可带表头 <code>seq,ms,a0,a1,flags,min0,max0,min1,max1,crc16</code>。末列为前九列的 CRC 校验值，拒绝旧版五列数据。只载入同一次连续采样，最多 86,400 组，按 10 Hz 约 2.4 小时。导出保留有效行的原始字段，缺样处不补值。网页无法自动确认下载已完成，保存串口数据后请核对文件。</p>
   <p><strong>来源。</strong>导入文件不会被认定为实测数据。连接初期如收到复位前的旧记录，可在“接入片段”中单独导出。这些记录不并入本轮。</p>
-  <p><strong>范围提示。</strong>任一有效样本 ≤5 或 ≥1018 都会提示，即使均值远离阈值。低、高可以同时触发。每组有效读数覆盖约 94 ms，仍可能漏掉短暂变化。输入滤波也会延缓响应。无提示不保证接线完整。两路传感器未经校准，不可把计数换算为浓度或任何医疗指标。</p>
-  <p><strong>连续低值。</strong>仅适用于 Rev D 远端偏置水样线。A0、A1 分别连续 3 组最大值 ≤5 时，提示疑似断线或对地短路。连续 3 组最小值 &gt;5 后解除。缺样、长间隔、静默或复位时中断判断。历史次数按触发段计。干测调零、未加偏置或掉电也可能触发，不能确认线缆状态。</p>
-  <p><strong>水样接线。</strong>每路在转接板信号输出处串 4.7 kΩ，串后节点经 100 kΩ 接本路正端，并连至主板 IN。板上 R5、R7 均为 22 kΩ。零输出标称约 32 计数，端点模型为 30–33。回板线开路可接近 0，偏置前断开却仍可能为 171–181。导入文件不含接收端静默信息，重新计算的历史可能不同。</p>
+  <p><strong>范围提示。</strong>D 版任一有效样本 ≤5 或 ≥1018 都会提示，即使均值远离阈值。低、高可以同时触发。每组有效读数覆盖约 94 ms，仍可能漏掉短暂变化。输入滤波也会延缓响应。无提示不保证接线完整。两路传感器未经校准，不可把计数换算为浓度或任何医疗指标。</p>
+  <p><strong>连续低值。</strong>仅适用于旧版 D 远端偏置水样线。A0、A1 分别连续 3 组最大值 ≤5 时，提示疑似断线或对地短路。连续 3 组最小值 &gt;5 后解除。缺样、长间隔、静默或复位时中断判断。历史次数按触发段计。干测调零、未加偏置或掉电也可能触发，不能确认线缆状态。</p>
+  <p><strong>水样 E。</strong>只配 E 转接板及 W01E 固件，模块侧 HS 4.7 kΩ、HB 10 kΩ。每行 flags 第 4 位（值 16）标识 E，不计为提示。组内任一读数 ≤120 或 ≥560 时立即标记，≥720 另标异常高值。连续 3 整组全部偏低、偏高或异常高才提示持续异常，连续 3 组所有读数均在 121–559 才解除。越界原因仍须复核，不能据此确认具体故障。错误行、缺样、长间隔或静默会打断计数。CSV 无法恢复全部接收中断信息。</p>
   <form method="dialog"><button class="primary">知道了</button></form>
 </dialog>
 <script id="data-model">
 "use strict";
 const HEADER="seq,ms,a0,a1,flags,min0,max0,min1,max1,crc16", LIMIT=86400, MAX_BYTES=6*1024*1024;
 const flagsFor=(min0,max0,min1,max1)=>(min0<=5?1:0)|(max0>=1018?2:0)|(min1<=5?4:0)|(max1>=1018?8:0);
+const waterFlags=(a,b,c,d)=>16|(a<=120?1:0)|(b>=560?2:0)|(c<=120?4:0)|(d>=560?8:0);
+const waterLabels={low:"低端异常，检查回板线与供电",high:"高端异常，检查 SIG 与偏置连接",rail:"异常高值，检查 IN 是否接近本路正极"};
 const flagNames=f=>["A0 低","A0 高","A1 低","A1 高"].filter((_,i)=>f&(1<<i)).join(" · ");
+const describeFlags=r=>flagNames(r.flags)+((r.flags&16)?[0,1].filter(i=>r["max"+i]>=720).map(i=>" · A"+i+" 异常高值").join(""):"");
 const GROUP_MS=100, LONG_MS=180, SILENCE_MS=450, STARTUP_MS=3500;
 const wire=()=>({active:false,count:0,low:0,recovery:0});
 const blank=()=>({lastError:"",samples:[],alerts:[],lost:0,delays:0,skipped:0,badFlags:0,badCRC:0,badStats:0,legacy:0,partial:0,staleFrames:0,overlong:0,silences:0,wires:[wire(),wire()],breakNext:false});
 function breakContinuity(data){
   data.breakNext=true;
-  for(const state of data.wires){state.active=false;state.low=0;state.recovery=0}
+  for(const state of data.wires){state.active=false;state.low=0;state.recovery=0;if("kind" in state)Object.assign(state,{high:0,rail:0,kind:""})}
+}
+function waterGroup(w,lo,hi){
+  const old=w.kind||"";
+  const count=(key,ok)=>ok?Math.min(3,(w[key]||0)+1):0;
+  w.low=count("low",hi<=120);
+  w.high=count("high",lo>=560);
+  w.rail=count("rail",lo>=720);
+  w.recovery=count("recovery",lo>120&&hi<560);
+  // Keep a confirmed rail warning until recovery or a confirmed opposite fault.
+  w.kind=w.recovery===3?"":w.low===3?"low":w.rail===3?"rail":w.high===3&&old!=="rail"?"high":old;
+  w.active=!!w.kind;
+  if(!w.active)w.recovery=0;
+  if(!old&&w.active)w.count++;
+  return old!==w.kind;
 }
 function checkWires(data,row){
   row.wireMask=0;row.wireStart=0;row.wireClear=0;
   for(let i=0;i<2;i++){
     const w=data.wires[i], bit=1<<i;
+    if(row.flags&16){
+      const changed=waterGroup(w,row["min"+i],row["max"+i]);
+      if(w.active)row.wireMask|=bit;
+      if(changed)row[w.active?"wireStart":"wireClear"]|=bit;
+      row["kind"+i]=w.kind;
+      continue;
+    }
     if(w.active){
       w.recovery=row["min"+i]>5?w.recovery+1:0;
       if(w.recovery>=3){w.active=false;w.recovery=0;row.wireClear|=bit}
@@ -436,7 +460,7 @@ function feasible(mean,low,high){
 }
 function parseRow(line){
   if(line.length>59)fault("FORMAT","记录过长");
-  if(line.split(",").length===5)fault("LEGACY","旧版五列记录缺少极值和 CRC，无法作为 Rev D 数据读取");
+  if(line.split(",").length===5)fault("LEGACY","旧版五列记录缺少极值和 CRC，无法作为 D 或 E 数据读取");
   if(!/^(?:(?:0|[1-9][0-9]{0,9}),){9}[0-9A-F]{4}$/.test(line))
     fault("FORMAT","需要 9 个无前导零的十进制整数与 4 位大写十六进制 CRC");
   const body=line.slice(0,-5), crc=line.slice(-4);
@@ -446,7 +470,7 @@ function parseRow(line){
     fault("FORMAT","序号、时间或计数超出范围");
   if(!feasible(a0,min0,max0)||!feasible(a1,min1,max1))
     fault("STATS","16 次采样的均值与极值不相容");
-  if(flags!==flagsFor(min0,max0,min1,max1))fault("FLAGS","范围标记与两路极值不符");
+  if(flags!==((flags&16)?waterFlags:flagsFor)(min0,max0,min1,max1))fault("FLAGS","范围标记与两路极值不符");
   return {seq,ms,a0,a1,flags,min0,max0,min1,max1,crc16:crc};
 }
 function addRow(data,sample){
@@ -456,6 +480,9 @@ function addRow(data,sample){
   sample.gap=false;
   sample.segment=0;
   if(prev){
+    if((prev.flags^sample.flags)&16){
+      breakContinuity(data);fault("PROFILE","不能混用 D 与 E 两种采集配置，请分开记录");
+    }
     // 按无符号差识别自然回卷，明显倒序或复位时停止，避免拼接两次实验。
     const dSeq=(sample.seq-prev.seq)>>>0, dt=(sample.ms-prev.ms)>>>0;
     if(!dSeq || !dt || dSeq>=2147483648 || dt>=2147483648){
@@ -473,13 +500,13 @@ function addRow(data,sample){
   data.breakNext=false;
   checkWires(data,sample);
   s.push(sample);
-  if(sample.flags) data.alerts.push(sample);
+  if(sample.flags&15) data.alerts.push(sample);
 }
 function fromCSV(text){
   if(text.length>MAX_BYTES)throw Error("文件过大");
   if(text.startsWith("\ufeff"))text=text.slice(1);
   if(text.startsWith("seq,ms,a0,a1,flags\r\n")||text.startsWith("seq,ms,a0,a1,flags\n"))
-    fault("LEGACY","旧版五列 CSV 缺少极值和 CRC，请使用 Rev D 原始文件。");
+    fault("LEGACY","旧版五列 CSV 缺少极值和 CRC，请使用 D 或 E 原始文件。");
   if(!text.endsWith("\r\n"))throw Error("缺少末行 CRLF，请检查文件是否完整。");
   const data=blank();
   let pos=0,i=0;
@@ -599,6 +626,11 @@ function render(){
   if(renderFrame){cancelAnimationFrame(renderFrame);renderFrame=0}
   const s=data.samples, last=s[s.length-1];
   const titles={demo:"合成演示",csv:"CSV · 来源待核",synthetic:"合成 CSV",live:session?.stopping?"串口关闭中":session?.stale?"串口暂无更新":"串口采集中",ended:"串口已断开",empty:"等待数据"};
+  const water=!!(last?.flags&16);
+  set("profile",!last?"W01 · D / E":water?"W01 · E 水样":"W01 · D 干测");
+  set("limits",water?"约 10 Hz · ≤120 或 ≥560 提示 · ≥720 异常高值":"约 10 Hz · 组内任一读数 ≤ 5 或 ≥ 1018 时提示");
+  set("wireTitle",water?"E · 连续越界":"连续低值");
+  set("wireHint",water?"仅适用 10 kΩ 转接板 · 3 整组同侧越界提示，3 整组回窗解除":"D 干测与旧线束 · 未启用 E 水样判断");
   set("source",titles[kind]);
   $("source").className="badge "+(["demo","synthetic"].includes(kind)||session?.stale||session?.stopping?"demo":kind==="live"?"live":"");
   for(const key of ["a0","a1"]){
@@ -612,17 +644,18 @@ function render(){
   }
   $("streamAlert").hidden=!data.lastError;
   set("streamAlert",data.lastError?"已丢弃异常记录。"+data.lastError+"。"+(last?"下方保留上次有效采样。":"尚未收到有效采样。"):"");
-  $("latestFlag").hidden=!last||!last.flags;
-  set("latestFlag",last&&last.flags?"最新一组触及阈值　"+flagNames(last.flags):"");
+  $("latestFlag").hidden=!last||!(last.flags&15);
+  set("latestFlag",last&&(last.flags&15)?"最新一组触及阈值　"+describeFlags(last):"");
   const suspected=[];
   data.wires.forEach((w,i)=>{
     const id=i?"wireB":"wireA";
     set(id,"A"+i+" · "+format(w.count)+" 次"+(w.active?" · 提示中":""));
     $(id).classList.toggle("on",w.active);
-    if(w.active)suspected.push("A"+i+(w.recovery?"（解除观察 "+w.recovery+"/3）":""));
+    if(w.active)suspected.push("A"+i+(water?" "+waterLabels[w.kind]:"")+(w.recovery?"（解除观察 "+w.recovery+"/3）":""));
   });
   $("wireWarning").hidden=!suspected.length;
-  $("wireWarning").innerHTML=suspected.length?"<strong>"+suspected.join("、")+"　疑似断线或对地短路</strong>限远端偏置水样线。干测零位、未偏置或掉电也可能出现连续低值，不能确认线缆状态。":"";
+  if(water)$("wireWarning").textContent=suspected.length?suspected.join("。")+"。请断电复核接线。不能仅凭计数判定故障位置。":"";
+  else $("wireWarning").innerHTML=suspected.length?"<strong>"+suspected.join("、")+"　疑似断线或对地短路</strong>限远端偏置水样线。干测零位、未偏置或掉电也可能出现连续低值，不能确认线缆状态。":"";
   $("crcStatus").classList.toggle("bad",!!data.lastError);
   set("crcStatus",data.lastError?"末次记录未通过校验":last?"末组 CRC "+last.crc16+" · 校验通过":"等待有效数据");
   set("duration",last?clock(last.t,1):"—");set("total",format(s.length));
@@ -639,12 +672,12 @@ function render(){
   if(data.lost)issues.push("缺样按序号推算，与错行可能重叠，无法据此判断丢失原因");
   if(data.badCRC)issues.push("CRC 校验失败 "+format(data.badCRC)+" 行");
   if(data.badStats)issues.push("均值与极值不符 "+format(data.badStats)+" 行");
-  if(data.legacy)issues.push("已拒绝旧版五列数据 "+format(data.legacy)+" 行，请使用 Rev D 固件");
+  if(data.legacy)issues.push("已拒绝旧版五列数据 "+format(data.legacy)+" 行，请使用 D 或 E 固件");
   if(data.badFlags)issues.push("标记与读数不符 "+format(data.badFlags)+" 行");
   if(data.partial)issues.push("断开时未收完 "+format(data.partial)+" 行");
   if(data.staleFrames)issues.push("跨越静默或超时的残行 "+format(data.staleFrames)+" 行");
   if(data.overlong)issues.push("记录过长 "+format(data.overlong)+" 行");
-  if(data.silences)issues.push("接收端静默 "+format(data.silences)+" 次，已中断连续低值判断");
+  if(data.silences)issues.push("接收端静默 "+format(data.silences)+" 次，已中断连续越界判断");
   const malformed=data.skipped-data.badFlags-data.badCRC-data.badStats-data.legacy-data.partial-data.overlong-data.staleFrames;
   if(malformed)issues.push("格式或数值错误 "+format(malformed)+" 行");
   $("quality").hidden=!issues.length;
@@ -679,10 +712,18 @@ function renderTable(){
       td.append(small);
     }
     const td=tr.insertCell();
-    if(r.flags){
-      const span=document.createElement("span");span.className="flag";span.textContent=flagNames(r.flags);td.append(span);
+    if(r.flags&15){
+      const span=document.createElement("span");span.className="flag";span.textContent=describeFlags(r);td.append(span);
     }else td.textContent="—";
-    for(const [mask,label] of [[r.wireStart,"连续低值"],[r.wireClear,"低值解除"]]){
+    if(r.flags&16){
+      for(const i of [0,1]){
+        const bit=1<<i;
+        if(!((r.wireStart|r.wireClear)&bit))continue;
+        const note=document.createElement("small");note.className="out";
+        note.textContent="A"+i+" "+(r.wireClear&bit?"连续越界解除":waterLabels[r["kind"+i]]);
+        td.append(note);
+      }
+    }else for(const [mask,label] of [[r.wireStart,"连续低值"],[r.wireClear,"低值解除"]]){
       if(!mask)continue;
       const note=document.createElement("small");note.className="out";
       note.textContent=(mask===3?"A0、A1":mask===1?"A0":"A1")+" "+label;td.append(note);
@@ -757,8 +798,8 @@ function draw(){
       if(lo!==hi&&!spans.has(pair)){
         spans.add(pair);whiskers+="M"+u+" "+y(lo).toFixed(1)+"V"+y(hi).toFixed(1);
       }
-      if(lo<=5&&!markers.has(lo)){markers.add(lo);triggers+="M"+u+" "+y(lo).toFixed(1)+"h.01"}
-      if(hi>=1018&&!markers.has(hi)){markers.add(hi);triggers+="M"+u+" "+y(hi).toFixed(1)+"h.01"}
+      if(lo<=((s[i].flags&16)?120:5)&&!markers.has(lo)){markers.add(lo);triggers+="M"+u+" "+y(lo).toFixed(1)+"h.01"}
+      if(hi>=((s[i].flags&16)?560:1018)&&!markers.has(hi)){markers.add(hi);triggers+="M"+u+" "+y(hi).toFixed(1)+"h.01"}
       i=j;
     }
     if(whiskers)out.push('<path d="'+whiskers+'" fill="none" stroke="'+color+'" stroke-opacity=".27" stroke-width="1.4"/>');
@@ -805,7 +846,7 @@ function highlight(index){
   const tip=$("tip");tip.hidden=false;
   tip.innerHTML='<b>'+clock(r.t,3)+'</b><div class="a">A0 试验 <b>'+r.a0+'</b></div><small>组内范围 '+r.min0+'–'+r.max0+'</small>'+
     '<div class="b">A1 对照 <b>'+r.a1+'</b></div><small>组内范围 '+r.min1+'–'+r.max1+'</small>'+
-    (r.flags?'<span class="flag">'+flagNames(r.flags)+'</span>':"");
+    (r.flags&15?'<span class="flag">'+describeFlags(r)+'</span>':"");
   tip.style.left=Math.max(0,u+tip.offsetWidth+12<right?u+12:u-tip.offsetWidth-12)+"px";
 }
 function inspectPoint(e){
@@ -926,7 +967,7 @@ function acceptSerialLine(active,line,received=performance.now()){
   try{addRow(data,sample)}catch(err){
     const prev=data.samples[data.samples.length-1];
     // 只有序号明确退回零、时钟也明确倒退才推测重启。正常回卷已由 addRow 接收。
-    if(!prev||sample.seq!==0||prev.seq===0||sample.ms>=prev.ms||
+    if(err.code==="PROFILE"||!prev||sample.seq!==0||prev.seq===0||sample.ms>=prev.ms||
        ((sample.seq-prev.seq)>>>0)<2147483648||((sample.ms-prev.ms)>>>0)<2147483648||
        !isolateStartup(active))throw err;
     addRow(data,sample);

@@ -93,6 +93,7 @@ footer{color:var(--muted);padding:20px 0 40px;font-size:14px}.mono{font:600 13px
 <header>
 <div class="between"><span class="overline">W01　/　REV D　·　离线仿真报告</span><span class="tag">清水教学 · 实物未验证</span></div>
 <h1>持续半秒的变化，还会漏掉吗？</h1>
+<p class="note"><strong>D 版历史对照。</strong>本页保留原 100 kΩ 线束的测试。新附件采用 10 kΩ 转接板和独立 E 固件。<a href="water/index.html">查看 E 版七种故障回放与漏报边界 →</a></p>
 <p>把 2.30 V 信号拉到零，保持 500 ms。按 8,000 个起始时刻复算，C.1 有 3,981 次没有读到低值，Rev D 每次都读到了。但把同样时长的变化换成信号线断开，仍然没有一次满足连续三组全低的条件。</p>
 <div class="metrics"><div><b>100 ms</b><span>Rev D 目标组周期</span></div><div><b>36 万种</b><span>事件与起始时刻组合</span></div><div><b>40.96 万种</b><span>偏置线切换条件组合</span></div><div><b>480 万组</b><span>固件压力测试</span></div></div>
 </header>

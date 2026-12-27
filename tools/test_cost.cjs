@@ -43,6 +43,15 @@ async function exercise(context,table,real){
   assert.equal(await p.locator("#list tr").count(),items.length);
   assert.equal(await p.locator('a[href="parts.html"]').count(),1);
   assert.equal(await p.locator('a[href^="http"]').count(),0);
+  if(real){
+    assert.deepEqual(expected(),['¥68.04','¥276.03','¥281.13']);
+    assert.deepEqual(expected(false),['¥68.04','¥268.47','¥273.57']);
+    for(const query of ['HB2','W3','HS1','water_lid']){
+      await $("find").fill(query);
+      assert.equal(await p.locator("#list tr:visible").count(),1);
+    }
+    await $("clearFind").click();
+  }
   const index=items.findIndex(r=>r[1]==="F1 F2");
   if(index>=0){
     await $("find").fill("f1 f2");

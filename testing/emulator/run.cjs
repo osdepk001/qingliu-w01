@@ -4,8 +4,10 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const {createHash}=require('node:crypto'),avr=require('./vendor/avr8js');
 const here=__dirname,root=path.resolve(here,'../..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
-const hex=read('firmware/build/W01.hex'), digest=createHash('sha256').update(hex).digest('hex');
-assert.equal(digest,JSON.parse(read('electronics/review.json')).sha256['firmware/build/W01.hex']);
+const water=process.argv.includes('--water');
+const image=water?'firmware/build/W01E.hex':'firmware/build/W01.hex';
+const hex=read(image), digest=createHash('sha256').update(hex).digest('hex');
+assert.equal(digest,JSON.parse(read(water?'testing/water/review.json':'electronics/review.json')).sha256[image]);
 const program=new Uint16Array(16384);
 let end=0,ended=false;
 for(const line of hex.trim().split(/\r?\n/)){
@@ -17,15 +19,15 @@ for(const line of hex.trim().split(/\r?\n/)){
  for(const byte of r.subarray(4,-1)){program[end>>1]|=byte<<(end%2?8:0);end++}
 }
 assert(ended&&end>0&&end<=30720);
-assert.equal(end,3886);
+assert.equal(end,water?3888:3886);
 const per=64;
 const spikes=process.argv.includes('--spikes');
 const events=process.argv.includes('--events');
 const quick=process.argv.includes('--quick');
 const hum=process.argv.includes('--hum');
-assert([quick,hum,spikes,events].filter(Boolean).length<=1);
+assert([quick,hum,spikes,events,water].filter(Boolean).length<=1);
 const spice=quick?null:JSON.parse(read('testing/analog/result.json'));
-const dc=quick||hum||spikes||events?[]:spice.drive;
+const dc=water||quick||hum||spikes||events?[]:spice.drive;
 const input=dc.map(({id,adc_v,vref})=>({id,v:adc_v,ref:vref,source:'ngspice'}));
 if(hum){
  // Steady-state sinusoidal component at the ADC. Phase at ADC is arbitrary.
@@ -79,7 +81,24 @@ function predict(i,phase,override){
   return Math.round(values.reduce((s,v)=>s+v,0)/16);
  });
 }
-if(events){
+if(water){
+ // Replay synthetic ADC codes. Independent circuit timings are ideal offsets,
+ // while sample scheduling, LEDs, framing and the transmitter run on the CPU.
+ const {scenarios}=JSON.parse(read('testing/water/steps.json'));
+ assert.equal(scenarios.length,7);
+ for(const [i,a] of scenarios.entries()){
+   const b=scenarios[(i+2)%scenarios.length];
+   assert.equal(a.frames.length,26);
+   for(let j=0;j<26;j++){
+     input.push({id:a.id+'/'+b.id+'@'+j,ref:5,source:'E RC fixture',pattern:[a.frames[j],b.frames[j]]});
+   }
+ }
+ for(const [a,b] of [[121,559],[120,560],[719,720],[560,120],[0,1023],[346,346]]){
+   const pattern=[Array(16).fill(346),Array(16).fill(346)];
+   pattern[0][0]=a;pattern[1][15]=b;
+   input.push({id:'edge_'+a+'_'+b,ref:5,source:'one retained sample',pattern});
+ }
+}else if(events){
  for(let j=1;j<=120;j++)input.push({id:'timeline_'+j,ref:5,source:'piecewise RC'});
 }else if(spikes) {
  for(const [id,events] of [
@@ -175,8 +194,10 @@ rows.forEach((line,i)=>{
  const expected=predict(i);
  assert.equal(seq,i);assert.deepEqual([a,b],expected);
  assert(t-before===100);before=t;
- assert.equal(flags, (min0<6?1:0)+(max0>1017?2:0)+(min1<6?4:0)+(max1>1017?8:0));
- assert.equal(lines[i+1].portD&28,flags?28:24);
+ if(water){
+   assert.equal(flags,16+(min0<=120?1:0)+(max0>=560?2:0)+(min1<=120?4:0)+(max1>=560?8:0));
+ }else assert.equal(flags, (min0<6?1:0)+(max0>1017?2:0)+(min1<6?4:0)+(max1>1017?8:0));
+ assert.equal(lines[i+1].portD&28,(flags&15)?28:24);
  const flash=blue[2*i+1].ms-blue[2*i].ms;
  assert(blue[2*i].level===1&&blue[2*i+1].level===0&&flash>18&&flash<22);
  const item=samples[i],delay=blue[2*i].ms-item.startMs;
@@ -210,8 +231,15 @@ if(hum){
  });
  console.log('Same-source interference',result.sweep.map(({hz,observed,maxDelta})=>({hz,observed,maxDelta})));
 }
-const reportName=events?'events.json':hum?'hum.json':spikes?'spikes.json':'result.json';
-const csvName=events?'simulated_events.csv':hum?'simulated_hum.csv':spikes?'simulated_spikes.csv':'simulated_uart.csv';
+if(water){
+ result.schedule='E adapter, 16 pairs @ 6250 us, two conversions per channel';
+ result.transitions=parsed.changes;
+ assert.deepEqual(Array.from(parsed.wires,w=>w.count),[7,7]);
+ assert(parsed.wires.every(w=>!w.active));
+ assert.deepEqual(samples.slice(-6).map(t=>t.flags),[16,25,26,22,25,16]);
+}
+const reportName=water?'../water/emulation.json':events?'events.json':hum?'hum.json':spikes?'spikes.json':'result.json';
+const csvName=water?'../water/simulated_water.csv':events?'simulated_events.csv':hum?'simulated_hum.csv':spikes?'simulated_spikes.csv':'simulated_uart.csv';
 if(events) {
  result.readTimes=readTimes;
  result.volts=readTimes.map(pair=>pair.map((ts,c)=>ts.map(t=>eventVoltage(c,t))));
@@ -239,7 +267,7 @@ if(hum) {
  }
  console.log('Replay offset frequencies',result.nearby);
 }
-console.log('PASS HEX',digest.slice(0,12),'instructions',steps,'ADC',n-tailConversions,'UART',lineRate,'\n'+text);
+console.log('PASS HEX',digest.slice(0,12),'instructions',steps,'ADC',n-tailConversions,'UART',lineRate,water?'E groups '+input.length:'\n'+text);
 if(!quick&&!process.argv.includes('--report')){
  const previous=JSON.parse(fs.readFileSync(path.join(here,reportName),'utf8'));
  assert.equal(previous.sha256,result.sha256);

@@ -1,0 +1,102 @@
+{
+  "units": "mm",
+  "scope": "E passive water adapter. Dry teaching model only.",
+  "parts": {
+    "water_case": {
+      "size_mm": [
+        96.0,
+        68.0,
+        24.0
+      ],
+      "triangles": 12646,
+      "manifold": true,
+      "connected": true,
+      "positive_winding": true,
+      "through_holes": 4,
+      "possible_pairs_tested": 137550,
+      "intersections": 0,
+      "solid_cm3": 42.2
+    },
+    "water_lid": {
+      "size_mm": [
+        72.0,
+        68.0,
+        2.4
+      ],
+      "triangles": 2124,
+      "manifold": true,
+      "connected": true,
+      "positive_winding": true,
+      "through_holes": 4,
+      "possible_pairs_tested": 82368,
+      "intersections": 0,
+      "solid_cm3": 11.58
+    }
+  },
+  "fit": {
+    "board_mm": [
+      48.0,
+      56.0,
+      1.6
+    ],
+    "board_origin_mm": [
+      12.0,
+      6.0,
+      10.4
+    ],
+    "mounts": [
+      [
+        17.0,
+        11.0
+      ],
+      [
+        17.0,
+        57.0
+      ],
+      [
+        55.0,
+        11.0
+      ],
+      [
+        55.0,
+        57.0
+      ]
+    ],
+    "cover_holes": [
+      [
+        7.0,
+        9.0
+      ],
+      [
+        65.0,
+        7.0
+      ],
+      [
+        7.0,
+        61.0
+      ],
+      [
+        65.0,
+        61.0
+      ]
+    ],
+    "screw_head_max_d_mm": 6.5,
+    "washer_to_pad_mm": 1.6746,
+    "lid_min_inradius_mm": 1.99571,
+    "shelf_mm": [
+      12.0,
+      16.0,
+      19.4
+    ],
+    "wires_checked": 12,
+    "ties_checked": 4,
+    "obstructed_controls": 16,
+    "active_hardware": false
+  },
+  "board_sha256": "7d58941e5f968ef35a355a3f4879efbabbd70c83972e69e9cb4c70e1abcc25ea",
+  "sha256": {
+    "assembly.svg": "fde7d27638e68899d473f66225244a730735f831fccbb429631ba4e136c78a5f",
+    "water_case.stl": "64f21d8c3c4467da50bde2b92974cdcea91aa93aa1d469306fd60635a1699df5",
+    "water_lid.stl": "873a3ee924fa70b8b321bcc15e0e83254be6f57cefe3209a1470e401093d8675"
+  }
+}

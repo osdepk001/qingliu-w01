@@ -1,4 +1,4 @@
-# Qingliu W01 Rev D · A two-cup diffusion model for teaching
+# Qingliu W01 D + E · A two-cup diffusion model for teaching
 
 [简体中文](README.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
@@ -12,7 +12,19 @@ To explore the model, download and extract the source, then open `index.html` in
 
 **[Local home page](index.html)** · [3D assembly](mechanical/viewer.html) · [Offline dashboard](dashboard/index.html) · [Parts and budget](docs/cost.html) · [Handbook](guide.html)
 
-## What changed in Rev D
+## The E adapter for the Rev D board
+
+[E simulation report](testing/water/index.html) · [E schematic and PCB](electronics/water/W01E_LCEDA_Std.zip) · [E wiring and checks](electronics/water/README.md) · [Board assembly](electronics/water/assembly.svg) · [Enclosure drawing](mechanical/water/assembly.svg) · [Model and limits](testing/water/README.md) · [Synthetic CSV](testing/water/simulated_water.csv)
+
+**Choose one configuration.** For dry tests, use the Rev D main board with `W01.hex` and no adapter. For water experiments, the same main board uses `W01E.hex` with the passive E adapter near the modules. Both builds use `firmware/W01/W01.ino`. The build script defines `W01_WATER_E` for E. HS is 4.7 kΩ and HB is 10 kΩ. Remove the old 100 kΩ bias harness entirely. Do not combine the two designs.
+
+**Three simulated faults.** When SIG was disconnected, the old circuit read 176 both before and after the break. With E the reading changed from 346 to 610. A broken return wire with a 4.7 MΩ path to V+ gave 6. With IN at V+, the reading was 837. These are individual examples. The expanded corner sweep gave 0–17 and 817–850 respectively for the last two cases. E flags samples ≤120 or ≥560. The receiver also highlights values ≥720. Three complete groups on the same side confirm a persistent excursion. Bit 4 of `flags` (value 16) identifies E in each CSV row. Keep D and E recordings separate. The expanded sweep gave 223–523 in normal operation and 589–625 with SIG open. Short faults can still be missed. Disconnect power before rewiring.
+
+**Limits.** A 68 kΩ stray path can still hide a break at 236 counts. These indications cannot pinpoint faults or protect against overvoltage. Never simulate shorts or overvoltage on hardware. The module’s ability to sink the bias current needs verification. E has undergone software checks only. The JLCEDA Pro ERC and DRC results below apply solely to the D main board.
+
+### Historical comparison for Rev D
+
+The following diagram and table describe the former 100 kΩ harness. Its readings do not apply to E.
 
 [Interactive simulation report](testing/index.html#windows) · [Bias harness diagram](electronics/harness.svg) · [Fit and tolerance checks](testing/mech/README.md) · [Rerun the tests offline](testing/README.md)
 
@@ -26,18 +38,18 @@ To explore the model, download and extract the source, then open `index.html` in
 
 **Additional checks.** The firmware drops a group if its sampling grid starts more than 500 µs late. A rejected line breaks the streak. The receivers discard partial lines that span a silence timeout or take more than 450 ms to assemble. Stray conduction can mask a broken wire. The clearance in the table applies to one tilt direction. Under the same assumptions, the lower bound for any direction at 1.5° is +0.07240 mm.
 
-**Use matching revisions.** Use the Rev D board, bias harness, HEX and receiver together. The ten-column CSV format is unchanged from Rev C and has no revision field. Keep datasets separate because the circuit and sampling rates differ. At 10 Hz, 86,400 groups cover about 2.4 hours. The new holes are 0.20 mm larger than the terminal manufacturer's recommendation. Fit, solderability and the module's ability to source and sink current still need physical testing.
+At 10 Hz, 86,400 groups cover about 2.4 hours. The new holes are 0.20 mm larger than the terminal manufacturer's recommendation. Fit, solderability and the module's ability to source and sink current still need physical testing.
 
 ## Getting started
 
 1. Open [index.html](index.html) locally. No server, account or network is required. Explore the synthetic demo, rotate the model or change the budget. Check the data source on the dashboard before interpreting a plot. Synthetic samples cannot establish physical performance.
 2. In fully offline mode, import the [Standard Edition schematic and PCB bundle](electronics/W01_LCEDA_Std.zip) into JLCEDA Pro. The Rev D PCB passed 126 editor checks and the schematic had no reported errors or warnings. The [design notes](electronics/README.md) cover rebuilding the project. Preview the [schematic](electronics/schematic.svg), [PCB](electronics/pcb.svg) and [assembly drawing](electronics/assembly.svg).
-3. Review the [46-line parts list](docs/bom.csv) and [component selection notes](docs/sourcing.md), then follow the [electronics guide](docs/electronics.md) for fit checks and dry tests. Both setups share the same base unit. The dry setup is estimated at CNY 68.04 and the two-cup setup with the auxiliary enclosure at CNY 260.16. Buying both sets of accessories with one base unit costs an estimated CNY 265.26. The estimates lack supplier quotes and do not fully account for tools, shipping, labor, waste or minimum orders. Enter actual prices on the budget page. The new 22 kΩ resistors are specified generically, with no manufacturer or catalog number selected.
-4. Use the [firmware source](firmware/W01/W01.ino), [build script](firmware/build_avr.sh), [serial format](firmware/README.md) and [dashboard guide](dashboard/README.md) together. Five [STL files](mechanical/parts/) cover the main case, lid, cup tray and auxiliary enclosure. See the [assembly guide](mechanical/README.md). Complete the physical dry tests before running the [two-cup water experiment](docs/water-lab.md).
+3. Review the [52-line parts list](docs/bom.csv) and [component selection notes](docs/sourcing.md), then follow the [electronics guide](docs/electronics.md) for fit checks and dry tests. Both setups share the same base unit. The dry setup is estimated at CNY 68.04 and the two-cup setup with the auxiliary enclosure at CNY 276.03. Buying both sets of accessories with one base unit costs an estimated CNY 281.13. The estimates lack supplier quotes and do not fully account for tools, shipping, labor, waste or minimum orders. Enter actual prices on the budget page. The new 22 kΩ resistors are specified generically, with no manufacturer or catalog number selected. The water setup without the optional auxiliary enclosure is estimated at CNY 268.47, including the separate E enclosure. The HB manufacturer and part number are also undecided. The new setup adds CNY 15.87 to the budget.
+4. Use the [firmware source](firmware/W01/W01.ino), [build script](firmware/build_avr.sh), [serial format](firmware/README.md) and [dashboard guide](dashboard/README.md) together. Five [STL files](mechanical/parts/) cover the main case, lid, cup tray and auxiliary enclosure. See the [assembly guide](mechanical/README.md). Complete the physical dry tests before running the [two-cup water experiment](docs/water-lab.md). The E adapter adds two printable parts in `mechanical/water/` for a total of seven.
 
 ## Reproducing the checks
 
-Start with the [offline validation summary](docs/validation.txt). Local checks require Python 3.9+, a C++11 compiler and Node.js 18+. They refresh two JSON validation reports without opening a serial port. Rebuilding the firmware updates the HEX and the memory usage report.
+Start with the [offline validation summary](docs/validation.txt). Local checks require Python 3.9+, a C++11 compiler and Node.js 18+. They refresh two JSON validation reports without opening a serial port. Rebuilding updates both HEX files and their memory usage reports.
 
 ```sh
 # Check the source, electronics, mechanical design, BOM and interface
@@ -61,7 +73,7 @@ For the optional browser tests, install Chrome and make Playwright available to 
 
 ## Source and data
 
-This Rev D snapshot includes the JLCEDA Standard project, editable models, firmware source, tests and synthetic data. Earlier versions are represented only by comparison data used in the reports. The Pro project database, raw run logs and user recordings are excluded.
+This snapshot includes JLCEDA Standard projects for D and E, editable models, firmware source, tests and synthetic data. Earlier versions are represented only by comparison data used in the reports. The Pro project database, raw run logs and user recordings are excluded.
 
 The dashboard works offline. **Never enter patient information.** Git ignores manual exports named `W01-*.csv` and files under `local-data/` by default. Always inspect added files before committing. Run `python3 -B tools/pack.py` to create a source archive from the fixed file list with a SHA-256 manifest.
 

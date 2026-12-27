@@ -15,7 +15,7 @@ def output(name,txt,encoding='utf8'):
     else:f.write_bytes(data)
 with CSV_FILE.open(encoding='utf-8-sig',newline='') as f:
     (header,*rows),cost=read_bom(f)
-assert len(header)==15 and len(rows)==46
+assert len(header)==15 and len(rows)==52
 mapping={}
 for i,row in enumerate(rows):
     key=row[1]
@@ -59,6 +59,43 @@ for ref,i in mapping.items():
     direction={'D':'右 1 阳极，左 2 阴极','J':'朝右进线，顶至底 G / + / IN','U':'USB 朝左，1 脚 TX 在右上'}.get(ref[0],'无极性')
     writer.writerow([ref,p.value,p.package,pn,code,len(p.pins),f'{cx:.2f}',f'{cy:.2f}',one.name,one.net,round(one.x,5),round(one.y,5),one.drill,direction])
 output('docs/placement.csv',out.getvalue(),'utf-8-sig')
+
+# The separate E board uses two physical cables and two resistors per channel.
+# Check against the exported 20 pads before enabling its material selectors.
+with (root/'electronics/water/pins.csv').open(encoding='utf-8-sig') as f:
+    water_pins=list(csv.DictReader(f))
+water_map={ref:i for i,row in enumerate(rows) for ref in row[1].split()
+           if re.fullmatch('(?:H[BS]|W)[0-9]+',ref)}
+assert len(water_pins)==20 and len(water_map)==8 and len(set(water_map.values()))==4
+water_buttons=[]
+for channel in ('A','B'):
+    n='AB'.index(channel)+1
+    source='V'+channel
+    g='G'+channel
+    back='IN_'+channel
+    sig='SIG_'+channel
+    sets=[
+        ('W'+str(n),'HOST '+channel,'回板线',['G','+','IN'],[g,source,back]),
+        ('HB'+str(n),'10k','10 kΩ',['1','2'],[back,source]),
+        ('HS'+str(n),'4.7k','4.7 kΩ',['1','2'],[back,sig]),
+        ('W'+str(n+2),'MODULE '+channel,'水样线',['G','+','SIG'],[g,source,sig])]
+    water_buttons.append('<strong>'+channel+'</strong>')
+    for ref,rating,needle,functions,nets in sets:
+        i=water_map[ref]
+        row=rows[i]
+        assert row[0]=='水实验' and row[5]=='2' and len(row[1].split())==2
+        assert needle in row[2]+row[4],ref
+        wire=ref.startswith('W')
+        package='WIRE3-P5.00' if wire else 'AXIAL-P10.16'
+        if not wire:
+            assert row[3]==package and '±1%' in row[4] and '1/4 W' in row[4]
+            assert row[11:13]==(['',''] if rating=='10k' else list(values[rating][1:3]))
+        loc=sorted((p for p in water_pins if p['reference']==ref),key=lambda p:int(p['pad']))
+        assert len(loc)==len(nets)
+        for k,p in enumerate(loc):
+            assert [p[x] for x in ('pad','function','net','part','package')]==[str(k+1),functions[k],nets[k],rating,package]
+            assert float(p['finished_hole_mm'])==(1.2 if wire else .9)
+        water_buttons.append(f'<button data-index="{i}" data-ref="{ref}" aria-label="定位 E 板 {ref}">{ref}</button>')
 entries=[]
 for i,row in enumerate(rows):
     group,ref,name,pkg,spec,num,unit,_,_,note,brand,mpn,sku,test,web=map(h,row)
@@ -66,10 +103,11 @@ for i,row in enumerate(rows):
     assert test and (not web or web.startswith('https://'))
     info=f'<a href="{web}" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a>' if web else ''
     title=f'{ref} {name}'
-    entries.append(f'''<article data-group="{group}" data-index="{i}" data-board="{int(i in mapping.values())}">
+    board=1 if i in mapping.values() else 2 if i in water_map.values() else 0
+    entries.append(f'''<article data-group="{group}" data-index="{i}" data-board="{board}">
 <div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 {ref}"></label>
 <button class="item" aria-expanded="false" aria-controls="d{i}"><span class="ref">{ref}</span><span class="desc"><b>{name}</b><small>{label}</small></span><span class="qty">× {num} {unit}</span><span class="car">＋</span></button></div>
 <div class="detail" id="d{i}"><span>{group}　/　{pkg}</span><p>{spec}。{note}</p><b>到货核对</b>　{test}。 {info}</div></article>''')
 template=(root/'tools/parts.tpl').read_text()
-output('docs/parts.html',template.replace('<!--pads-->',''.join(buttons)).replace('<!--entries-->','\n'.join(entries)))
-print('PASS 46 BOM rows, 19 unique part references, matched quantities, values, candidates, XY and all 68 pin assignments')
+output('docs/parts.html',template.replace('<!--pads-->',''.join(buttons)).replace('<!--water-pads-->',''.join(water_buttons)).replace('<!--entries-->','\n'.join(entries)))
+print('PASS 52 BOM rows, 19 host references and 68 pins, 8 adapter references and 20 pads, matched quantities, values and candidates')

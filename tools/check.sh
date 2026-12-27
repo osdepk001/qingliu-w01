@@ -19,4 +19,9 @@ node mechanical/test_viewer.cjs
 python3 -B tools/sync_cost.py --self-test
 python3 -B tools/sync_cost.py --check
 python3 -B tools/parts.py --check
+python3 -B electronics/water/check.py
+python3 -B mechanical/water/casework.py
+python3 -B testing/water/model.py
+python3 -B testing/water/report.py --check
+python3 -B testing/water/verify.py
 python3 -B tools/audit.py

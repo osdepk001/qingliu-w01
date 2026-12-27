@@ -7,8 +7,20 @@ namespace w01 {
 
 constexpr uint8_t kSamples = 16;
 constexpr uint16_t kAdcMax = 1023;
+// The E adapter shifts the valid ADC range. Its profile bit is covered by
+// the CRC and never participates in the D2 range LED decision.
+#if defined(W01_WATER_E) && W01_WATER_E != 0 && W01_WATER_E != 1
+#error "W01_WATER_E must be 0 (dry) or 1 (E water adapter)"
+#endif
+#if defined(W01_WATER_E) && W01_WATER_E == 1
+constexpr uint16_t kLow = 120;
+constexpr uint16_t kHigh = 560;
+constexpr uint8_t kProfile = 16;
+#else
+constexpr uint8_t kProfile = 0;
 constexpr uint16_t kLow = 5;
 constexpr uint16_t kHigh = 1018;
+#endif
 constexpr uint32_t kIntervalMs = 100;
 constexpr uint32_t kFlashMs = 20;
 constexpr uint32_t kPairUs = 6250;
@@ -103,7 +115,7 @@ struct Row {
     decimal(w.startMs);
     decimal(roundedMean(w.a.sum));
     decimal(roundedMean(w.b.sum));
-    decimal(w.flags());
+    decimal(kProfile | w.flags());
     decimal(w.a.low);
     decimal(w.a.high);
     decimal(w.b.low);

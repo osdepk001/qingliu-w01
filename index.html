@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>清流 W01 Rev D · 双杯扩散教学台架</title>
+<title>清流 W01 D 主板与 E 水样附件 · 双杯扩散教学台架</title>
 <style>
 :root{color-scheme:light;--ink:#152f39;--muted:#4d6770;--line:#d6e4e5;--a:#006f65;--b:#535dcc;--focus:#197bdd}
 *{box-sizing:border-box}
@@ -164,10 +164,10 @@ footer .i{width:15px}
         <rect width="36" height="36" rx="11" fill="#006e66"/>
         <g fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round"><path d="M7 18C14 9 19 27 29 16M8 24C15 15 20 33 28 22"/><path d="M10 12C14 7 19 15 23 14" stroke="#9dead3"/></g><circle cx="27" cy="10" r="2" fill="#9dead3"/>
       </svg>
-      清流 <small>W01</small><b>Rev D</b>
+      清流 <small>W01</small><b>D + E</b>
     </div>
     <div class="tools">
-      <a class="nav" href="testing/index.html">仿真报告</a>
+      <a class="nav" href="testing/water/index.html">故障回放</a>
       <a class="nav" href="#steps">实验流程</a>
       <a class="nav" href="#files">工程文件</a>
       <a class="nav" href="#study">成本研究</a>
@@ -235,17 +235,18 @@ footer .i{width:15px}
       <div class="grid">
         <article class="resource">
           <div class="resource-head"><svg class="i"><use href="#chip"/></svg><h3>嘉立创 EDA</h3></div>
-          <p>在专业版全离线模式导入原理图和 PCB 联合包。端子孔 Ø1.50 mm，水样线模块端另有两只电阻。</p>
+          <p>D 主板配 E 双路转接板。请分别导入两份联合包。E 板已包含偏置电阻，不能串入旧线束。</p>
           <div class="files">
-            <a href="electronics/W01_LCEDA_Std.zip" download class="mainfile full"><svg class="i"><use href="#down"/></svg>标准版联合包 <span class="format">ZIP</span></a>
+            <a href="electronics/W01_LCEDA_Std.zip" download class="mainfile full"><svg class="i"><use href="#down"/></svg>D 主板联合包 <span class="format">ZIP</span></a>
             <a href="electronics/schematic.svg">原理图</a><a href="electronics/pcb.svg">双层走线图</a>
             <a href="electronics/assembly.svg">顶视装配图</a><a href="guide.html#eda">设计记录</a>
-            <a class="full" href="electronics/harness.svg">水样线远端偏置接线图</a>
+            <a class="full" href="electronics/water/W01E_LCEDA_Std.zip" download>E 转接板联合包 · ZIP</a>
+            <a href="electronics/water/assembly.svg">E 焊线图</a><a href="guide.html#adapter">E 板检查</a>
           </div>
         </article>
         <article class="resource">
           <div class="resource-head"><svg class="i"><use href="#code"/></svg><h3>采集固件</h3></div>
-          <p>经典版 Nano 读取 A0、A1，每秒约 10 组，每组 16 对。串口使用 38400 8N1，逐行校验 CRC。</p>
+          <p>W01 用于干测，W01E 配 10 kΩ 水样转接板。38400 8N1，逐行校验配置与 CRC。</p>
           <div class="files">
             <a href="guide.html#firmware">编译与串口</a><a href="guide.html#analog">电路计算</a>
             <a href="firmware/W01/W01.ino" download><svg class="i"><use href="#down"/></svg>主程序 INO</a>
@@ -255,16 +256,17 @@ footer .i{width:15px}
         </article>
         <article class="resource">
           <div class="resource-head"><svg class="i"><use href="#box"/></svg><h3>外壳与双杯托</h3></div>
-          <p>主盒、盖板、独立双杯托、辅助盒与盒盖。五个 STL 可在模型页分别下载。</p>
+          <p>主机、双杯托和辅助盒共五件。另有 E 独立干区盒及盒盖，两件单独下载。</p>
           <div class="files">
             <a href="mechanical/viewer.html">三维拆装</a><a href="mechanical/assembly.svg">机械尺寸图</a>
             <a href="mechanical/fit.html">间隙计算</a><a href="mechanical/template.svg">实寸纸模</a>
+            <a href="mechanical/water/assembly.svg">E 盒装配图</a><a href="guide.html#waterCase">E 盒与 STL</a>
             <a href="guide.html#case">装配说明</a><a href="mechanical/W01.scad" download><svg class="i"><use href="#down"/></svg>SCAD 源码</a>
           </div>
         </article>
         <article class="resource">
           <div class="resource-head"><svg class="i"><use href="#parts"/></svg><h3>台架物料与预算</h3></div>
-          <p>共 46 项，含偏置接头和支撑。干测和水实验共用主机，全部配齐估算 265.26 元。</p>
+          <p>共 52 项，含 E 转接板与独立盒。干测和水实验共用主机，全部配齐估算 281.13 元。</p>
           <div class="files">
             <a href="docs/parts.html">选件与备料</a><a href="docs/cost.html">调整单价</a>
             <a href="docs/bom.csv" download><svg class="i"><use href="#down"/></svg>物料表 CSV</a>
@@ -277,7 +279,8 @@ footer .i{width:15px}
           <div class="files">
             <a href="guide.html#hardware">接线与干测</a><a href="guide.html#qa">实物验收</a>
             <a href="guide.html#analog">模拟输入计算</a><a href="electronics/checks.json">设计检查数据</a>
-            <a href="testing/index.html" class="mainfile full">仿真与软件测试报告</a>
+            <a href="testing/index.html" class="mainfile full">D 版仿真对照</a>
+            <a href="testing/water/index.html" class="mainfile full">E 版七种故障回放</a>
             <a class="full" href="testing/index.html#windows">短时信号会漏掉吗？</a>
           </div>
         </article>
@@ -299,7 +302,7 @@ footer .i{width:15px}
       </div>
     </section>
     <footer>
-      <span>清流 W01 Rev D · 可离线使用，不自动上传数据。手册中的外部参考资料需联网查阅。</span>
+      <span>清流 W01 D 主板与 E 水样附件 · 可离线使用，不自动上传数据。手册中的外部参考资料需联网查阅。</span>
       <a href="#top">回到顶部<svg class="i"><use href="#up"/></svg></a>
     </footer>
   </div>

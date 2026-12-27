@@ -1,4 +1,4 @@
-# 清流 W01 Rev D · 双杯扩散教学数字样机
+# 清流 W01 D + E · 双杯扩散教学数字样机
 
 **简体中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
@@ -10,7 +10,17 @@
 
 > **W01 不能用于血液透析或诊疗。禁止接入人体、动物、血液、体液、医疗管路或临床设备。** 本版没有血路、治疗执行器、医疗隔离或防水能力。仅完成数字样机。未采购、打样、烧录、打印、试装或实测。设备安全边界和机构合作建议见[后续研究](docs/roadmap.md)。
 
-## Rev D 的三个改动
+## E 水样转接板与 D 主板
+
+[七种故障回放](testing/water/index.html) · [转接板嘉立创工程](electronics/water/W01E_LCEDA_Std.zip) · [E 板接线与复核](electronics/water/README.md) · [焊线图](electronics/water/assembly.svg) · [独立盒](mechanical/water/assembly.svg) · [电路假设与漏报边界](testing/water/README.md) · [合成 CSV](testing/water/simulated_water.csv)
+
+**先选对配置。** 主板保留 D 版。干测使用 W01。水样使用 E 双路转接板、独立盒和 W01E 固件（W01E.hex），替换原 100 kΩ 偏置接头。每路 HS 为 4.7 kΩ，HB 改为 10 kΩ。不要重复安装旧偏置电阻。脚本一次编译两版，直接用 IDE 的默认设置只会得到 D。
+
+在相同的旧反例中，SIG 断开前后从 176 → 176 变为 346 → 610。按 E 模型扩展端点，正常 223–523，偏置前断开 589–625，回板线断开且有 4.7 MΩ 寄生通路时 0–17，IN 与正极等电位时 817–850。每组低至 120 或高至 560 即标记，720 起另提示异常高值。两端接收器按连续三整组确认。配置标记在 flags 位值 16，禁止在一段记录内混用。
+
+**仿真有边界。** 更强的寄生通路可能产生 236 等窗口内读数，短时故障仍会漏报。模块输出驱动及实物装配未经验证。禁止实物短接、过压注入或带电换线。HB 及板上下拉电阻尚未锁定厂商和料号。新附件两件 STL 与原五件分开，预算增加 15.87 元。水样不含选配辅助盒时约 268.47 元。
+
+### 原 D 设计与旧线束测试对照
 
 [交互仿真报告](testing/index.html#windows)　·　[偏置线接线图](electronics/harness.svg)　·　[装配公差复核](testing/mech/README.md)　·　[离线复跑](testing/README.md)
 
@@ -24,14 +34,14 @@
 
 **补充复核。** 固件会丢弃采样起点延迟超过 500 µs 的组。接收端会在坏行处中断连续计数，并丢弃跨静默或拼接超过 450 ms 的残行。寄生导电通路可能掩盖断线。上表的端子余量只对应给定倾斜方向，按相同假设，1.5° 任意方向的余量下界为 +0.07240 mm。
 
-**版本配套。** 主板、偏置线、HEX 和接收软件按 D 版一起使用。十列 CSV 沿用 C 版格式，文件内没有版本号。旧采样率与电路不同，两个版本不可混作一组实验。10 Hz 下 86,400 组约 2.4 小时。新孔比候选端子的推荐孔大 0.20 mm，尚待实物试配、试焊，模块双向电流能力未确认。
+**D 版历史说明。** 原 D 十列 CSV 沿用 C 版格式，文件内没有 C、D 版本号。旧采样率与电路不同，两个版本不可混作一组实验。10 Hz 下 86,400 组约 2.4 小时。新孔比候选端子的推荐孔大 0.20 mm，尚待实物试配、试焊，模块双向电流能力未确认。
 
 ## 第一次打开
 
 1. 在浏览器本地打开 [index.html](index.html)，无需服务器、账号或网络。查看合成演示、旋转模型或修改预算。请先确认观察页的样本来源，合成数据不能作为实测证据。
-2. 嘉立创 EDA 专业版全离线模式导入[原理图与 PCB 标准版联合包](electronics/W01_LCEDA_Std.zip)。D 版 PCB 的 126 项编辑器检查未发现问题，原理图检查未报错或警告。[设计记录](electronics/README.md)含重建步骤。查看板卡可直接打开[原理图](electronics/schematic.svg)、[PCB](electronics/pcb.svg)和[装配图](electronics/assembly.svg)。
-3. 先评审[46 行物料表](docs/bom.csv)和[选件依据](docs/sourcing.md)，再按[电子指南](docs/electronics.md)做实物配合和无液体检查。干测和水实验共用一台主机。两种附件都购置且包含辅助盒的合计预算为 265.26 元。其中干测配置 68.04 元，双杯含辅助盒 260.16 元。未询价，未计全部工具、运费、人工、损耗和起订量。可在预算页输入供应商实际单价。新增的 22 kΩ 电阻按通用规格列出，未锁定厂家及商城编号。
-4. [固件源码](firmware/W01/W01.ino)、[编译脚本](firmware/build_avr.sh)、[串口格式](firmware/README.md)和[观察台说明](dashboard/README.md)配套。外壳、上盖、双杯托和辅助盒共五个 [STL](mechanical/parts/)，见[机械装配](mechanical/README.md)。完成实物干测前不开展[双杯水实验](docs/water-lab.md)。
+2. 嘉立创 EDA 专业版全离线模式导入[原理图与 PCB 标准版联合包](electronics/W01_LCEDA_Std.zip)。原 D 主板 PCB 的 126 项编辑器检查未发现问题，原理图检查未报错或警告。[设计记录](electronics/README.md)含重建步骤。查看板卡可直接打开[原理图](electronics/schematic.svg)、[PCB](electronics/pcb.svg)和[装配图](electronics/assembly.svg)。
+3. 先评审[52 行物料表](docs/bom.csv)和[选件依据](docs/sourcing.md)，再按[电子指南](docs/electronics.md)做实物配合和无液体检查。干测和水实验共用一台主机。两种附件都购置且包含辅助盒的合计预算为 281.13 元。其中干测配置 68.04 元，双杯含辅助盒 276.03 元。未询价，未计全部工具、运费、人工、损耗和起订量。可在预算页输入供应商实际单价。新增的 22 kΩ 电阻按通用规格列出，未锁定厂家及商城编号。
+4. [固件源码](firmware/W01/W01.ino)、[编译脚本](firmware/build_avr.sh)、[串口格式](firmware/README.md)和[观察台说明](dashboard/README.md)配套。原主机外壳、上盖、双杯托和辅助盒共五个 [STL](mechanical/parts/)，见[机械装配](mechanical/README.md)。完成实物干测前不开展[双杯水实验](docs/water-lab.md)。
 
 ## 如何复查
 
@@ -59,7 +69,7 @@ python3 -B tools/sync_cost.py
 
 ## 源码与数据
 
-这份 Rev D 源码快照含嘉立创标准版工程、可编辑模型、固件源码、测试和合成数据。此前版次仅提供报告所需的对照数据。专业版项目数据库、原始运行日志和用户采集文件均不随附。
+这份 D 主板和 E 水样附件的源码快照含嘉立创标准版工程、可编辑模型、固件源码、测试和合成数据。此前版次仅提供报告所需的对照数据。专业版项目数据库、原始运行日志和用户采集文件均不随附。
 
 观察台支持离线使用。请勿录入患者资料。手动导出的 `W01-*.csv` 与 `local-data/` 默认被 Git 忽略。提交修改前仍须检查新增文件。运行 `python3 -B tools/pack.py` 可按固定清单生成带 SHA-256 校验表的源码包。
 

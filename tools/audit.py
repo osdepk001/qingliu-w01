@@ -3,7 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from decimal import Decimal
 from collections import defaultdict
-import hashlib, csv, json, re, sys
+import hashlib, csv, json, re, sqlite3, sys
 from xml.etree import ElementTree
 if not __debug__:sys.exit('Remove -O.')
 root=Path(__file__).resolve().parent.parent
@@ -18,7 +18,7 @@ class Links(HTMLParser):
                 assert v not in self.ids,v
                 self.ids.add(v)
 docs={}
-for folder in ['.','mechanical','docs','dashboard','testing']:
+for folder in ['.','mechanical','docs','dashboard','testing','testing/water']:
     for p in (root/folder).glob('*.html'):
         parser=Links();s=p.read_text('utf-8');parser.feed(s)
         assert 'Content-Security-Policy' in s,p
@@ -35,11 +35,11 @@ for p,parser in docs.items():
         assert target.exists() and root in target.parents,(p.name,v)
         if frag:assert frag in docs[target].ids,frag
         links+=1
-for folder in ['mechanical','electronics']:
+for folder in ['mechanical','electronics','mechanical/water','electronics/water']:
     for p in (root/folder).glob('*.svg'):ElementTree.parse(p)
 print('PASS',len(docs),'HTML files,',links,'local targets, SVG syntax')
 with (root/'docs/bom.csv').open(encoding='utf-8-sig') as f:rows=list(csv.reader(f))[1:]
-assert len(rows)==46 and all(len(r)==15 and r[13] for r in rows)
+assert len(rows)==52 and all(len(r)==15 and r[13] for r in rows)
 groups=defaultdict(Decimal);refs=set()
 for group,ref,name,package,spec,n,unit,cost,total,note,*candidate in rows:
     assert Decimal(n)*Decimal(cost)==Decimal(total)
@@ -47,18 +47,30 @@ for group,ref,name,package,spec,n,unit,cost,total,note,*candidate in rows:
     if re.fullmatch(r'[UCRDFJ][0-9]( [UCRDFJ][0-9])*',ref):refs.update(ref.split())
 with (root/'electronics/pins.csv').open() as f:
     assert refs=={r['reference'] for r in csv.DictReader(f)}
-assert groups=={'共用主机':Decimal('62.94'),'干测附件':Decimal('5.10'),'水实验':Decimal('189.66'),'辅助盒':Decimal('7.56')},groups
-print('PASS 46 BOM items, 19 matching references, all configurations together CNY',sum(groups.values()))
+assert groups=={'共用主机':Decimal('62.94'),'干测附件':Decimal('5.10'),'水实验':Decimal('205.53'),'辅助盒':Decimal('7.56')},groups
+print('PASS 52 BOM items, 19 host and 8 water-board references, all configurations together CNY',sum(groups.values()))
 by_ref={row[1]:row for row in rows}
 assert len(by_ref)==len(rows)
-for ident,ohms in [('HS-A / B','4.7'),('HB-A / B','100'),('R5 R7','22'),('R4 R6','4.7')]:
+for ident,ohms in [('HS1 HS2','4.7'),('HB1 HB2','10'),('R5 R7','22'),('R4 R6','4.7')]:
     row=by_ref[ident]
     assert row[5]=='2' and row[4].startswith(ohms+' kΩ')
 assert '1.50' in by_ref['J1 J2'][4]
 assert 'Rev D' in by_ref['PCB'][3]
-assert by_ref['绝缘支撑'][5]=='2'
+assert '绝缘支撑' not in by_ref and '48 × 56 × 1.6 mm' in by_ref['E-PCB'][4]
+for ident,n in [('E-PCB',1),('W1 W2',2),('W3 W4',2),('E 板紧固',8),('E 板垫片',4),('E 板扎带',4)]:
+    assert by_ref[ident][0]=='水实验' and int(by_ref[ident][5])==n
+assert by_ref['HB1 HB2'][10:13]==['','',''] and not by_ref['HB1 HB2'][14]
+water_case=json.loads((root/'mechanical/water/validation.json').read_text())
+for part in ['water_case','water_lid']:
+    r=by_ref[part]
+    mesh=water_case['parts'][part]
+    assert r[0]=='水实验' and r[3]==part+'.stl' and r[5]=='1'
+    assert mesh['manifold'] and mesh['intersections']==0
+    assert r[4].startswith(' × '.join('%g'%x for x in mesh['size_mm'])+' mm')
+    assert ('%.2f cm³'%mesh['solid_cm3']) in r[4]
+    assert (Decimal(str(mesh['solid_cm3']))*Decimal('0.15')).quantize(Decimal('.01'))==Decimal(r[7])
 assert '63.67' in by_ref['case'][4]
-print('PASS remote pair per branch, 22k shunts, 1.50 mm terminal bores and case BOM')
+print('PASS E 10k bias, 4.7k series, 22k shunts, 1.50 mm terminal bores and both case BOMs')
 record=json.loads((root/'mechanical/validation.json').read_text())
 assert len(record['parts'])==5 and record['board_fit']['nano_centerline']
 assert all(v['manifold'] and not v['intersections'] for v in record['parts'].values())

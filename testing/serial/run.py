@@ -61,14 +61,46 @@ def parse(line):
         return "format_errors", None
     if not feasible(a, lo0, hi0) or not feasible(b, lo1, hi1):
         return "stats_errors", None
-    expected = (lo0 <= 5) | ((hi0 >= 1018) << 1) | ((lo1 <= 5) << 2) | ((hi1 >= 1018) << 3)
+    # Bit 4 is a CRC-covered firmware profile, not an alarm.
+    profile = flags & 16
+    lower, upper = (120, 560) if profile else (5, 1018)
+    expected = (profile | (lo0 <= lower) | ((hi0 >= upper) << 1) |
+                ((lo1 <= lower) << 2) | ((hi1 >= upper) << 3))
     if flags != expected:
         return "flag_errors", None
     return None, values
 
 
+WATER_LABEL = {"low":"低端异常，检查回板线、供电或接地",
+               "high":"高端异常，检查模块 SIG 与偏置连接",
+               "rail":"异常高值，检查 IN 是否接近本路正极"}
+
+
+def water_group(wire, lo, hi):
+    """Qualify full groups. A rail group also counts as a high group."""
+    previous = wire.get("kind", "")
+    for key, applies in (("low", hi <= 120), ("high", lo >= 560),
+                         ("rail", lo >= 720), ("recovery", lo > 120 and hi < 560)):
+        wire[key] = min(3, wire.get(key, 0) + 1) if applies else 0
+    current = previous
+    if wire["recovery"] == 3:
+        current = ""
+    elif wire["low"] == 3:
+        current = "low"
+    elif wire["rail"] == 3:
+        current = "rail"
+    elif wire["high"] == 3 and previous != "rail":
+        current = "high"
+    if not current:
+        wire["recovery"] = 0
+    if not previous and current:
+        wire["count"] += 1
+    wire.update(kind=current, active=bool(current))
+    return previous, current
+
+
 class WireMonitor:
-    """Rev D low-signal heuristic. Pass already parsed, CRC-checked records."""
+    """D dry/legacy and E water adapter profiles. Pass already parsed, CRC-checked records."""
 
     def __init__(self):
         self.wires = [dict(active=False, count=0, low=0, recovery=0) for _ in range(2)]
@@ -79,10 +111,15 @@ class WireMonitor:
         # An unknown interval is not evidence of recovery.
         for wire in self.wires:
             wire.update(active=False, low=0, recovery=0)
+            if "kind" in wire:
+                wire.update(high=0, rail=0, kind="")
 
     def add(self, fields):
         seq, ms = fields[:2]
         if self.previous is not None:
+            if (fields[4] ^ self.previous[4]) & 16:
+                self.interrupt()
+                raise ValueError("profile_changed")
             self.ds = (seq - self.previous[0]) & UINT32_MAX
             self.dt = (ms - self.previous[1]) & UINT32_MAX
             if not (0 < self.ds < 2**31 and self.ds * GROUP_MS <= self.dt < 2**31):
@@ -90,10 +127,17 @@ class WireMonitor:
                 raise ValueError("order_or_reset")
             if self.ds > 1 or self.dt > LONG_MS:
                 self.interrupt()
-        self.previous = (seq, ms)
+        self.previous = fields
         result = dict(wireMask=0, wireStart=0, wireClear=0)
         for i, wire in enumerate(self.wires):
             low, high = fields[5+2*i:7+2*i]
+            if fields[4] & 16:
+                old, new = water_group(wire, low, high)
+                if new:
+                    result["wireMask"] |= 1 << i
+                if old != new:
+                    result["wireStart" if new else "wireClear"] |= 1 << i
+                continue
             if wire["active"]:
                 wire["recovery"] = wire["recovery"]+1 if low > 5 else 0
                 if wire["recovery"] >= 3:
@@ -161,7 +205,10 @@ def capture(fd, seconds, on_row, block=2048, on_event=None):
 
     def reject(key):
         stats[key] += 1
+        pending = any(w["active"] or w["low"] or w.get("high") for w in monitor.wires)
         monitor.interrupt()
+        if pending and on_event:
+            on_event(dict(event="异常记录中断连续判断，不能视为恢复", error=key))
 
     def check_silence(now):
         nonlocal stale, tail, tail_started, skip
@@ -177,7 +224,7 @@ def capture(fd, seconds, on_row, block=2048, on_event=None):
             stats["silences"] += 1
             monitor.interrupt()
             if on_event:
-                on_event(dict(event="串口暂无更新，连续低值判断已中断", seconds=limit))
+                on_event(dict(event="串口暂无更新，连续判断已中断", seconds=limit))
         return limit
 
     while True:
@@ -234,9 +281,11 @@ def capture(fd, seconds, on_row, block=2048, on_event=None):
             previous = monitor.previous
             try:
                 state = monitor.add(values)
-            except ValueError:
-                stats["stop"] = "order_or_reset"
+            except ValueError as exc:
+                stats["stop"] = "profile_changed" if str(exc) == "profile_changed" else "order_or_reset"
                 break
+            if flags & 16:
+                stats["profile"] = "E"
             if previous is not None:
                 stats["missing"] += monitor.ds - 1
                 stats["long_intervals"] += int(monitor.ds == 1 and monitor.dt > LONG_MS)
@@ -244,10 +293,22 @@ def capture(fd, seconds, on_row, block=2048, on_event=None):
                 stats["ms_wraps"] += int(ms < previous[1])
             if on_event:
                 if stale:
-                    on_event(dict(event="已恢复接收，从本组重新判断连续低值"))
+                    on_event(dict(event="已恢复接收，从本组重新判断连续越界"))
                 if previous and (monitor.ds > 1 or monitor.dt > LONG_MS):
-                    on_event(dict(event="缺样或长间隔，从本组重新判断连续低值", seq=seq))
+                    on_event(dict(event="缺样或长间隔，从本组重新判断连续越界", seq=seq))
                 for i in (0, 1):
+                    if flags & 16:
+                        lo, hi = values[5+2*i:7+2*i]
+                        if flags & (3 << (2*i)):
+                            on_event(dict(channel="A"+str(i), seq=seq, event="E 组内越界",
+                                          minimum=lo, maximum=hi, rail=hi >= 720))
+                        if state["wireStart"] & (1 << i):
+                            cause = monitor.wires[i]["kind"]
+                            on_event(dict(channel="A"+str(i), seq=seq, kind=cause,
+                                          event="E 连续越界提示。"+WATER_LABEL[cause]))
+                        if state["wireClear"] & (1 << i):
+                            on_event(dict(channel="A"+str(i), seq=seq, event="E 连续三组回到窗口，提示解除"))
+                        continue
                     if state["wireStart"] & (1 << i):
                         on_event(dict(channel="A"+str(i), seq=seq,
                                       event="疑似断线或对地短路。仅偏置水样线可解释，干测零位、未偏置或掉电也可能触发，不能确认线缆状态"))
@@ -256,7 +317,7 @@ def capture(fd, seconds, on_row, block=2048, on_event=None):
             stale = False
             last_valid = now
             stats["valid"] += 1
-            stats["flagged"] += int(flags != 0)
+            stats["flagged"] += int((flags & 15) != 0)
             on_row(line)
             if stats["valid"] >= 86400:
                 stats["stop"] = "limit"

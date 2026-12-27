@@ -22,7 +22,7 @@
     "electronics/schematic.svg": "bf7fcb418aae967736ca184d8d87127a410a611c5a5996395a3579aea8c07358",
     "electronics/analog.json": "4cb93eb2f39d767d81914ebeb0720bb929baa079168e021c73d0dbb3c4b77207",
     "firmware/W01/W01.ino": "e31f9f6bf49f2e4b1fe7bd3eaa880de89a416bcd83f7152fa72c2fc6b1076722",
-    "firmware/W01/W01Core.h": "802e40e08438ee28d8379ab2be26b03461b7c32a03011e799d63455dea9c6ecd",
+    "firmware/W01/W01Core.h": "fc4a611502bf64cbde1b3b309c31a6b22aaf6a0c5a3ed2c87aef170715e26fe6",
     "firmware/build/W01.hex": "d13b2dc7ea6512dd0ad8ae9f5f1944bc845ef76b40455b817a68e0b29a90918e",
     "mechanical/layout.json": "773e2218dcf9f016472bc7bff96fef2282ed66fa94ba8d5a8db3f2d1d7013434",
     "mechanical/parts/aux_case.stl": "0d0e62f5d8dd15e9100c33f59f25949c762c27a76c4c4a5b61dd1d97b2c3ed60",
@@ -31,10 +31,10 @@
     "mechanical/parts/cup_tray.stl": "7ace6a3ac3a2b7c1fc12c04291f6379d984d8a999068cdaa32c02c159be11ac5",
     "mechanical/parts/lid.stl": "1db4d260b9c5a71aa7516733721595269f754b966a0a46e9c2e198ccd53b78b8",
     "electronics/W01_LCEDA_Std.zip": "6448e7df5f18dd5a1be09e999caf1075160c7877f39bc357b6cd7dceff67f297",
-    "docs/bom.csv": "c67dd350d20bc970db7df759724ff5e6ad43e60ec22e436c21a69af5d5a3284a",
+    "docs/bom.csv": "30d048929b8ca93f6a2948857818ba1427960f5dba665ee7265050f4f2594c1b",
     "docs/placement.csv": "c6633826f4b6432afe84121fa746d7db86cd9635899e6ec92cdf3dad58aa267a",
-    "dashboard/index.html": "c7e85718c040c177484f60a690f7f4cf50b392cced07f14d4b36a273b0cd72d3",
-    "testing/serial/run.py": "37945b3269cf25427fa9ff1cfe7ff99fe8acb590fe5dca5ee3ffd8b1fa13c34a",
+    "dashboard/index.html": "12049f0a77d8b0a187b594db3a3ce82674169910e64a8ae6e197a4c25f90a433",
+    "testing/serial/run.py": "f1c3023c8c9a89f9ab877631eec88536055997d6474f3d119374853491260328",
     "electronics/harness.svg": "d42266ab4c5ce3f42c32a20af1c9aad79bbc2aef80c66ebb06304eeebbfb162b"
   },
   "importReview": {

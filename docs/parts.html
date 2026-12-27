@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; form-action 'none'; base-uri 'none'">
-<title>选件与备料 · 清流 W01 Rev D</title>
+<title>选件与备料 · 清流 W01 主板 D + 转接板 E</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#133841;--grey:#526d72;--mint:#00776b;--line:#d8e5e4;--paper:#f2f7f6}
@@ -25,6 +25,10 @@ button,input{font:inherit;color:inherit}button{background:none;padding:0;border:
 .pad:focus-visible,.pad:hover,.pad.current{background:#ffc15e3d;box-shadow:0 0 0 2px #ffce47,0 0 0 4px #12313480;outline:none}
 #picked{font-weight:650;font-size:15px;color:var(--mint);min-height:25px}
 .smallnav{margin-top:10px;gap:12px;font-size:14px}
+.waternav{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.watergrid{display:grid;grid-template-columns:20px repeat(4,minmax(0,1fr));gap:5px;margin:9px 0 4px;align-items:center;text-align:center;font-size:13px;color:var(--grey)}
+.watergrid button{background:#f2f7f6;color:#08645c;border:1px solid var(--line);padding:6px 0;border-radius:7px;font-weight:600}
+.watergrid button.current,.watergrid button:hover{border-color:#0a635c;background:#0a635c;color:white}
 .alert{background:#fff7e7;border-color:#eeddbc;color:#70450e;font-size:14px}
 .alert p+p{margin-top:8px}
 .filters{background:white;position:sticky;top:0;padding:6px 0 12px;z-index:1;border-bottom:1px solid var(--line)}
@@ -50,24 +54,27 @@ footer{padding:16px 0;color:var(--grey);font-size:13px}
 @media print{body{background:white;padding:0;font-size:10pt}main,aside,.hero{display:block}aside{position:static}.box,section{border:none;padding:0}.pcb{max-width:105mm}nav,.smallnav,.filters,.web,.car,progress{display:none}.js article:not(.active) .detail{display:block}article,.box{break-inside:avoid}.item,.detail,small,.ref,.qty,.detail span{font-size:9pt}.item{padding:6px 0}.detail{padding-bottom:6px}.hero{margin:8px 0}article[hidden]{display:none}}
 </style></head>
 <body>
-<nav><a class="home" href="../index.html">← 清流 W01　·　Rev D</a>
-<div class="links"><a href="bom.csv" download>物料表 CSV</a><a href="placement.csv" download>19 位手装表</a><a href="cost.html">调整预算</a><a href="../guide.html#qa">首件验收</a></div></nav>
+<nav><a class="home" href="../index.html">← 清流 W01　·　D + E</a>
+<div class="links"><a href="bom.csv" download>物料表 CSV</a><a href="placement.csv" download>主板手装表</a><a href="cost.html">调整预算</a><a href="../guide.html#qa">首件验收</a></div></nav>
 <header class="hero"><div><span class="eyebrow">W01　/　02　·　ASSEMBLY</span><h1>选件与备料</h1><p>点板上元件看规格，点清单查位置。只用于清水与食盐水教学，禁止用于人体或血液。</p></div>
-<div class="mark"><span id="count">本次核对 0 / 46 行</span><progress id="meter" max="46" value="0"></progress></div></header>
+<div class="mark"><span id="count">本次核对 0 / 52 行</span><progress id="meter" max="52" value="0"></progress></div></header>
 <main><aside>
 <div class="box"><div class="mhead"><b>主板顶视图</b><span>USB 朝左　·　90 × 60 mm</span></div>
 <div class="pcb"><img src="../electronics/assembly.svg" alt="主板装配示意，右上 J1，右下 J2，灯排在上"><button class="pad" data-index="1" data-ref="U1" title="U1 · Nano Classic 5V" aria-label="定位 U1" style="left:0.7778%;top:34.0833%;width:49.2222%;height:31.8333%"></button><button class="pad" data-index="3" data-ref="R1" title="R1 · 1k" aria-label="定位 R1" style="left:14.1000%;top:25.2500%;width:12.2222%;height:4.5000%"></button><button class="pad" data-index="3" data-ref="R2" title="R2 · 1k" aria-label="定位 R2" style="left:34.1000%;top:25.2500%;width:12.2222%;height:4.5000%"></button><button class="pad" data-index="3" data-ref="R3" title="R3 · 1k" aria-label="定位 R3" style="left:54.1000%;top:25.2500%;width:12.2222%;height:4.5000%"></button><button class="pad" data-index="4" data-ref="R4" title="R4 · 4.7k" aria-label="定位 R4" style="left:52.8667%;top:79.4167%;width:12.2222%;height:4.5000%"></button><button class="pad" data-index="4" data-ref="R6" title="R6 · 4.7k" aria-label="定位 R6" style="left:52.8667%;top:89.4167%;width:12.2222%;height:4.5000%"></button><button class="pad" data-index="5" data-ref="R5" title="R5 · 22k" aria-label="定位 R5" style="left:29.5333%;top:89.4167%;width:12.2222%;height:4.5000%"></button><button class="pad" data-index="5" data-ref="R7" title="R7 · 22k" aria-label="定位 R7" style="left:29.5333%;top:79.4167%;width:12.2222%;height:4.5000%"></button><button class="pad" data-index="6" data-ref="C1" title="C1 · 4.7u" aria-label="定位 C1" style="left:9.6778%;top:71.5000%;width:6.0444%;height:5.3333%"></button><button class="pad" data-index="6" data-ref="C2" title="C2 · 4.7u" aria-label="定位 C2" style="left:22.2778%;top:71.5000%;width:6.0444%;height:5.3333%"></button><button class="pad" data-index="7" data-ref="C3" title="C3 · 100n" aria-label="定位 C3" style="left:77.8889%;top:21.8167%;width:3.5556%;height:9.0667%"></button><button class="pad" data-index="7" data-ref="C4" title="C4 · 100n" aria-label="定位 C4" style="left:77.8889%;top:63.4833%;width:3.5556%;height:9.0667%"></button><button class="pad" data-index="8" data-ref="F1" title="F1 · PPTC 50mA" aria-label="定位 F1" style="left:67.5444%;top:25.7167%;width:9.1111%;height:5.5000%"></button><button class="pad" data-index="8" data-ref="F2" title="F2 · PPTC 50mA" aria-label="定位 F2" style="left:51.6000%;top:56.0833%;width:9.1111%;height:5.5000%"></button><button class="pad" data-index="9" data-ref="D1" title="D1 · GREEN" aria-label="定位 D1" style="left:21.0556%;top:11.5833%;width:6.7778%;height:10.1667%"></button><button class="pad" data-index="10" data-ref="D2" title="D2 · BLUE" aria-label="定位 D2" style="left:41.0556%;top:11.5833%;width:6.7778%;height:10.1667%"></button><button class="pad" data-index="11" data-ref="D3" title="D3 · AMBER" aria-label="定位 D3" style="left:61.0556%;top:11.5833%;width:6.7778%;height:10.1667%"></button><button class="pad" data-index="13" data-ref="J1" title="J1 · INPUT A" aria-label="定位 J1" style="left:86.1111%;top:15.7667%;width:10.6667%;height:25.4000%"></button><button class="pad" data-index="13" data-ref="J2" title="J2 · INPUT B" aria-label="定位 J2" style="left:86.1111%;top:57.4333%;width:10.6667%;height:25.4000%"></button></div>
-<div id="picked" aria-live="polite">19 个位号　·　68 个焊盘</div>
-<div class="smallnav"><a href="../mechanical/template.svg">实寸纸模</a><a href="../mechanical/fit.html">试装测算</a><a href="../electronics/pins.csv">逐脚表</a><a href="../guide.html#sourcing">选型依据</a></div></div>
+<div id="picked" aria-live="polite">主板 19 个位号　·　E 板 8 个位号</div>
+<div class="smallnav"><a href="../mechanical/template.svg">实寸纸模</a><a href="../mechanical/fit.html">试装测算</a><a href="../electronics/pins.csv">逐脚表</a><a href="../guide.html#sourcing">选型依据</a></div>
+<div class="waternav"><div class="mhead"><b>E 水样转接板</b><span>48 × 56 mm</span></div>
+<div class="watergrid"><span></span><span>主板侧</span><span>偏置</span><span>串联</span><span>模块侧</span><strong>A</strong><button data-index="33" data-ref="W1" aria-label="定位 E 板 W1">W1</button><button data-index="32" data-ref="HB1" aria-label="定位 E 板 HB1">HB1</button><button data-index="31" data-ref="HS1" aria-label="定位 E 板 HS1">HS1</button><button data-index="34" data-ref="W3" aria-label="定位 E 板 W3">W3</button><strong>B</strong><button data-index="33" data-ref="W2" aria-label="定位 E 板 W2">W2</button><button data-index="32" data-ref="HB2" aria-label="定位 E 板 HB2">HB2</button><button data-index="31" data-ref="HS2" aria-label="定位 E 板 HS2">HS2</button><button data-index="34" data-ref="W4" aria-label="定位 E 板 W4">W4</button></div>
+<div class="smallnav"><a href="../electronics/water/assembly.svg">E 板装配图</a><a href="../electronics/water/pins.csv">E 板逐脚表</a><a href="../mechanical/water/assembly.svg">干区盒装配图</a></div></div></div>
 <div class="box alert"><h2>下单前先核对</h2>
-<p><b>J1 / J2 暂缓定型。</b> 候选推荐孔径 1.30 mm，板孔 1.50 mm。核实样件与焊点支撑。水样线远端需另装两种电阻。</p>
+<p><b>J1 / J2 暂缓定型。</b> 候选推荐孔径 1.30 mm，板孔 1.50 mm。核实样件与焊点支撑。水样组需安装 E 板，HB 用 10 kΩ，HS 用 4.7 kΩ，切勿叠装旧偏置线。</p>
 <p><b>合并同料。</b> 1 kΩ 电阻板上 3 只，干测另用 2 只。C1/C2 用 4.7 µF，C3/C4 用 100 nF，各 2 只。兼容板需另核对 USB、排母与针序。</p>
 <p>所有型号只供选型。未询价或试装。编号不代表库存。资料链接点开才联网，勾选只在本页有效。</p></div>
 </aside>
 <section aria-label="物料清单"><div class="filters">
 <div class="search"><input type="search" id="query" aria-label="搜索物料" placeholder="搜位号、型号、立创编号或名称"><button id="reset">清除筛选</button></div>
-<div class="bar" id="filters"><button aria-pressed="true">全部</button><button aria-pressed="false">板上位号</button><button aria-pressed="false">共用主机</button><button aria-pressed="false">干测附件</button><button aria-pressed="false">水实验</button><button aria-pressed="false">辅助盒</button><button aria-pressed="false">未核对</button></div>
-<div id="status"><span id="hits" role="status">46 行物料</span><span>印刷时展开筛选结果　·　勾选不代表通过实测</span></div></div>
+<div class="bar" id="filters"><button aria-pressed="true">全部</button><button aria-pressed="false">主板位号</button><button aria-pressed="false">E 板位号</button><button aria-pressed="false">共用主机</button><button aria-pressed="false">干测附件</button><button aria-pressed="false">水实验</button><button aria-pressed="false">辅助盒</button><button aria-pressed="false">未核对</button></div>
+<div id="status"><span id="hits" role="status">52 行物料</span><span>印刷时展开筛选结果　·　勾选不代表通过实测</span></div></div>
 <noscript>页面已展开全部资料。启用本地 JavaScript 可按位号查找。</noscript>
 <div id="entries"><article data-group="共用主机" data-index="0" data-board="0">
 <div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 PCB"></label>
@@ -88,7 +95,7 @@ footer{padding:16px 0;color:var(--grey);font-size:13px}
 <article data-group="共用主机" data-index="4" data-board="1">
 <div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 R4 R6"></label>
 <button class="item" aria-expanded="false" aria-controls="d4"><span class="ref">R4 R6</span><span class="desc"><b>输入串联电阻</b><small>YAGEO · MFR-25FBF52-4K7 · C1371435</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
-<div class="detail" id="d4"><span>共用主机　/　AXIAL-P10.16</span><p>4.7 kΩ，±1%，1/4 W，轴向直插，卧装。各输入一路</p><b>到货核对</b>　板上两只，另有水样线两只。分清 4.7 kΩ、22 kΩ 和线端 100 kΩ，板上孔距 10.16 mm。 <a href="https://www.lcsc.com/product-detail/C1371435.html" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
+<div class="detail" id="d4"><span>共用主机　/　AXIAL-P10.16</span><p>4.7 kΩ，±1%，1/4 W，轴向直插，卧装。各输入一路</p><b>到货核对</b>　主板两只，E 板另用两只。分清 4.7 kΩ、22 kΩ 和 E 板 10 kΩ，孔距 10.16 mm。 <a href="https://www.lcsc.com/product-detail/C1371435.html" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
 <article data-group="共用主机" data-index="5" data-board="1">
 <div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 R5 R7"></label>
 <button class="item" aria-expanded="false" aria-controls="d5"><span class="ref">R5 R7</span><span class="desc"><b>输入下拉电阻</b><small>AXIAL-P10.16</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
@@ -190,90 +197,114 @@ footer{padding:16px 0;color:var(--grey);font-size:13px}
 <button class="item" aria-expanded="false" aria-controls="d29"><span class="ref">S-A / B</span><span class="desc"><b>模拟测量模块与探头</b><small>DFRobot · SEN0244</small></span><span class="qty">× 2 套</span><span class="car">＋</span></button></div>
 <div class="detail" id="d29"><span>水实验　/　DFRobot SEN0244</span><p>每套含 1 块模拟转接板和 1 支匹配探头，5 V 供电。按 SEN0244 每套 80 元假设。只读 ADC，两个杯相互独立</p><b>到货核对</b>　每套查 1 块转接板、1 支配套探头及随附线。转接板在干区，勿直接接裸探头。 <a href="https://wiki.dfrobot.com/sen0244" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
 <article data-group="水实验" data-index="30" data-board="0">
-<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 水样线"></label>
-<button class="item" aria-expanded="false" aria-controls="d30"><span class="ref">水样线</span><span class="desc"><b>三芯转接线</b><small>PH2.0 3P 转散线</small></span><span class="qty">× 2 根</span><span class="car">＋</span></button></div>
-<div class="detail" id="d30"><span>水实验　/　PH2.0 3P 转散线</span><p>每路 1 根，按模块实物核对插头及极性。在模块端增加下列两种电阻和绝缘材料。另核实模块输出灌拉电流能力和插头顺序</p><b>到货核对</b>　确认 1 负、2 正、3 模拟输出。核对端子允许的导线截面，若过细换线或选用合适的压接转接。 </div></article>
-<article data-group="水实验" data-index="31" data-board="0">
-<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 HS-A / B"></label>
-<button class="item" aria-expanded="false" aria-controls="d31"><span class="ref">HS-A / B</span><span class="desc"><b>线端串联电阻</b><small>YAGEO · MFR-25FBF52-4K7 · C1371435</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
-<div class="detail" id="d31"><span>水实验　/　轴向直插</span><p>4.7 kΩ ±1%，1/4 W。每路一只，模块 OUT 经此电阻到偏置结点，位于模块端</p><b>到货核对</b>　测阻，勿用跳线替代。连同板上两只共四只。 <a href="https://www.lcsc.com/product-detail/C1371435.html" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
-<article data-group="水实验" data-index="32" data-board="0">
-<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 HB-A / B"></label>
-<button class="item" aria-expanded="false" aria-controls="d32"><span class="ref">HB-A / B</span><span class="desc"><b>线端偏置电阻</b><small>YAGEO · MFR-25FBF52-100K · C1364475</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
-<div class="detail" id="d32"><span>水实验　/　轴向直插</span><p>100 kΩ ±1%，1/4 W。每路一只，自本路正极到同一偏置结点。结点接回主板 IN</p><b>到货核对</b>　测阻。必须装在信号线模块一端，不得装到主板端，不得跨接两路正极。 <a href="https://www.lcsc.com/product-detail/C1364475.html" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
-<article data-group="水实验" data-index="33" data-board="0">
-<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 绝缘支撑"></label>
-<button class="item" aria-expanded="false" aria-controls="d33"><span class="ref">绝缘支撑</span><span class="desc"><b>偏置接头绝缘与固定材料</b><small>每路一组</small></span><span class="qty">× 2 套</span><span class="car">＋</span></button></div>
-<div class="detail" id="d33"><span>水实验　/　每路一组</span><p>小型绝缘支撑片、分层绝缘套管和线缆固定件。两路独立，固定在干区盒外的模块线端，按用量估价</p><b>到货核对</b>　核对引线受力、绝缘与弯曲余量，偏置接头不塞进辅助盒。 </div></article>
-<article data-group="水实验" data-index="34" data-board="0">
-<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 杯 A / B"></label>
-<button class="item" aria-expanded="false" aria-controls="d34"><span class="ref">杯 A / B</span><span class="desc"><b>透明敞口杯</b><small>同型平底杯</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
-<div class="detail" id="d34"><span>水实验　/　同型平底杯</span><p>平底，插入段外径建议 65–70 mm，杯身和上沿 ≤74 mm，放入膜袋与探头后留余量。A 为试验，B 为空白对照，勿作饮具</p><b>到货核对</b>　平底，插入段外径建议 65–70 mm，杯身和上沿 ≤74 mm，放入膜袋与探头后留余量。 </div></article>
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 E-PCB"></label>
+<button class="item" aria-expanded="false" aria-controls="d30"><span class="ref">E-PCB</span><span class="desc"><b>双层水样转接板</b><small>W01 E</small></span><span class="qty">× 1 片</span><span class="car">＋</span></button></div>
+<div class="detail" id="d30"><span>水实验　/　W01 E</span><p>FR-4，48 × 56 × 1.6 mm，双面铜，4 个 Ø3.6 mm 安装孔。按单片分摊，连接主板与两路模块。未含打样起订量和运费</p><b>到货核对</b>　确认 E 版、孔位与铜距。12 个线孔 Ø1.20 mm，8 个电阻孔 Ø0.90 mm。先完成编辑器检查与试配。 </div></article>
+<article data-group="水实验" data-index="31" data-board="2">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 HS1 HS2"></label>
+<button class="item" aria-expanded="false" aria-controls="d31"><span class="ref">HS1 HS2</span><span class="desc"><b>E 板信号串联电阻</b><small>YAGEO · MFR-25FBF52-4K7 · C1371435</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d31"><span>水实验　/　AXIAL-P10.16</span><p>4.7 kΩ ±1%，1/4 W，轴向直插，卧装。每路一只，SIG 经此电阻到相应 IN，靠模块侧的 E 板内安装</p><b>到货核对</b>　测阻。连同主板两只共四只，脚距 10.16 mm，核对 Ø0.9 mm 成品孔与本体尺寸。 <a href="https://www.lcsc.com/product-detail/C1371435.html" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
+<article data-group="水实验" data-index="32" data-board="2">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 HB1 HB2"></label>
+<button class="item" aria-expanded="false" aria-controls="d32"><span class="ref">HB1 HB2</span><span class="desc"><b>E 板偏置电阻</b><small>AXIAL-P10.16</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d32"><span>水实验　/　AXIAL-P10.16</span><p>10 kΩ ±1%，1/4 W，轴向直插，卧装。每路一只，本路 V+ 拉至相应 IN，禁止跨接两路正极。不得沿用旧线端电阻</p><b>到货核对</b>　厂家与料号待定。测阻、查脚距 10.16 mm、成品孔 Ø0.90 mm、卧装本体与装配高度。 </div></article>
+<article data-group="水实验" data-index="33" data-board="2">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 W1 W2"></label>
+<button class="item" aria-expanded="false" aria-controls="d33"><span class="ref">W1 W2</span><span class="desc"><b>回板线</b><small>三芯散线</small></span><span class="qty">× 2 组</span><span class="car">＋</span></button></div>
+<div class="detail" id="d33"><span>水实验　/　三芯散线</span><p>每路 1 组，E 板至主板，三根绝缘软导线，单线外径 ≤2 mm。顶视从上至下 G、+、IN。W1 接 J1，W2 接 J2。主板端夹持段不挂锡</p><b>到货核对</b>　E 板线孔 Ø1.20 mm，逐芯核对线径、端子夹持范围、弯曲半径、极性及通断。 </div></article>
+<article data-group="水实验" data-index="34" data-board="2">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 W3 W4"></label>
+<button class="item" aria-expanded="false" aria-controls="d34"><span class="ref">W3 W4</span><span class="desc"><b>水样线</b><small>PH2.0 3P 转散线</small></span><span class="qty">× 2 根</span><span class="car">＋</span></button></div>
+<div class="detail" id="d34"><span>水实验　/　PH2.0 3P 转散线</span><p>每路 1 根，模块至 E 板，单线绝缘外径 ≤2 mm，按实物核对插头。顶视从上至下 G、+、SIG。W3 接模块 A，W4 接模块 B。结合随附线核价</p><b>到货核对</b>　E 板线孔 Ø1.20 mm，核对线径、弯曲半径、引脚顺序和模块灌拉电流能力。 </div></article>
 <article data-group="水实验" data-index="35" data-board="0">
-<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 cup_tray"></label>
-<button class="item" aria-expanded="false" aria-controls="d35"><span class="ref">cup_tray</span><span class="desc"><b>双杯定位托</b><small>cup_tray.stl</small></span><span class="qty">× 1 件</span><span class="car">＋</span></button></div>
-<div class="detail" id="d35"><span>水实验　/　cup_tray.stl</span><p>170 × 88 × 12.4 mm，实体 47.04 cm³。仅定位，不提供防漏功能</p><b>到货核对</b>　170 × 88 × 12.4 mm，实体 47.04 cm³。 </div></article>
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 water_case"></label>
+<button class="item" aria-expanded="false" aria-controls="d35"><span class="ref">water_case</span><span class="desc"><b>E 板干区底盒</b><small>water_case.stl</small></span><span class="qty">× 1 件</span><span class="car">＋</span></button></div>
+<div class="detail" id="d35"><span>水实验　/　water_case.stl</span><p>96 × 68 × 24 mm，实体 42.20 cm³。含四个过线台和独立穿带孔，单独放在干区，无防水能力</p><b>到货核对</b>　核对柱孔和板外形。按线材要求复核弯曲半径，避免牵拉焊点。 </div></article>
 <article data-group="水实验" data-index="36" data-board="0">
-<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 实验用液"></label>
-<button class="item" aria-expanded="false" aria-controls="d36"><span class="ref">实验用液</span><span class="desc"><b>清水、食盐和食盐水</b><small>按次分摊</small></span><span class="qty">× 1 份</span><span class="car">＋</span></button></div>
-<div class="detail" id="d36"><span>水实验　/　按次分摊</span><p>教学用清水、普通食盐及擦拭耗材。仅计一次实验，不可饮用</p><b>到货核对</b>　教学用清水、普通食盐及擦拭耗材。 </div></article>
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 water_lid"></label>
+<button class="item" aria-expanded="false" aria-controls="d36"><span class="ref">water_lid</span><span class="desc"><b>E 板干区上盖</b><small>water_lid.stl</small></span><span class="qty">× 1 件</span><span class="car">＋</span></button></div>
+<div class="detail" id="d36"><span>水实验　/　water_lid.stl</span><p>72 × 68 × 2.4 mm，实体 11.58 cm³。左上角盖孔不对称。合盖高 26.4 mm，不含外露螺钉</p><b>到货核对</b>　核对四孔、盖下净空和出线。与 E 板底盒配套。 </div></article>
 <article data-group="水实验" data-index="37" data-board="0">
-<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 量具"></label>
-<button class="item" aria-expanded="false" aria-controls="d37"><span class="ref">量具</span><span class="desc"><b>配液和测量工具</b><small>自备</small></span><span class="qty">× 1 组</span><span class="car">＋</span></button></div>
-<div class="detail" id="d37"><span>水实验　/　自备</span><p>能量取 10 至 150 mL 的量具、能称取 0.5 g 的秤、独立配液容器。按已有工具计。若需添购可在预算页改价</p><b>到货核对</b>　能量取 10 至 150 mL 的量具、能称取 0.5 g 的秤、独立配液容器。 </div></article>
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 E 板紧固"></label>
+<button class="item" aria-expanded="false" aria-controls="d37"><span class="ref">E 板紧固</span><span class="desc"><b>盘头螺钉</b><small>M3 × 8 mm</small></span><span class="qty">× 8 颗</span><span class="car">＋</span></button></div>
+<div class="detail" id="d37"><span>水实验　/　M3 × 8 mm</span><p>下杆长 8 mm，头径 ≤6.5 mm，螺距 0.5 mm。E 板与盖各四颗。板上螺钉配绝缘垫片</p><b>到货核对</b>　底孔 Ø2.5 mm，限深攻丝，检查余深、开裂与松动。 </div></article>
 <article data-group="水实验" data-index="38" data-board="0">
-<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 接水盘"></label>
-<button class="item" aria-expanded="false" aria-controls="d38"><span class="ref">接水盘</span><span class="desc"><b>独立接水盘</b><small>自备</small></span><span class="qty">× 1 个</span><span class="car">＋</span></button></div>
-<div class="detail" id="d38"><span>水实验　/　自备</span><p>内底大于 170 × 88 mm，可放下双杯定位托并承接溢水。按已有工具计。定位托不承担接水功能</p><b>到货核对</b>　放入杯托后能承接示例 320 mL 总液量并留余量，确认无渗漏。 </div></article>
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 E 板垫片"></label>
+<button class="item" aria-expanded="false" aria-controls="d38"><span class="ref">E 板垫片</span><span class="desc"><b>绝缘垫片</b><small>M3 尼龙</small></span><span class="qty">× 4 片</span><span class="car">＋</span></button></div>
+<div class="detail" id="d38"><span>水实验　/　M3 尼龙</span><p>外径 ≤6.5 mm，内径约 3.2 mm，厚 0.5 mm。置于 E 板顶面与螺钉头之间</p><b>到货核对</b>　核对头部覆盖和焊盘间隙，避免压到导线。 </div></article>
 <article data-group="水实验" data-index="39" data-board="0">
-<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 教学膜袋"></label>
-<button class="item" aria-expanded="false" aria-controls="d39"><span class="ref">教学膜袋</span><span class="desc"><b>教学用半透膜袋</b><small>非医疗教学耗材</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
-<div class="detail" id="d39"><span>水实验　/　非医疗教学耗材</span><p>同批次允许小离子透过的袋，适配演示杯。仅用于盐水扩散教学，按一次用量估算</p><b>到货核对</b>　同批次允许小离子透过的袋，适配演示杯。 </div></article>
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 E 板扎带"></label>
+<button class="item" aria-expanded="false" aria-controls="d39"><span class="ref">E 板扎带</span><span class="desc"><b>尼龙扎带</b><small>自锁式</small></span><span class="qty">× 4 条</span><span class="car">＋</span></button></div>
+<div class="detail" id="d39"><span>水实验　/　自锁式</span><p>宽 2.5 mm，厚 ≤1.2 mm，长约 100 mm。每组三根线共用一条，板两侧各两条</p><b>到货核对</b>　试穿净孔 4.8 × 3 mm，仅固定绝缘外皮，不压伤导线。 </div></article>
 <article data-group="水实验" data-index="40" data-board="0">
-<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 夹具"></label>
-<button class="item" aria-expanded="false" aria-controls="d40"><span class="ref">夹具</span><span class="desc"><b>封袋夹</b><small>适配教学膜袋</small></span><span class="qty">× 4 只</span><span class="car">＋</span></button></div>
-<div class="detail" id="d40"><span>水实验　/　适配教学膜袋</span><p>每袋按两个袋口计，宽度匹配袋宽。单端已封的膜袋按实际用量改价</p><b>到货核对</b>　每袋按两个袋口计，宽度匹配袋宽。 </div></article>
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 杯 A / B"></label>
+<button class="item" aria-expanded="false" aria-controls="d40"><span class="ref">杯 A / B</span><span class="desc"><b>透明敞口杯</b><small>同型平底杯</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d40"><span>水实验　/　同型平底杯</span><p>平底，插入段外径建议 65–70 mm，杯身和上沿 ≤74 mm，放入膜袋与探头后留余量。A 为试验，B 为空白对照，勿作饮具</p><b>到货核对</b>　平底，插入段外径建议 65–70 mm，杯身和上沿 ≤74 mm，放入膜袋与探头后留余量。 </div></article>
 <article data-group="水实验" data-index="41" data-board="0">
-<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 固定夹"></label>
-<button class="item" aria-expanded="false" aria-controls="d41"><span class="ref">固定夹</span><span class="desc"><b>探头定位夹</b><small>非导电材质</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
-<div class="detail" id="d41"><span>水实验　/　非导电材质</span><p>每杯一只，用于固定各自探头和引线。与膜袋保持间隔</p><b>到货核对</b>　两夹向外，确认探头与袋、壁、杯底互不挤压。 </div></article>
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 cup_tray"></label>
+<button class="item" aria-expanded="false" aria-controls="d41"><span class="ref">cup_tray</span><span class="desc"><b>双杯定位托</b><small>cup_tray.stl</small></span><span class="qty">× 1 件</span><span class="car">＋</span></button></div>
+<div class="detail" id="d41"><span>水实验　/　cup_tray.stl</span><p>170 × 88 × 12.4 mm，实体 47.04 cm³。仅定位，不提供防漏功能</p><b>到货核对</b>　170 × 88 × 12.4 mm，实体 47.04 cm³。 </div></article>
 <article data-group="水实验" data-index="42" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 实验用液"></label>
+<button class="item" aria-expanded="false" aria-controls="d42"><span class="ref">实验用液</span><span class="desc"><b>清水、食盐和食盐水</b><small>按次分摊</small></span><span class="qty">× 1 份</span><span class="car">＋</span></button></div>
+<div class="detail" id="d42"><span>水实验　/　按次分摊</span><p>教学用清水、普通食盐及擦拭耗材。仅计一次实验，不可饮用</p><b>到货核对</b>　教学用清水、普通食盐及擦拭耗材。 </div></article>
+<article data-group="水实验" data-index="43" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 量具"></label>
+<button class="item" aria-expanded="false" aria-controls="d43"><span class="ref">量具</span><span class="desc"><b>配液和测量工具</b><small>自备</small></span><span class="qty">× 1 组</span><span class="car">＋</span></button></div>
+<div class="detail" id="d43"><span>水实验　/　自备</span><p>能量取 10 至 150 mL 的量具、能称取 0.5 g 的秤、独立配液容器。按已有工具计。若需添购可在预算页改价</p><b>到货核对</b>　能量取 10 至 150 mL 的量具、能称取 0.5 g 的秤、独立配液容器。 </div></article>
+<article data-group="水实验" data-index="44" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 接水盘"></label>
+<button class="item" aria-expanded="false" aria-controls="d44"><span class="ref">接水盘</span><span class="desc"><b>独立接水盘</b><small>自备</small></span><span class="qty">× 1 个</span><span class="car">＋</span></button></div>
+<div class="detail" id="d44"><span>水实验　/　自备</span><p>内底大于 170 × 88 mm，可放下双杯定位托并承接溢水。按已有工具计。定位托不承担接水功能</p><b>到货核对</b>　放入杯托后能承接示例 320 mL 总液量并留余量，确认无渗漏。 </div></article>
+<article data-group="水实验" data-index="45" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 教学膜袋"></label>
+<button class="item" aria-expanded="false" aria-controls="d45"><span class="ref">教学膜袋</span><span class="desc"><b>教学用半透膜袋</b><small>非医疗教学耗材</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d45"><span>水实验　/　非医疗教学耗材</span><p>同批次允许小离子透过的袋，适配演示杯。仅用于盐水扩散教学，按一次用量估算</p><b>到货核对</b>　同批次允许小离子透过的袋，适配演示杯。 </div></article>
+<article data-group="水实验" data-index="46" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 夹具"></label>
+<button class="item" aria-expanded="false" aria-controls="d46"><span class="ref">夹具</span><span class="desc"><b>封袋夹</b><small>适配教学膜袋</small></span><span class="qty">× 4 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d46"><span>水实验　/　适配教学膜袋</span><p>每袋按两个袋口计，宽度匹配袋宽。单端已封的膜袋按实际用量改价</p><b>到货核对</b>　每袋按两个袋口计，宽度匹配袋宽。 </div></article>
+<article data-group="水实验" data-index="47" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 固定夹"></label>
+<button class="item" aria-expanded="false" aria-controls="d47"><span class="ref">固定夹</span><span class="desc"><b>探头定位夹</b><small>非导电材质</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d47"><span>水实验　/　非导电材质</span><p>每杯一只，用于固定各自探头和引线。与膜袋保持间隔</p><b>到货核对</b>　两夹向外，确认探头与袋、壁、杯底互不挤压。 </div></article>
+<article data-group="水实验" data-index="48" data-board="0">
 <div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 干区垫"></label>
-<button class="item" aria-expanded="false" aria-controls="d42"><span class="ref">干区垫</span><span class="desc"><b>绝缘泡棉贴</b><small>闭孔绝缘背胶</small></span><span class="qty">× 2 片</span><span class="car">＋</span></button></div>
-<div class="detail" id="d42"><span>水实验　/　闭孔绝缘背胶</span><p>约 3 mm 厚，每块转接板单独固定。转接板始终置于干区，泡棉不提供防水保护</p><b>到货核对</b>　约 3 mm 厚，每块转接板单独固定。 </div></article>
-<article data-group="辅助盒" data-index="43" data-board="0">
+<button class="item" aria-expanded="false" aria-controls="d48"><span class="ref">干区垫</span><span class="desc"><b>绝缘泡棉贴</b><small>闭孔绝缘背胶</small></span><span class="qty">× 2 片</span><span class="car">＋</span></button></div>
+<div class="detail" id="d48"><span>水实验　/　闭孔绝缘背胶</span><p>约 3 mm 厚，每块转接板单独固定。转接板始终置于干区，泡棉不提供防水保护</p><b>到货核对</b>　约 3 mm 厚，每块转接板单独固定。 </div></article>
+<article data-group="辅助盒" data-index="49" data-board="0">
 <div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 aux_case"></label>
-<button class="item" aria-expanded="false" aria-controls="d43"><span class="ref">aux_case</span><span class="desc"><b>转接板辅助盒</b><small>aux_case.stl</small></span><span class="qty">× 1 件</span><span class="car">＋</span></button></div>
-<div class="detail" id="d43"><span>辅助盒　/　aux_case.stl</span><p>68 × 88 × 26 mm，实体 32.19 cm³。可选，两块板共用，先核对转接板及插头尺寸</p><b>到货核对</b>　68 × 88 × 26 mm，实体 32.19 cm³。 </div></article>
-<article data-group="辅助盒" data-index="44" data-board="0">
+<button class="item" aria-expanded="false" aria-controls="d49"><span class="ref">aux_case</span><span class="desc"><b>转接板辅助盒</b><small>aux_case.stl</small></span><span class="qty">× 1 件</span><span class="car">＋</span></button></div>
+<div class="detail" id="d49"><span>辅助盒　/　aux_case.stl</span><p>68 × 88 × 26 mm，实体 32.19 cm³。可选，两块板共用，先核对转接板及插头尺寸</p><b>到货核对</b>　68 × 88 × 26 mm，实体 32.19 cm³。 </div></article>
+<article data-group="辅助盒" data-index="50" data-board="0">
 <div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 aux_lid"></label>
-<button class="item" aria-expanded="false" aria-controls="d44"><span class="ref">aux_lid</span><span class="desc"><b>辅助盒上盖</b><small>aux_lid.stl</small></span><span class="qty">× 1 件</span><span class="car">＋</span></button></div>
-<div class="detail" id="d44"><span>辅助盒　/　aux_lid.stl</span><p>68 × 88 × 2.4 mm，实体 14.19 cm³。可选，须和辅助盒配套</p><b>到货核对</b>　68 × 88 × 2.4 mm，实体 14.19 cm³。 </div></article>
-<article data-group="辅助盒" data-index="45" data-board="0">
+<button class="item" aria-expanded="false" aria-controls="d50"><span class="ref">aux_lid</span><span class="desc"><b>辅助盒上盖</b><small>aux_lid.stl</small></span><span class="qty">× 1 件</span><span class="car">＋</span></button></div>
+<div class="detail" id="d50"><span>辅助盒　/　aux_lid.stl</span><p>68 × 88 × 2.4 mm，实体 14.19 cm³。可选，须和辅助盒配套</p><b>到货核对</b>　68 × 88 × 2.4 mm，实体 14.19 cm³。 </div></article>
+<article data-group="辅助盒" data-index="51" data-board="0">
 <div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 辅助盒紧固"></label>
-<button class="item" aria-expanded="false" aria-controls="d45"><span class="ref">辅助盒紧固</span><span class="desc"><b>盘头螺钉</b><small>M3 × 8 mm</small></span><span class="qty">× 4 颗</span><span class="car">＋</span></button></div>
-<div class="detail" id="d45"><span>辅助盒　/　M3 × 8 mm</span><p>下杆长度 8 mm，与主盒紧固件同规格。只用于辅助盒上盖</p><b>到货核对</b>　下杆长度 8 mm，与主盒紧固件同规格。 </div></article></div>
+<button class="item" aria-expanded="false" aria-controls="d51"><span class="ref">辅助盒紧固</span><span class="desc"><b>盘头螺钉</b><small>M3 × 8 mm</small></span><span class="qty">× 4 颗</span><span class="car">＋</span></button></div>
+<div class="detail" id="d51"><span>辅助盒　/　M3 × 8 mm</span><p>下杆长度 8 mm，与主盒紧固件同规格。只用于辅助盒上盖</p><b>到货核对</b>　下杆长度 8 mm，与主盒紧固件同规格。 </div></article></div>
 <footer>型号与数量按一套教学样机列出。LED 隔套和辅助盒可按实际配置选配。价格及自备项请在预算页单独调整。</footer></section></main>
 <script>
 'use strict';
 const $=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s));
-const rows=list('article'),pads=list('.pad'),bar=list('.bar button'),q=$('#query');
+const rows=list('article'),pads=list('.pad,.watergrid button'),bar=list('.bar button'),q=$('#query');
 let group='全部',active=null;
 function select(row,clicked=''){
   active=row;
   for(const r of rows){r.classList.toggle('active',r===row);r.querySelector('.item').setAttribute('aria-expanded',r===row)}
   for(const b of pads)b.classList.toggle('current',row!==null&&b.dataset.index===row.dataset.index);
-  $('#picked').textContent=row?(clicked?clicked+'　/　':'')+row.querySelector('.ref').textContent+'　·　'+row.querySelector('b').textContent+(row.dataset.board==='0'?'　·　无独立位号':''):'19 个位号　·　68 个焊盘';
+  $('#picked').textContent=row?(clicked?clicked+'　/　':'')+row.querySelector('.ref').textContent+'　·　'+row.querySelector('b').textContent+(row.dataset.board==='0'?'　·　无独立位号':''):'主板 19 个位号　·　E 板 8 个位号';
 }
 function filter(){
-  const term=q.value.trim().toUpperCase(),refs=term.split(/[\s、,，]+/),exact=refs.every(t=>/^[UCRDJF]\d{1,2}$/.test(t));
+  const term=q.value.trim().toUpperCase(),refs=term.split(/[\s、,，]+/),exact=refs.every(t=>/^(?:[UCRDJFW]|H[BS])\d{1,2}$/.test(t));
   let n=0,completed=0;
   for(const r of rows){
     const done=r.querySelector('input').checked;
     completed+=Number(done);r.classList.toggle('done',done);
-    const matches=group==='全部'||group===r.dataset.group||(group==='未核对'&&!done)||(group==='板上位号'&&r.dataset.board==='1');
+    const matches=group==='全部'||group===r.dataset.group||(group==='未核对'&&!done)||(group==='主板位号'&&r.dataset.board==='1')||(group==='E 板位号'&&r.dataset.board==='2');
     const rs=r.querySelector('.ref').textContent.split(' ');
-    const found=exact?r.dataset.board==='1'&&refs.every(s=>rs.includes(s)):r.textContent.toUpperCase().includes(term);
+    const found=exact?r.dataset.board!=='0'&&refs.every(s=>rs.includes(s)):r.textContent.toUpperCase().includes(term);
     r.hidden=!(matches&&found);if(!r.hidden)n++;
   }
   if(active&&active.hidden)select(null);
