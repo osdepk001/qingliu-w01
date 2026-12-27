@@ -1,11 +1,11 @@
 {
   "schedule": "Rev D 16 pairs @ 6250 us, two conversions per channel",
   "mode": "AVR8js 0.21.2 / simulated ATmega328P / no physical hardware",
-  "sha256": "3d8c2d4cf061d66bf952bae0d892dc91d291590bf1de3c13460ac8b9ea46b36a",
-  "bytes": 3876,
+  "sha256": "d13b2dc7ea6512dd0ad8ae9f5f1944bc845ef76b40455b817a68e0b29a90918e",
+  "bytes": 3886,
   "cpuHz": 16000000,
   "cycles": 9952000,
-  "executedInstructions": 7261990,
+  "executedInstructions": 7269537,
   "tailConversions": 16,
   "adcConversions": 320,
   "poisonedDiscardReads": 160,
@@ -21,9 +21,9 @@
   "samples": [
     {
       "id": "one_low",
-      "startMs": 100.176625,
+      "startMs": 100.169938,
       "source": "isolated ADC excursions",
-      "startBMs": 100.484938,
+      "startBMs": 100.47825,
       "ms": 100,
       "seq": 0,
       "a": 480,
@@ -33,17 +33,17 @@
       "max0": 512,
       "min1": 512,
       "max1": 512,
-      "jitterUs": 101.375,
+      "jitterUs": 103.5,
       "centerSkewMs": 0.212328,
-      "blueMs": 19.763313,
-      "scanMs": 94.19175,
+      "blueMs": 19.774062,
+      "scanMs": 94.194375,
       "skewMs": 0.308312
     },
     {
       "id": "one_high",
-      "startMs": 200.186187,
+      "startMs": 200.193187,
       "source": "isolated ADC excursions",
-      "startBMs": 200.398438,
+      "startBMs": 200.405438,
       "ms": 200,
       "seq": 1,
       "a": 512,
@@ -53,17 +53,17 @@
       "max0": 512,
       "min1": 512,
       "max1": 1023,
-      "jitterUs": 8.9375,
+      "jitterUs": 9.375,
       "centerSkewMs": 0.212328,
-      "blueMs": 19.089125,
-      "scanMs": 94.189688,
+      "blueMs": 19.075812,
+      "scanMs": 94.191812,
       "skewMs": 0.21225
     },
     {
       "id": "opposite",
-      "startMs": 300.215062,
+      "startMs": 300.188188,
       "source": "isolated ADC excursions",
-      "startBMs": 300.427313,
+      "startBMs": 300.4005,
       "ms": 300,
       "seq": 2,
       "a": 480,
@@ -74,16 +74,16 @@
       "min1": 512,
       "max1": 1018,
       "jitterUs": 9.375,
-      "centerSkewMs": 0.21259,
-      "blueMs": 20.434,
-      "scanMs": 94.191438,
-      "skewMs": 0.21225
+      "centerSkewMs": 0.212316,
+      "blueMs": 20.456437,
+      "scanMs": 94.194687,
+      "skewMs": 0.212312
     },
     {
       "id": "all_bits",
-      "startMs": 400.173875,
+      "startMs": 400.16175,
       "source": "isolated ADC excursions",
-      "startBMs": 400.386125,
+      "startBMs": 400.374,
       "ms": 400,
       "seq": 3,
       "a": 512,
@@ -93,17 +93,17 @@
       "max0": 1023,
       "min1": 5,
       "max1": 1018,
-      "jitterUs": 10.375,
-      "centerSkewMs": 0.212422,
-      "blueMs": 18.777375,
-      "scanMs": 94.188812,
+      "jitterUs": 9.0625,
+      "centerSkewMs": 0.212324,
+      "blueMs": 18.783813,
+      "scanMs": 94.194125,
       "skewMs": 0.21225
     },
     {
       "id": "clear",
-      "startMs": 500.19325,
+      "startMs": 500.198062,
       "source": "isolated ADC excursions",
-      "startBMs": 500.4055,
+      "startBMs": 500.418125,
       "ms": 500,
       "seq": 4,
       "a": 480,
@@ -113,11 +113,11 @@
       "max0": 512,
       "min1": 512,
       "max1": 1017,
-      "jitterUs": 9.0625,
-      "centerSkewMs": 0.212324,
-      "blueMs": 19.113563,
-      "scanMs": 94.187813,
-      "skewMs": 0.21225
+      "jitterUs": 11.4375,
+      "centerSkewMs": 0.212328,
+      "blueMs": 19.102812,
+      "scanMs": 94.191688,
+      "skewMs": 0.220062
     }
   ],
   "edges": [
@@ -129,62 +129,62 @@
     {
       "pin": 2,
       "level": 1,
-      "ms": 194.363687
+      "ms": 194.359625
     },
     {
       "pin": 3,
       "level": 1,
-      "ms": 194.368375
+      "ms": 194.364313
     },
     {
       "pin": 3,
       "level": 0,
-      "ms": 214.131687
+      "ms": 214.138375
     },
     {
       "pin": 3,
       "level": 1,
-      "ms": 294.375875
+      "ms": 294.385
     },
     {
       "pin": 3,
       "level": 0,
-      "ms": 313.465
+      "ms": 313.460812
     },
     {
       "pin": 3,
       "level": 1,
-      "ms": 394.4065
+      "ms": 394.382875
     },
     {
       "pin": 3,
       "level": 0,
-      "ms": 414.8405
+      "ms": 414.839313
     },
     {
       "pin": 3,
       "level": 1,
-      "ms": 494.362687
+      "ms": 494.355875
     },
     {
       "pin": 3,
       "level": 0,
-      "ms": 513.140062
+      "ms": 513.139688
     },
     {
       "pin": 2,
       "level": 0,
-      "ms": 594.376375
+      "ms": 594.385063
     },
     {
       "pin": 3,
       "level": 1,
-      "ms": 594.381062
+      "ms": 594.38975
     },
     {
       "pin": 3,
       "level": 0,
-      "ms": 613.494625
+      "ms": 613.492562
     }
   ]
 }

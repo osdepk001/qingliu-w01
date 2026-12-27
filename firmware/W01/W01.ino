@@ -65,6 +65,12 @@ void loop() {
     ++sequence;  // A discarded window consumes its ID, including on TX overflow.
     // Anchor the pair grid after timestamp arithmetic, just before A0.
     windowData.begin(startMs, micros());
+    // A pause between the timestamp and the pair grid must not silently
+    // move an entire group. Unsigned subtraction also covers micros() wrap.
+    if (windowData.startUs - startUs > w01::kLateUs) {
+      dropWindow();
+      return;
+    }
   } else if (ms - windowTickMs >= w01::kWindowTimeoutMs) {
     dropWindow();
     return;

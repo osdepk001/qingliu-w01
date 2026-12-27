@@ -92,9 +92,9 @@ const old="seq,ms,a0,a1,flags\r\n0,100,404,404,0\r\n";
            window.emit=s=>control.enqueue(new TextEncoder().encode(s));
            window.unplug=()=>control.error(new Error("USB 已断开"));
            window.overrun=()=>control.error(new DOMException("","BufferOverrunError"));
-         }}),
+         },async cancel(){if(window.delayCancel)await window.delayCancel()}}),
          get writable(){throw Error("unexpected write")},
-         async close(){window.closedOK=true}
+         async close(){if(window.delayClose)await window.delayClose();window.closedOK=true}
        }
      }
    }});
@@ -131,6 +131,73 @@ const old="seq,ms,a0,a1,flags\r\n0,100,404,404,0\r\n";
  await click("checkSave");
  await click("clear");
  assert.equal(await text("total"),"0");
+ // 阅读历史记录时，实时采集不能改变该页对应的序号。筛选只限制显示。
+ const tableSeq=()=>p.locator("#rows tr").evaluateAll(rows=>rows.map(tr=>Number(tr.cells[1].firstChild.data)));
+ const stream=Array.from({length:26},(_,n)=>n<12||n>=18&&n<24?
+   frame([n,(n+1)*100,0,32,1,0,0,32,32])+"\r\n":line(n,(n+1)*100,32,32));
+ await click("connect");
+ await p.evaluate(s=>emit(s),stream.slice(0,12).join(""));await untilCount("12");
+ await click("next");
+ assert.deepEqual(await tableSeq(),[5,4,3,2,1,0]);
+ await p.evaluate(s=>emit(s),stream.slice(12,18).join(""));await untilCount("18");
+ assert.deepEqual(await tableSeq(),[5,4,3,2,1,0]);
+ assert.match(await text("historyText"),/6 组新数据/);
+ await $("onlyFlags").check();await click("next");
+ await p.evaluate(s=>emit(s),stream.slice(18,25).join(""));await untilCount("25");
+ assert.deepEqual(await tableSeq(),[5,4,3,2,1,0]);
+ assert.match(await text("historyText"),/6 组新提示/);
+ await p.setViewportSize({width:320,height:844});
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth===innerWidth));
+ await click("latest");
+ assert.deepEqual(await tableSeq(),[23,22,21,20,19,18]);
+ assert(!(await $("history").isVisible()));
+ await p.setViewportSize({width:1360,height:900});
+ // 下载链接异常不能创建或扩大核对凭据，不能残留链接，也不能抹掉其他告警。
+ async function failDownload(button,failBlob=false){
+   await p.evaluate(({button,failBlob})=>{
+     const target=failBlob?URL:HTMLAnchorElement.prototype;
+     const key=failBlob?"createObjectURL":"click", original=target[key];
+     try{
+       target[key]=()=>{throw Error("模拟下载被拒绝")};
+       document.getElementById(button).click();
+     }finally{target[key]=original}
+   },{button,failBlob});
+   assert.equal(await p.locator("a[download]").count(),0);
+   assert.match(await text("exportError"),/下载请求失败/);
+ }
+ await failDownload("save");
+ assert(!(await $("checkSave").isVisible()));
+ assert.equal(await exportText("save"),HEADER+"\r\n"+stream.slice(0,25).join(""));
+ assert(!(await $("exportError").isVisible()));
+ await p.evaluate(s=>emit(s),stream[25]);await untilCount("26");
+ await failDownload("save",true);
+ await click("checkSave");
+ assert.match(await text("receiptText"),/另有 1 组/);
+ // read() 返回 done 并不代表底层 cancel 已完成。两次延迟都不能妨碍导出。
+ await p.evaluate(()=>{
+   window.delayCancel=()=>new Promise(resolve=>window.releaseCancel=resolve);
+   window.delayClose=()=>new Promise(resolve=>window.releaseClose=resolve);
+ });
+ await click("connect");await p.waitForFunction(()=>!!window.releaseCancel);
+ assert.equal(await text("source"),"串口关闭中");
+ assert(await $("connect").isDisabled());
+ assert(await $("save").isEnabled());
+ assert.equal(await exportText("save"),HEADER+"\r\n"+stream.join(""));
+ assert(!(await p.evaluate(()=>!!window.releaseClose)));
+ await p.evaluate(()=>window.releaseCancel());await p.waitForFunction(()=>!!window.releaseClose);
+ assert(await $("save").isEnabled());
+ assert(await $("clear").isDisabled());
+ await p.evaluate(()=>{window.releaseClose();window.delayCancel=null;window.releaseClose=null});
+ await closed();await click("checkSave");await click("clear");
+ // 异常退出时也应锁住连接入口并显示错误，等待 close 期间保留导出。
+ await click("connect");
+ await p.evaluate(s=>{emit(s);unplug()},stream[0]);
+ await p.waitForFunction(()=>!!window.releaseClose);
+ assert.match(await text("notice"),/USB 已断开/);
+ assert(await $("connect").isDisabled());
+ assert.equal(await exportText("save"),HEADER+"\r\n"+stream[0]);
+ await p.evaluate(()=>{window.releaseClose();window.delayClose=null});
+ await closed();await click("checkSave");await click("clear");
  // 旧缓存只导出一部分后出现新表头。不得允许核对整段或导出空白主记录。
  await click("connect");
  const first=line(20,2100,10,11), second=line(21,2200,12,13);
@@ -145,6 +212,9 @@ const old="seq,ms,a0,a1,flags\r\n0,100,404,404,0\r\n";
  assert(await $("clear").isEnabled());
  p.once("dialog",d=>d.dismiss());await click("clear");
  assert(await $("fragment").isVisible());
+ await failDownload("saveFragment");
+ assert(!(await $("checkFragment").isVisible()));
+ assert.match(await text("notice"),/USB 已断开/);
  const startup=await exportText("saveFragment","STARTUP");
  assert.equal(startup,HEADER+"\r\n"+first+second);
  await click("checkFragment");await click("clear");
@@ -289,6 +359,33 @@ const old="seq,ms,a0,a1,flags\r\n0,100,404,404,0\r\n";
  assert.match(await text("wireA"),/2 次/);assert.match(await text("wireB"),/2 次/);
  await click("connect");await closed();
  p.once("dialog",d=>d.accept());await click("clear");
+ // 即使有效行序号连续，中间多出的 CRC 错行也必须中断连续低值计数。
+ await click("connect");
+ const low0=pairs(0,2,5,32),low2=pairs(2,3,5,32),low3=pairs(3,5,5,32);
+ const badLow=low2.replace(",5,32,",",4,32,");
+ const delayed=pairs(5,6,5,32),afterDelay=pairs(6,7,32,32);
+ await send(low0+badLow+low2,3);
+ assert.match(await text("quality"),/CRC 校验失败 1 行/);
+ assert.equal(await text("lost"),"缺样 0 组");
+ assert(!(await $("wireWarning").isVisible()));
+ assert.match(await text("wireA"),/0 次/);
+ await send(low3+delayed.slice(0,-1),5);
+ assert.match(await text("wireWarning"),/A0.*疑似断线或对地短路/);
+ assert.match(await text("wireA"),/1 次/);
+ // 第 5 号帧只缺 LF。静默后到达的 LF 不得将它拼回有效记录。
+ await p.waitForTimeout(600);
+ await p.waitForFunction(()=>document.getElementById("source").textContent==="串口暂无更新");
+ await p.evaluate(s=>emit("\n"+s),afterDelay);
+ await p.waitForFunction(()=>data.samples.at(-1).seq===6);
+ await untilCount("6");
+ assert.equal(await p.evaluate(()=>data.staleFrames),1);
+ assert.equal(await text("lost"),"缺样 1 组");
+ assert.equal(await text("skipped"),"丢弃 2 行");
+ assert.deepEqual(await tableSeq(),[6,4,3,2,1,0]);
+ assert(!(await $("wireWarning").isVisible()));
+ await click("connect");await closed();
+ assert.equal(await exportText("save"),HEADER+"\r\n"+low0+low2+low3+afterDelay);
+ await click("checkSave");await click("clear");
  const big=Array.from({length:86400},(_,i)=>{
    if(i===43201)return frame([i*2,i*200,510,512,15,0,1023,0,1023])+"\r\n";
    return line(i*2,i*200,100+i%500,180+i%10);
@@ -316,6 +413,19 @@ const old="seq,ms,a0,a1,flags\r\n0,100,404,404,0\r\n";
  await file("excess.csv",big+line(172800,17280000,12,12));
  await p.waitForFunction(()=>document.getElementById("notice").textContent.startsWith("导入失败"));
  assert.equal(await text("total"),"86,400");
+ // 每段仅一组。A0 交替出现两个极短范围，A1 每段覆盖全量程。
+ // 同列重复点线可以去重，但不能把 A0 两段拼成一条贯穿全量程的线。
+ const repeated=Array.from({length:86400},(_,i)=>frame(i%2?
+   [i*2,i*200,1,512,13,0,2,0,1023]:[i*2,i*200,1022,512,14,1021,1023,0,1023])+"\r\n").join("");
+ await file("repeated.csv",repeated);
+ await p.waitForFunction(()=>document.getElementById("notice").textContent.startsWith("已载入 repeated.csv"));
+ assert.equal(await text("range"),"范围提示 86,400 组");
+ const repeatedSize=await $("chart").evaluate(svg=>svg.innerHTML.length);
+ assert(repeatedSize<500000,"同一像素重复绘制相同极值或端点");
+ const heights=await p.locator('#chart path[stroke-opacity=".27"]').evaluateAll(els=>els.map(el=>
+   Math.max(...Array.from(el.getAttribute("d").matchAll(/M\d+ ([\d.]+)V([\d.]+)/g),m=>Number(m[1])-Number(m[2])))));
+ assert(heights[0]>0&&heights[0]<2&&heights[1]>100,"同一像素不应跨缺口合并不同的极值线");
+ assert.equal(await exportText("save","IMPORT"),HEADER+"\r\n"+repeated);
  // 处理与超限行在同一包的末组时必须保留整组，不能多记下一帧的开头。
  await click("connect");await p.evaluate(s=>emit(s),big+"172800,");await closed();
  assert.match(await text("notice"),/86,400 组上限/);
@@ -324,6 +434,6 @@ const old="seq,ms,a0,a1,flags\r\n0,100,404,404,0\r\n";
  assert.equal(await exportText("save"),HEADER+"\r\n"+big);
  await click("checkSave");
  assert.deepEqual(errors,[]);
- console.log("W01 离线 Chrome、CSV、模拟串口故障和 86,400 组缺样数据回归通过。趋势图 SVG 长度",svgSize);
+ console.log("W01 离线 Chrome、CSV、模拟串口故障和 86,400 组缺样数据回归通过。普通与重复触发趋势图 SVG 长度",svgSize,repeatedSize);
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

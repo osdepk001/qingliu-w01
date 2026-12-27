@@ -82,7 +82,7 @@ if has_hex:
             assert int.from_bytes(a[1:3],'big')==end, 'Noncontiguous Intel HEX address'
             end+=a[0]
         else:assert row==lines[-1]==':00000001FF'
-    assert end==3876 and lines.count(':00000001FF')==1 and lines[-1]==':00000001FF'
+    assert end==3886 and lines.count(':00000001FF')==1 and lines[-1]==':00000001FF'
     print('PASS Intel HEX checksums, contiguous application bytes:',end)
 else:
     print('SKIP firmware/build/W01.hex is absent. No HEX checksum or build hash verified.')

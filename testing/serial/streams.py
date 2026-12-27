@@ -60,6 +60,21 @@ const {serialFramer,parseRow,blank,addRow,toCSV,HEADER,SILENCE_MS}=
   vm.runInNewContext(model+';({serialFramer,parseRow,blank,addRow,toCSV,HEADER,SILENCE_MS})');
 const input=JSON.parse(fs.readFileSync(0,'utf8'));
 assert.equal(SILENCE_MS,input.silenceMs);
+// Late LF, a valid-looking suffix, and startup at the exact age limit.
+for(const age of [450,451]){
+  const got=[], rejected=[];
+  const rx=serialFramer(line=>got.push(line),code=>rejected.push(code));
+  rx.push(Buffer.from("one\r"),0);
+  rx.push(Buffer.from("\ntwo\r\n"),age);
+  assert.deepEqual(got,age===450?["one","two"]:["two"]);
+  assert.deepEqual(rejected,age===450?[]:["STALE_FRAME"]);
+  rx.push(Buffer.from("x"),500);
+  rx.expire(501,true);
+  rx.push(Buffer.from("two\r\nthree\r\n"),502);
+  rx.finish();
+  assert.deepEqual(got.slice(-2),["two","three"]);
+  assert.equal(rejected.length,age===450?1:2);
+}
 const payload=Buffer.from(input.bytes,'hex');
 for(const size of [...Array.from({length:62},(_,i)=>i+1),127,256,2048]){
   const out=blank(), errors=[];
@@ -92,6 +107,46 @@ short = pty_check("healthy", [(.60, reset+eol)], [reset],
                   dict(valid=1, silences=0, stop="timeout"), .8, keep_open=True)
 assert port.clean_capture(short)  # The first 3.5 s allow opening and resetting a Nano.
 sample_rows = [low(i) for i in range(5)]
+for label, bad, counter in [
+        ("crc", low(2).replace(b",34,", b",35,", 1)+eol, "crc_errors"),
+        ("flags", port.frame(2,300,5,34,0,5,5,34,34)+eol, "flag_errors"),
+        ("stats", port.frame(2,300,5,34,1,5,1023,34,34)+eol, "stats_errors"),
+        ("broken_eol", low(2)+b"\n", "format_errors"),
+        ("oversize", b"x"*64+low(2)+eol, "too_long")]:
+    messages = []
+    joined = eol.join(sample_rows[:2])+eol+bad+eol.join(sample_rows[2:])+eol
+    r = pty_check(label, [(0, joined), (.1, b"")], sample_rows,
+                  {counter:1, "valid":5, "missing":0, "silences":0}, 1,
+                  on_event=messages.append)
+    assert [e["seq"] for e in messages if "疑似断线" in e["event"]] == [4], messages
+    assert not port.clean_capture(r)
+
+for size in (1, 2048):
+    messages = []
+    r = pty_check("expired_lf", [(0,low(0)+eol+low(1)+b"\r"),
+                  (.66,b"\n"+eol.join(sample_rows[2:])+eol), (.80,b"")],
+                  [low(0),*sample_rows[2:]],
+                  dict(stale_frames=1,valid=4,missing=1,silences=1,incomplete=0),
+                  2,block=size,on_event=messages.append)
+    assert [e["seq"] for e in messages if "疑似断线" in e["event"]] == [4], messages
+
+for prefix, content in [(b"x", low(0)), (low(0)+b"\r", b"")]:
+    # Startup grace applies to idle time, never to a stale fragment.
+    r = pty_check("expired_startup", [(0,prefix), (.62,content+b"\n"+low(1)+eol)],
+                  [low(1)], dict(stale_frames=1,valid=1,missing=0,silences=0,
+                  incomplete=0,format_errors=0,stop="timeout"), .80, keep_open=True)
+    assert not port.clean_capture(r)
+
+both = [port.frame(i,100*(i+1),4,4,5,4,4,4,4) for i in range(3)]
+recover = [sample(i,100*(i+1)) for i in range(3,6)]
+messages = []
+r = pty_check("damaged_recovery",
+              [(0,eol.join([*both,*recover[:2],b"?",recover[2],b""])),(.12,b"")],
+              [*both,*recover],dict(valid=6,format_errors=1,missing=0),1,
+              on_event=messages.append)
+assert [(e["channel"],e["seq"]) for e in messages if "channel" in e] == [("A0",2),("A1",2)]
+assert all(w["count"]==1 and not w["active"] for w in r["wires"])
+print("PASS corrupted extra frames, expired fragments, delayed LF and interrupted recovery")
 messages = []
 quiet = pty_check("pause_resume_and_stall",
                   [(0, sample_rows[0]+eol), (.10, sample_rows[1]+eol),

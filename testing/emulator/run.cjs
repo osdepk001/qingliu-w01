@@ -17,7 +17,7 @@ for(const line of hex.trim().split(/\r?\n/)){
  for(const byte of r.subarray(4,-1)){program[end>>1]|=byte<<(end%2?8:0);end++}
 }
 assert(ended&&end>0&&end<=30720);
-assert.equal(end,3876);
+assert.equal(end,3886);
 const per=64;
 const spikes=process.argv.includes('--spikes');
 const events=process.argv.includes('--events');

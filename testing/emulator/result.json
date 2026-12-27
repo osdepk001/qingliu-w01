@@ -1,11 +1,11 @@
 {
   "schedule": "Rev D 16 pairs @ 6250 us, two conversions per channel",
   "mode": "AVR8js 0.21.2 / simulated ATmega328P / no physical hardware",
-  "sha256": "3d8c2d4cf061d66bf952bae0d892dc91d291590bf1de3c13460ac8b9ea46b36a",
-  "bytes": 3876,
+  "sha256": "d13b2dc7ea6512dd0ad8ae9f5f1944bc845ef76b40455b817a68e0b29a90918e",
+  "bytes": 3886,
   "cpuHz": 16000000,
-  "cycles": 22752001,
-  "executedInstructions": 16337430,
+  "cycles": 22752000,
+  "executedInstructions": 16355607,
   "tailConversions": 16,
   "adcConversions": 832,
   "poisonedDiscardReads": 416,
@@ -21,9 +21,9 @@
   "samples": [
     {
       "id": "open",
-      "startMs": 100.176625,
+      "startMs": 100.169938,
       "source": "ngspice",
-      "startBMs": 100.484938,
+      "startBMs": 100.47825,
       "ms": 100,
       "seq": 0,
       "a": 0,
@@ -33,17 +33,17 @@
       "max0": 0,
       "min1": 0,
       "max1": 0,
-      "jitterUs": 101.5625,
+      "jitterUs": 103.375,
       "centerSkewMs": 0.212328,
-      "blueMs": 19.7655,
-      "scanMs": 94.192,
+      "blueMs": 19.776,
+      "scanMs": 94.186375,
       "skewMs": 0.308312
     },
     {
       "id": "shared_mid",
-      "startMs": 200.187813,
+      "startMs": 200.188437,
       "source": "ngspice",
-      "startBMs": 200.400062,
+      "startBMs": 200.400688,
       "ms": 200,
       "seq": 1,
       "a": 404,
@@ -53,17 +53,17 @@
       "max0": 404,
       "min1": 404,
       "max1": 404,
-      "jitterUs": 9.375,
+      "jitterUs": 6.3125,
       "centerSkewMs": 0.212324,
-      "blueMs": 19.0815,
-      "scanMs": 94.1905,
+      "blueMs": 19.081437,
+      "scanMs": 94.190438,
       "skewMs": 0.21225
     },
     {
       "id": "only_A",
-      "startMs": 300.21025,
+      "startMs": 300.175125,
       "source": "ngspice",
-      "startBMs": 300.4225,
+      "startBMs": 300.387375,
       "ms": 300,
       "seq": 2,
       "a": 412,
@@ -73,17 +73,17 @@
       "max0": 412,
       "min1": 0,
       "max1": 0,
-      "jitterUs": 14.4375,
-      "centerSkewMs": 0.212672,
-      "blueMs": 20.433938,
-      "scanMs": 94.194375,
+      "jitterUs": 6.3125,
+      "centerSkewMs": 0.212316,
+      "blueMs": 20.467625,
+      "scanMs": 94.195562,
       "skewMs": 0.21225
     },
     {
       "id": "only_B",
-      "startMs": 400.19375,
+      "startMs": 400.172062,
       "source": "ngspice",
-      "startBMs": 400.406,
+      "startBMs": 400.384313,
       "ms": 400,
       "seq": 3,
       "a": 0,
@@ -93,17 +93,17 @@
       "max0": 0,
       "min1": 412,
       "max1": 412,
-      "jitterUs": 7.6875,
-      "centerSkewMs": 0.212324,
-      "blueMs": 18.751312,
-      "scanMs": 94.193875,
+      "jitterUs": 9.375,
+      "centerSkewMs": 0.212871,
+      "blueMs": 18.779313,
+      "scanMs": 94.188625,
       "skewMs": 0.21225
     },
     {
       "id": "pots",
-      "startMs": 500.189313,
+      "startMs": 500.174812,
       "source": "ngspice",
-      "startBMs": 500.401563,
+      "startBMs": 500.387063,
       "ms": 500,
       "seq": 4,
       "a": 385,
@@ -113,17 +113,17 @@
       "max0": 385,
       "min1": 842,
       "max1": 842,
-      "jitterUs": 9.0625,
-      "centerSkewMs": 0.212324,
-      "blueMs": 19.114375,
-      "scanMs": 94.190875,
+      "jitterUs": 6.3125,
+      "centerSkewMs": 0.213066,
+      "blueMs": 19.130125,
+      "scanMs": 94.192625,
       "skewMs": 0.21225
     },
     {
       "id": "module_5V",
-      "startMs": 600.211188,
+      "startMs": 600.209938,
       "source": "ngspice",
-      "startBMs": 600.423437,
+      "startBMs": 600.422187,
       "ms": 600,
       "seq": 5,
       "a": 388,
@@ -133,17 +133,17 @@
       "max0": 388,
       "min1": 168,
       "max1": 168,
-      "jitterUs": 9.6875,
+      "jitterUs": 9.25,
       "centerSkewMs": 0.212316,
-      "blueMs": 20.472812,
-      "scanMs": 94.191375,
+      "blueMs": 20.47275,
+      "scanMs": 94.192687,
       "skewMs": 0.21225
     },
     {
       "id": "module_4V5",
-      "startMs": 700.176438,
+      "startMs": 700.187875,
       "source": "ngspice",
-      "startBMs": 700.38875,
+      "startBMs": 700.402,
       "ms": 700,
       "seq": 6,
       "a": 431,
@@ -153,17 +153,17 @@
       "max0": 431,
       "min1": 187,
       "max1": 187,
-      "jitterUs": 8.0625,
+      "jitterUs": 9.375,
       "centerSkewMs": 0.212441,
-      "blueMs": 18.806687,
-      "scanMs": 94.192437,
-      "skewMs": 0.212312
+      "blueMs": 18.789063,
+      "scanMs": 94.194938,
+      "skewMs": 0.214125
     },
     {
       "id": "open_leakage",
-      "startMs": 800.204062,
+      "startMs": 800.18175,
       "source": "ngspice",
-      "startBMs": 800.416313,
+      "startBMs": 800.394,
       "ms": 800,
       "seq": 7,
       "a": 1,
@@ -173,17 +173,17 @@
       "max0": 1,
       "min1": 168,
       "max1": 168,
-      "jitterUs": 9.375,
-      "centerSkewMs": 0.212617,
-      "blueMs": 19.130063,
-      "scanMs": 94.196937,
+      "jitterUs": 6.125,
+      "centerSkewMs": 0.212324,
+      "blueMs": 19.153312,
+      "scanMs": 94.192625,
       "skewMs": 0.21225
     },
     {
       "id": "input_at_supply",
-      "startMs": 900.187437,
+      "startMs": 900.173625,
       "source": "ngspice",
-      "startBMs": 900.39975,
+      "startBMs": 900.385937,
       "ms": 900,
       "seq": 8,
       "a": 843,
@@ -193,17 +193,17 @@
       "max0": 843,
       "min1": 168,
       "max1": 168,
-      "jitterUs": 9.6875,
-      "centerSkewMs": 0.212316,
-      "blueMs": 19.493125,
-      "scanMs": 94.195,
-      "skewMs": 0.212313
+      "jitterUs": 11.6875,
+      "centerSkewMs": 0.21257,
+      "blueMs": 19.517875,
+      "scanMs": 94.191312,
+      "skewMs": 0.212312
     },
     {
       "id": "near_low_high",
-      "startMs": 1000.20975,
+      "startMs": 1000.204062,
       "source": "ADC fixture",
-      "startBMs": 1000.422,
+      "startBMs": 1000.416313,
       "ms": 1000,
       "seq": 9,
       "a": 5,
@@ -213,17 +213,17 @@
       "max0": 5,
       "min1": 1018,
       "max1": 1018,
-      "jitterUs": 5.375,
-      "centerSkewMs": 0.212559,
-      "blueMs": 18.804,
-      "scanMs": 94.191562,
+      "jitterUs": 9.375,
+      "centerSkewMs": 0.213066,
+      "blueMs": 18.811438,
+      "scanMs": 94.19325,
       "skewMs": 0.21225
     },
     {
       "id": "just_inside",
-      "startMs": 1100.172875,
+      "startMs": 1100.1805,
       "source": "ADC fixture",
-      "startBMs": 1100.385125,
+      "startBMs": 1100.39275,
       "ms": 1100,
       "seq": 10,
       "a": 6,
@@ -233,17 +233,17 @@
       "max0": 6,
       "min1": 1017,
       "max1": 1017,
-      "jitterUs": 9.0625,
-      "centerSkewMs": 0.212539,
-      "blueMs": 19.192563,
-      "scanMs": 94.193875,
+      "jitterUs": 6.4375,
+      "centerSkewMs": 0.212324,
+      "blueMs": 19.1835,
+      "scanMs": 94.195125,
       "skewMs": 0.21225
     },
     {
       "id": "extremes",
-      "startMs": 1200.177375,
+      "startMs": 1200.198063,
       "source": "ADC fixture",
-      "startBMs": 1200.389688,
+      "startBMs": 1200.410375,
       "ms": 1200,
       "seq": 11,
       "a": 1023,
@@ -253,17 +253,17 @@
       "max0": 1023,
       "min1": 0,
       "max1": 0,
-      "jitterUs": 7.75,
-      "centerSkewMs": 0.212316,
-      "blueMs": 19.545,
-      "scanMs": 94.187938,
-      "skewMs": 0.212313
+      "jitterUs": 8.4375,
+      "centerSkewMs": 0.212687,
+      "blueMs": 19.520687,
+      "scanMs": 94.19175,
+      "skewMs": 0.212312
     },
     {
       "id": "both_middle",
-      "startMs": 1300.187437,
+      "startMs": 1300.176187,
       "source": "ADC fixture",
-      "startBMs": 1300.399688,
+      "startBMs": 1300.388438,
       "ms": 1300,
       "seq": 12,
       "a": 512,
@@ -273,10 +273,10 @@
       "max0": 512,
       "min1": 512,
       "max1": 512,
-      "jitterUs": 7.1875,
+      "jitterUs": 7.75,
       "centerSkewMs": 0.212324,
-      "blueMs": 18.854563,
-      "scanMs": 94.197375,
+      "blueMs": 18.871688,
+      "scanMs": 94.188437,
       "skewMs": 0.21225
     }
   ],
@@ -289,77 +289,77 @@
     {
       "pin": 2,
       "level": 1,
-      "ms": 194.363937
+      "ms": 194.351625
     },
     {
       "pin": 3,
       "level": 1,
-      "ms": 194.368625
+      "ms": 194.356313
     },
     {
       "pin": 3,
       "level": 0,
-      "ms": 214.134125
+      "ms": 214.132313
     },
     {
       "pin": 2,
       "level": 0,
-      "ms": 294.373625
+      "ms": 294.374188
     },
     {
       "pin": 3,
       "level": 1,
-      "ms": 294.378312
+      "ms": 294.378875
     },
     {
       "pin": 3,
       "level": 0,
-      "ms": 313.459812
+      "ms": 313.460312
     },
     {
       "pin": 2,
       "level": 1,
-      "ms": 394.399938
+      "ms": 394.366
     },
     {
       "pin": 3,
       "level": 1,
-      "ms": 394.404625
+      "ms": 394.370687
     },
     {
       "pin": 3,
       "level": 0,
-      "ms": 414.838563
+      "ms": 414.838312
     },
     {
       "pin": 3,
       "level": 1,
-      "ms": 494.387625
+      "ms": 494.360687
     },
     {
       "pin": 3,
       "level": 0,
-      "ms": 513.138937
+      "ms": 513.14
     },
     {
       "pin": 2,
       "level": 0,
-      "ms": 594.3755
+      "ms": 594.36275
     },
     {
       "pin": 3,
       "level": 1,
-      "ms": 594.380188
+      "ms": 594.367438
     },
     {
       "pin": 3,
       "level": 0,
-      "ms": 613.494563
+      "ms": 613.497562
     },
     {
       "pin": 3,
       "level": 1,
-      "ms": 694.402563
+      "ms": 694.402625
     },
     {
       "pin": 3,
@@ -369,102 +369,102 @@
     {
       "pin": 3,
       "level": 1,
-      "ms": 794.368875
+      "ms": 794.382813
     },
     {
       "pin": 3,
       "level": 0,
-      "ms": 813.175562
+      "ms": 813.171875
     },
     {
       "pin": 2,
       "level": 1,
-      "ms": 894.396313
+      "ms": 894.369688
     },
     {
       "pin": 3,
       "level": 1,
-      "ms": 894.401
+      "ms": 894.374375
     },
     {
       "pin": 3,
       "level": 0,
-      "ms": 913.531062
+      "ms": 913.527687
     },
     {
       "pin": 2,
       "level": 0,
-      "ms": 994.37775
+      "ms": 994.36025
     },
     {
       "pin": 3,
       "level": 1,
-      "ms": 994.382438
+      "ms": 994.364937
     },
     {
       "pin": 3,
       "level": 0,
-      "ms": 1013.875563
+      "ms": 1013.882813
     },
     {
       "pin": 2,
       "level": 1,
-      "ms": 1094.396625
+      "ms": 1094.392625
     },
     {
       "pin": 3,
       "level": 1,
-      "ms": 1094.401312
+      "ms": 1094.397312
     },
     {
       "pin": 3,
       "level": 0,
-      "ms": 1113.205312
+      "ms": 1113.20875
     },
     {
       "pin": 2,
       "level": 0,
-      "ms": 1194.362063
+      "ms": 1194.370938
     },
     {
       "pin": 3,
       "level": 1,
-      "ms": 1194.36675
+      "ms": 1194.375625
     },
     {
       "pin": 3,
       "level": 0,
-      "ms": 1213.559313
+      "ms": 1213.559125
     },
     {
       "pin": 2,
       "level": 1,
-      "ms": 1294.360625
+      "ms": 1294.385125
     },
     {
       "pin": 3,
       "level": 1,
-      "ms": 1294.365313
+      "ms": 1294.389813
     },
     {
       "pin": 3,
       "level": 0,
-      "ms": 1313.910312
+      "ms": 1313.9105
     },
     {
       "pin": 2,
       "level": 0,
-      "ms": 1394.380125
+      "ms": 1394.359937
     },
     {
       "pin": 3,
       "level": 1,
-      "ms": 1394.384812
+      "ms": 1394.364625
     },
     {
       "pin": 3,
       "level": 0,
-      "ms": 1413.239375
+      "ms": 1413.236312
     }
   ]
 }

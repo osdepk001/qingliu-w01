@@ -76,6 +76,13 @@ run('const val=Object.fromEntries(fields.map(([k,,v])=>[k,v]))');
 assert(Math.abs(run('calc(0,val)[1][1]')-((1-Math.hypot(.64,.64))/2-.03))<1e-10);
 assert(Math.abs(run('calc(3,val)[0][1]')-1.21)<1e-10);
 assert(run("calc(4,{...val,leg:8})[1][1]")<0);
+// A circle of radius 4.5 would incorrectly pass the second offset. Use
+// the nearest flat on the STL's 48-sided aperture for both outputs.
+assert(run("calc(4,{...val,shift:1.99})[3][1]")>0);
+assert(Math.abs(run("calc(4,{...val,shift:1.995})[3][1]")+.00464)<1e-10);
+assert(Math.abs(run("calc(4,{...val,shift:0})[4][1]")-31.25)<.005);
+assert.strictEqual(run("calc(4,{...val,shift:4.495})[4][1]"),0);
+assert.strictEqual(run("calc(4,{...val,height:31})[4][1]"),null);
 assert(run("calc(2,{...val,plugw:30})[3][1]")<0);
 assert(run("calc(2,{...val,plugz:24})[4][1]")<0);
 assert(run("calc(5,{...val,bTop:85})[2][1]")<0);
@@ -88,6 +95,21 @@ assert(Math.abs(run("calc(8,{...val,bore:1.28})[1][1]")+.00654174)<1e-7);
 assert(run("calc(8,{...val,tilt:2.5})[1][1]")>.052);
 assert(run("calc(8,{...val,tilt:5})[1][1]")<0);
 assert(run("calc(8,{...val,tilt:11})[0][2]")===true);
+// Independent 3D corner sweeps in testing/mech/assembly.py. With 4° of
+// tilt at 65° and yaw -0.15°, a rigid outer pin intersects by 0.00689.
+for(const [tilt,expected] of [[0,.11614377],[1.5,.07240404],[2.5,.04116629],
+                              [3.7,.00145102],[4,-.00886251]]){
+  const row=run('calc(8,{...val,tilt:'+tilt+'})');
+  assert(Math.abs(row[3][1]-expected)<1e-7);
+  assert(row[3][1]<=row[1][1]+1e-12);
+  assert.strictEqual(row[3][1],run('calc(8,{...val,wx:1.02,wy:.52,tilt:'+tilt+'})[3][1]'));
+}
+assert(run('calc(8,{...val,tilt:4})[1][1]')>0);
+assert(run('calc(8,{...val,tilt:4})[3][1]')<-.00688967);
+run('$("tilt").value=4;$("shift").value=1.995;refresh()');
+assert(fitEls.r8.innerHTML.includes('class="problem">-0.009 mm'));
+assert(fitEls.r4.innerHTML.includes('class="problem">-0.005 mm'));
+run('fill(true)');
 assert(Math.abs(run("calc(9,val)[2][1]")-2.42)<1e-7);
 assert(run("calc(3,{...val,wirez:2.5})[4][1]")<0);
 assert(run("calc(8,{...val,drift:.12})[1][1]")<0);

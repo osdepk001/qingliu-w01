@@ -149,19 +149,30 @@ def capture(fd, seconds, on_row, block=2048, on_event=None):
     start = time.monotonic()
     stats = dict(valid=0, headers=0, flagged=0, format_errors=0, flag_errors=0,
                  crc_errors=0, stats_errors=0, legacy_errors=0, too_long=0,
-                 incomplete=0, missing=0, long_intervals=0, silences=0, seq_wraps=0,
+                 incomplete=0, stale_frames=0, missing=0, long_intervals=0, silences=0, seq_wraps=0,
                  ms_wraps=0, reads=0, bytes=0, stop="timeout")
     tail = b""
+    tail_started = None
     skip = False
     monitor = WireMonitor()
     stats["wires"] = monitor.wires
     last_valid = start
     stale = False
 
+    def reject(key):
+        stats[key] += 1
+        monitor.interrupt()
+
     def check_silence(now):
-        nonlocal stale
+        nonlocal stale, tail, tail_started, skip
         limit = SILENCE_S if stats["valid"] else STARTUP_S
-        if not stale and now - last_valid > limit:
+        expired = not stale and now - last_valid > limit
+        # A late LF must never turn a pre-pause fragment into a fresh sample.
+        # Also bound the first record's lifetime and records begun while stale.
+        if tail_started is not None and (expired or now - tail_started > SILENCE_S):
+            tail, tail_started, skip = b"", None, True
+            reject("stale_frames")
+        if expired:
             stale = True
             stats["silences"] += 1
             monitor.interrupt()
@@ -176,6 +187,8 @@ def capture(fd, seconds, on_row, block=2048, on_event=None):
             break
         limit = check_silence(now)
         wait = remaining if stale else min(remaining, max(.0001, limit-(now-last_valid)))
+        if tail_started is not None:
+            wait = min(wait, max(.0001, SILENCE_S - (now - tail_started)))
         if not select.select([fd], [], [], wait)[0]:
             continue
         try:
@@ -191,6 +204,8 @@ def capture(fd, seconds, on_row, block=2048, on_event=None):
             break
         stats["reads"] += 1
         stats["bytes"] += len(chunk)
+        now = time.monotonic()
+        check_silence(now)
         lines = (tail + chunk).split(b"\n")
         tail = lines.pop()
         for raw in lines:
@@ -198,10 +213,10 @@ def capture(fd, seconds, on_row, block=2048, on_event=None):
                 skip = False
                 continue
             if len(raw) > MAX_BEFORE_LF:
-                stats["too_long"] += 1
+                reject("too_long")
                 continue
             if not raw.endswith(b"\r"):
-                stats["format_errors"] += 1
+                reject("format_errors")
                 continue
             line = raw[:-1]
             if line == HEADER:
@@ -213,11 +228,9 @@ def capture(fd, seconds, on_row, block=2048, on_event=None):
                 continue
             error, values = parse(line)
             if error:
-                stats[error] += 1
+                reject(error)
                 continue
             seq, ms, _, _, flags = values[:5]
-            now = time.monotonic()
-            check_silence(now)
             previous = monitor.previous
             try:
                 state = monitor.add(values)
@@ -250,13 +263,19 @@ def capture(fd, seconds, on_row, block=2048, on_event=None):
                 break
         if stats["stop"] != "timeout":
             break
-        if len(tail) > MAX_BEFORE_LF:
-            stats["too_long"] += int(not skip)
+        if skip:
+            tail = b""
+        elif len(tail) > MAX_BEFORE_LF:
+            reject("too_long")
             skip, tail = True, b""
-    if stats["stop"] in ("timeout", "disconnect") and not skip and tail:
-        stats["incomplete"] = 1
+        if not tail:
+            tail_started = None
+        elif lines or tail_started is None:
+            tail_started = now
     end = time.monotonic()
     check_silence(end)
+    if stats["stop"] in ("timeout", "disconnect") and not skip and tail:
+        reject("incomplete")
     stats["elapsed_s"] = round(end - start, 4)
     return stats
 
@@ -265,7 +284,7 @@ def clean_capture(stats):
     """At least one record, expected end and no observed communication faults."""
     return (stats["stop"] in ("timeout", "limit") and stats["valid"] > 0 and
             not any(stats[k] for k in ("format_errors", "flag_errors", "crc_errors",
-                    "stats_errors", "legacy_errors", "too_long", "incomplete",
+                    "stats_errors", "legacy_errors", "too_long", "incomplete", "stale_frames",
                     "missing", "long_intervals", "silences")))
 
 

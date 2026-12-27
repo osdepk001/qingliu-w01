@@ -1,4 +1,4 @@
    text	   data	    bss	    dec	    hex	filename
-   3832	     44	    179	   4055	    fd7	W01.elf
-Application flash 3876 / 30720 bytes
+   3842	     44	    179	   4065	    fe1	W01.elf
+Application flash 3886 / 30720 bytes
 Static SRAM 223 / 2048 bytes (excludes stack and heap)

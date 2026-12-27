@@ -141,6 +141,7 @@ footer{color:var(--muted);padding:20px 0 40px;font-size:14px}.mono{font:600 13px
 </div>
 </div>
 <p class="note">若 SIG 到 HS 之间断开，HB 仍会供电，可能读到 <strong id="blindRange"></strong> 计数而漏报。反过来，HB 断开且 SIG 为零可能误报。回板线开路时，若额外漏电达 +1.5 µA，读数也可能停在 6–7。模块能否吸收和输出所需电流仍待验证。</p>
+<p><strong>无提示不能排除异常。</strong> 在补充仿真中，SIG 断开前后可以同为 176 计数。IN 与本路正极等电位时只有 825–842 计数，无法触发 1018 高端标记。两路同为 2.30 V 时，元件容差与漏电能造成 6 个计数的差异。见<a href="analog/harness.md">模型条件与反例</a>。禁止实物短接。</p>
 <details id="biasTiming"><summary>核对偏置线的断开和恢复时间</summary>
 <div class="wide"><table><thead><tr><th>模块输出</th><th>断开后 · ms</th><th>恢复后 · ms</th></tr></thead><tbody id="biasRows"></tbody></table></div>
 <p class="fig">切换前均已稳定。按电阻、负载、电容、供电与漏电的独立端点，每个方向 2,048 种组合，每种再取 100 个时刻。表中记录第三个整组最后一次 A0 有效取样距切换的时间，尚未加入 A1、程序处理、传输和显示延迟。短暂断开可能在满三组前结束。</p>
@@ -216,7 +217,7 @@ footer{color:var(--muted);padding:20px 0 40px;font-size:14px}.mono{font:600 13px
 <div>
 <h3>16 MHz 虚拟时钟下的串口速率</h3>
 <div class="wide"><table><thead><tr><th>版本</th><th>设定波特率</th><th>模型波特率</th><th>偏差</th></tr></thead><tbody id="rates"></tbody></table></div>
-<p>当前连接参数为 <strong>38400 8N1</strong>。新版接收端拒绝五列旧记录。首组可等待 3.5 s。之后超过 450 ms 未收到有效数据即记静默。缺样、连续序号间隔超过 180 ms、乱序和静默都会中断三组判断，历史次数保留。逐行校验可发现损坏，无法补回漏掉的数据。</p>
+<p>当前连接参数为 <strong>38400 8N1</strong>。新版接收端拒绝五列旧记录。首组可等待 3.5 s。之后超过 450 ms 未收到有效数据即记静默。半行跨静默或拼接超过 450 ms 就丢至下一换行。坏行、缺样、连续序号间隔超过 180 ms、乱序和静默都会中断三组判断，历史次数保留。逐行校验可发现损坏，无法补回漏掉的数据。</p>
 <p id="pressure" class="fig"></p>
 </div></div>
 <div class="links"><a href="serial/result.json">9 组自测</a><a href="roundtrip.json">7 组回放</a><a href="serial/README.md">伪终端步骤</a><a href="../dashboard/index.html">本地观察台</a></div>
@@ -225,6 +226,7 @@ footer{color:var(--muted);padding:20px 0 40px;font-size:14px}.mono{font:600 13px
 <h2><span class="num">06</span>把倾斜的端子脚算进去</h2>
 <p class="sectionIntro">J1、J2 改用 Ø1.50 mm 镀后成品孔。按端子脚入口对中、倾斜 1.5° 的同一组假设，孔径低限从 Ø1.28 变为 Ø1.45 后，最小余量由负转正。负值表示几何干涉。</p>
 <div class="impact"><div class="tile">C.1 低限 Ø1.28<b class="old">−0.00654 mm</b>引脚出口干涉</div><div class="tile">D 低限 Ø1.45<b>+0.07846 mm</b>本组条件下留有间隙</div></div>
+<p>上面的 1.5° 算例限定了倾斜方向。计入三根引脚共同倾斜引起的节距投影变化后，按同一公差假设，1.5° 任意方向的余量下界为 +0.07240 mm。4° 已有 −0.00689 mm 的干涉反例。参见<a href="mech/README.md">17,280 组姿态检查</a>。</p>
 <p class="fig">本例脚截面 1.02 × 0.52 mm，脚距多 0.01 mm，平面内偏转 0.15°，另计偏心 0.02 mm，板厚 1.6 mm。若脚距多 0.04 mm、偏转 1°、偏心 0.06 mm，即使用 Ø1.50，倾斜 1.5° 时仍可能干涉 0.01781 mm。</p>
 <p class="note">新孔径偏离 1729131 的推荐 Ø1.30 mm。应先确认板厂成品孔公差、焊锡填充与机械支撑。先用端子样件同时试插三脚，不能强压就位。</p>
 <h3 class="mt">另外核对名义孔径和四角安装孔</h3>

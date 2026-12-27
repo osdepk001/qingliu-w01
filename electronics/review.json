@@ -21,9 +21,9 @@
     "electronics/pcb.svg": "4fbb6ab42130a5d2bd982d7287073b4345d35d1b187389a2dd3a78a3bdef1e32",
     "electronics/schematic.svg": "bf7fcb418aae967736ca184d8d87127a410a611c5a5996395a3579aea8c07358",
     "electronics/analog.json": "4cb93eb2f39d767d81914ebeb0720bb929baa079168e021c73d0dbb3c4b77207",
-    "firmware/W01/W01.ino": "487bdd9849a1d4dfe68d85377a58eb2cf96fce9231f0fde5fa4244f75ef9723a",
+    "firmware/W01/W01.ino": "e31f9f6bf49f2e4b1fe7bd3eaa880de89a416bcd83f7152fa72c2fc6b1076722",
     "firmware/W01/W01Core.h": "802e40e08438ee28d8379ab2be26b03461b7c32a03011e799d63455dea9c6ecd",
-    "firmware/build/W01.hex": "3d8c2d4cf061d66bf952bae0d892dc91d291590bf1de3c13460ac8b9ea46b36a",
+    "firmware/build/W01.hex": "d13b2dc7ea6512dd0ad8ae9f5f1944bc845ef76b40455b817a68e0b29a90918e",
     "mechanical/layout.json": "773e2218dcf9f016472bc7bff96fef2282ed66fa94ba8d5a8db3f2d1d7013434",
     "mechanical/parts/aux_case.stl": "0d0e62f5d8dd15e9100c33f59f25949c762c27a76c4c4a5b61dd1d97b2c3ed60",
     "mechanical/parts/aux_lid.stl": "b7b343c653a17797c93fa01384ee06608c44e036ee0e81d927269546ae99611d",
@@ -33,8 +33,8 @@
     "electronics/W01_LCEDA_Std.zip": "6448e7df5f18dd5a1be09e999caf1075160c7877f39bc357b6cd7dceff67f297",
     "docs/bom.csv": "c67dd350d20bc970db7df759724ff5e6ad43e60ec22e436c21a69af5d5a3284a",
     "docs/placement.csv": "c6633826f4b6432afe84121fa746d7db86cd9635899e6ec92cdf3dad58aa267a",
-    "dashboard/index.html": "ec89c70959bb0947d18133b3cb120a32372303a9f9854f5d540c6f10145c9082",
-    "testing/serial/run.py": "05ac25a84f08d6e4ed5cdf0e59fea5997efa964ff19c8e4732bb3994c5b81e34",
+    "dashboard/index.html": "c7e85718c040c177484f60a690f7f4cf50b392cced07f14d4b36a273b0cd72d3",
+    "testing/serial/run.py": "37945b3269cf25427fa9ff1cfe7ff99fe8acb590fe5dca5ee3ffd8b1fa13c34a",
     "electronics/harness.svg": "d42266ab4c5ce3f42c32a20af1c9aad79bbc2aef80c66ebb06304eeebbfb162b"
   },
   "importReview": {

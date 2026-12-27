@@ -32,6 +32,8 @@ CASES = [
     ("skip_timer0_correction", "w01::sampleMs(ms, startUs)", "ms"),
     ("include_timestamp_division", "windowData.begin(startMs, micros())",
      "windowData.begin(startMs, startUs)"),
+    ("accept_stale_grid_anchor",
+     "windowData.startUs - startUs > w01::kLateUs", "false"),
     ("reuse_id_on_discard",
      "digitalWrite(kRangeLed, HIGH)", "(--sequence, digitalWrite(kRangeLed, HIGH))"),
     ("accept_short_tx_queue",

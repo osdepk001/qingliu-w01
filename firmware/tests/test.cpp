@@ -265,6 +265,34 @@ static void noCumulativeDrift() {
   assert(reads==4 && !flashing && !led[3] && led[2] && !windowData.pairs);
 }
 
+static void gridAnchorDelay() {
+  // A preemption after the timestamp, before the second micros() call,
+  // used to shift the entire grid without consuming the late-pair budget.
+  for (bool avr: {false,true}) {
+    for (uint64_t start: {uint64_t(100000),uint64_t(4294967000ULL)}) {
+      for (unsigned pause: {0U,40U,500U,501U,504U,5000U}) {
+        boot(avr); fill(420,421);
+        afterClockReadUs=pause;
+        tick(start);
+        const unsigned observed=avr?pause/4*4:pause;
+        const bool reject=observed>500;
+        assert(sequence==1 && windowData.startMs==uint32_t(start/1000));
+        assert(led[2]==reject && !led[3] && Serial.writes==1);
+        if (reject) {
+          assert(!reads && !windowData.pairs && Serial.buffer==header);
+          tick(start+99996); assert(!reads && sequence==1);
+          tick(start+100000);
+          assert(reads==4 && windowData.pairs==1 && sequence==2);
+          assert(windowData.startMs==uint32_t(start/1000+100));
+        } else {
+          assert(reads==4 && windowData.pairs==1);
+          assert(windowData.startUs==uint32_t(start+observed));
+        }
+      }
+    }
+  }
+}
+
 static void quantizedPairLimits() {
   // 6250 us isn't an integral number of 4 us ticks. On odd pairs the last
   // allowed start is 498 us late and the last completion is 1498 us late.
@@ -362,8 +390,8 @@ int main(int argc, char** argv) {
   gaps();
   if (argc==2 && std::string(argv[1])=="--gaps") { std::cout<<Serial.buffer; return 0; }
   extrema(); allFlagsAndQueueSizes(); timing();
-  timer0Phases(); noCumulativeDrift(); quantizedPairLimits(); interruptedWindows();
+  timer0Phases(); noCumulativeDrift(); gridAnchorDelay(); quantizedPairLimits(); interruptedWindows();
   std::cout<<"Rev D PASS: 16,369 sums, 1,048,576 ADC pairs, min/max, CRC, 61-byte boundary, "
               "16 flag masks, 64 TX headrooms, 64 invalid ADC windows, 128 Timer0 start phases, 10,000 cadence windows, "
-              "48 quantized timing cases, wrap and interrupted-window checks.\n";
+              "24 grid-anchor delays, 48 quantized timing cases, wrap and interrupted-window checks.\n";
 }

@@ -73,6 +73,54 @@ def ring(lid, center, radius):
     return min(radii),max(math.dist(center,p) for p in rim[top])
 
 
+def rigid_array_check(p,stack,dp,yaw,e,bore):
+    """The middle pin is registered at the entry face, not all three axes.
+    Check the directional lower bound independently: rotate the four long
+    edges of each pin in 3D and intersect each line with both PCB faces.
+    """
+    orientations=[(.52,1.02),(1.02,.52)]
+    def bound(beta):
+        a,b=map(math.radians,[yaw,beta])
+        def radius(x,y):
+            upright=math.hypot(x/2+p*math.sin(a),y/2+dp+p*(1-math.cos(a)))
+            array=math.hypot(x/2,p+dp+y/2)
+            return upright+array*(1/math.cos(b)-1)
+        return bore/2-e-max(radius(*xy) for xy in orientations)-stack*math.tan(b)
+
+    def direct(beta,azimuth,angle,pitch_delta,x,y):
+        b,h,t=map(math.radians,[beta,azimuth,angle])
+        nx,ny=math.cos(h),math.sin(h)
+        sb,cb,st,ct=math.sin(b),math.cos(b),math.sin(t),math.cos(t)
+        largest=0.
+        for k,u,v in product([-1,0,1],[-x/2,x/2],[-y/2,y/2]):
+            v+=k*(p+pitch_delta)
+            # Project into the tilt direction and its perpendicular, then
+            # rotate the pin edge's starting point and its depth vector.
+            along=u*nx+v*ny
+            across=v*nx-u*ny
+            z0=-along*sb
+            for z in (0.,stack):
+                q=along*cb+(z-z0)/cb*sb
+                xx,yy=q*nx-across*ny,q*ny+across*nx
+                largest=max(largest,math.hypot(xx*ct-yy*st,xx*st+yy*ct-k*p))
+        return bore/2-largest-e
+
+    # At 4 degrees the previous fixed-axis estimate remained positive.
+    # This witness is a physical corner in the rigid-pin model, not just
+    # a negative conservative bound. Reverse tilt direction and yaw, too.
+    witness=direct(4.,65.,-yaw,dp,.52,1.02)
+    compare([witness,direct(4.,115.,yaw,dp,.52,1.02)],[-.00688967444]*2,
+            'oblique rigid terminal interference')
+    compare([bound(a) for a in (1.5,2.5,3.7,4.)],
+            [.07240404,.04116629,.00145102,-.00886251],'rigid-array gap bound')
+    require(0>witness>bound(4.) and bound(3.7)>0,'tilt witness signs')
+    for beta in [0.,1.5,2.5,3.7,4.,5.]:
+        low=bound(beta)
+        for phi,theta,delta,(x,y) in product(range(360),[-yaw,yaw],[-dp,dp],orientations):
+            require(direct(beta,phi,theta,delta,x,y)>=low-1e-12,
+                    ('invalid rigid-array bound',beta,phi,theta,delta,x,y))
+
+
 def terminal_tilt(pads,body):
     """Rigid 3-pin terminal. Pitch along local Y, yaw around Z, lean around local Y.
     A horizontal slice of a tilted pin grows in local X by sec(beta).
@@ -124,13 +172,17 @@ def terminal_tilt(pads,body):
             'missing previous tilt interference witness')
     require(min(m['signed_gaps']['2.5'] for m in now)>.052,'old worst case still blocked')
     require(now[2]['signed_gaps']['4.0']>0>now[2]['signed_gaps']['5.0'],'new failure witness')
-    # Bound arbitrary lean with registered pin centres and added section growth.
+    # Preserve the archived scenario where EACH pin centre at entry is
+    # registered. A rigid terminal with only its middle pin registered needs
+    # the additional pitch term tested separately below and in fit.html.
     r0=min(m['signed_gaps']['0.0'] for m in now)
     def allowance(angle):
         alpha=math.radians(angle)
         return r0-math.hypot(.52,1.02)/2*(1/math.cos(alpha)-1)-stack*math.tan(alpha)
     bounds={str(a):allowance(a) for a in [1.,1.5,2.5,4.,4.5,5.]}
     require(bounds['4.0']>0>bounds['4.5'],'tilt estimate')
+    rigid_array_check(p,stack,dp,yaw,e,bore)
+    require(bounds['4.0']>.00286,'fixed-axis positive control')
     # Model-only extreme: use the largest pitch, offset and yaw errors in the
     # original planar table simultaneously with the larger assumed pin cross section.
     # Do not attribute their values to the supplier.
@@ -254,6 +306,9 @@ def sight(lid,pads):
         a,r=ring(lid,xy,4.5)
         positions.append(dict(ref=ref,centre_xy=xy,outer_radius=r,inscribed_radius=a))
     min_r=min(p['inscribed_radius'] for p in positions)
+    require(4.49036<=min_r<4.49037,'recheck the fit calculator aperture bound')
+    require(min_r-2.5-1.99>0>min_r-2.5-1.995 and 4.5-2.5-1.995>0,
+            'LED near-edge visibility counterexample')
     # All three centres lie inside both screw rectangles. For a rigid 2D body
     # displacement of any such point is a convex combination of screw offsets.
     require(all(10<=s['centre_xy'][0]<=80 and 5<=s['centre_xy'][1]<=55 for s in positions),

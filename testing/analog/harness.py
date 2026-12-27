@@ -19,6 +19,9 @@ GRID = ((4.5, 5.), (7.3, 11.1), (.003, .006), (4653., 4747.), (99000., 101000.),
 CAP = (4.23e-6, 5.17e-6)
 OPEN_LEAK = (-.3e-6, .3e-6)
 PERIOD_MS, LAST_MS = 100, 93.75
+# Synthetic DC controls only. Never reproduce a fault on powered hardware.
+PARASITICS = {"p47": 4.7e6, "p40": 4.e6}
+EXAMPLE = (5., 9.2, .003, 4700., 100000., 4700., 22000., 0., 0.)
 
 
 def code(v, ref):
@@ -129,32 +132,144 @@ def model(corners):
                 sustained_open_leakage=leak_cases)
 
 
-def spice(corners):
+def controls(q, normal):
+    """Prediction at each SPICE probe. Source currents point into the + pin."""
+    ref, rp, load, hs, hb, rs, rd, leak, sig = q
+    idle = ref-rp*load
+    # IN is tied to the module rail (HB bypassed), or tied to GND.
+    hi = (idle/rp+sig/hs+leak*rd/(rs+rd))/(1/rp+1/hs+1/(rs+rd))
+    ahi = (hi+leak*rs)*rd/(rs+rd)
+    alo = leak*rs*rd/(rs+rd)
+    assert abs((ref-hi)/rp-load-(hi-sig)/hs-(hi-ahi)/rs) < 1e-12
+    assert abs((hi-ahi)/rs+leak-ahi/rd) < 1e-12
+
+    # Set SIG equal to the junction voltage with HS disconnected. This
+    # makes the connection unobservable even at infinite ADC resolution.
+    rb = hb+rp
+    star = (idle*(rs+rd)+leak*rd*rb)/(rb+rs+rd)
+    afloat = (idle+leak*(rb+rs))*rd/(rb+rs+rd)
+    matched = solve(q[:-1]+(star,))
+    assert 0 < star < 2.3 and abs(matched["signal_uA"]) < 1e-8
+    assert abs(matched["adc_V"]-afloat) < 1e-12
+    assert code(afloat, ref) == matched["count"] == normal["missing_sig_count"]
+
+    probes = {"v(adc)": normal["adc_V"], "v(wire)": normal["wire_V"],
+              "v(vp)": normal["module_V"], "i(vsig)": -normal["signal_uA"]*1e-6,
+              "v(hi)": hi, "v(ahi)": ahi, "i(vhi)": (hi-sig)/hs,
+              "i(vmeter)": (ref-hi)/rp, "v(alo)": alo, "i(vlo)": -sig/hs,
+              "v(wstar)": star, "v(wopen)": star, "v(astar)": afloat,
+              "v(aopen)": afloat, "i(vstar)": 0.}
+    # Broken return conductor. HS and HB still load the module rail.
+    # An independent parasitic resistance feeds the board end from V+.
+    source = (idle*(hb+hs)+sig*rp)/(hb+hs+rp)
+    source_r = rp*(hb+hs)/(hb+hs+rp)
+    for name, parasitic in PARASITICS.items():
+        r = source_r+parasitic+rs
+        probes[f"v(a{name})"] = (source+leak*r)*rd/(r+rd)
+    return probes
+
+
+def check_controls(cases):
+    def counts(probe, subset):
+        return [code(p[probe], q[0]) for q, p in subset]
+
+    hi, lo = counts("v(ahi)", cases), counts("v(alo)", cases)
+    assert len(hi) == 512 and bounds(hi) == [825, 842] and set(lo) == {0}
+    assert all(5 < c < 1018 for c in hi)
+    sink = bounds(p["i(vhi)"]*1e6 for _, p in cases)
+    source = bounds(-p["i(vlo)"]*1e6 for _, p in cases)
+    pptc = bounds(p["i(vmeter)"]*1e3 for _, p in cases)
+    assert 1067 < sink[1] < 1068 and 494 < source[1] < 495 and 7.25 < pptc[1] < 7.26
+    print("PASS model IN=V+ counts", bounds(hi), "SIG sink uA", sink, "PPTC mA", pptc,
+          "IN=GND counts", bounds(lo), "SIG source uA", source)
+
+    # The matching source replaces the last coordinate of q.
+    unique = [(q, p) for q, p in cases if q[-1] == 0]
+    assert len(unique) == 256 and bounds(counts("v(aopen)", unique)) == [171, 181]
+    example = controls(EXAMPLE, solve(EXAMPLE))
+    assert abs(example["v(wstar)"]-1.0477777462) < 1e-10
+    assert code(example["v(astar)"], EXAMPLE[0]) == 176
+    print("PASS model invisible SIG opens", len(unique), "matched SIG V",
+          bounds(p["v(wstar)"] for _, p in unique), "example", example["v(wstar)"], "V, 176 counts")
+
+    positive = [(q, p) for q, p in cases if q[7] == .3e-6]
+    assert len(positive) == 256 and {code(q[6]*q[7], q[0]) for q, _ in positive} == {1}
+    for name, expected, above in (("p47", [5, 6], 240), ("p40", [6, 7], 256)):
+        values = counts(f"v(a{name})", positive)
+        assert bounds(values) == expected and sum(c > 5 for c in values) == above
+        print("PASS model broken wire", PARASITICS[name], "ohm to V+, +0.30 uA, counts",
+              expected, "above 5:", above, "/", len(values))
+
+    # Independent channels share AVcc. Do not mix 4.5 and 5 V endpoints.
+    for ref, sig, expected in ((4.5, 0., [30, 33]), (5., 0., [30, 33]),
+                               (4.5, 2.3, [381, 387]), (5., 2.3, [346, 352])):
+        group = [(q, p) for q, p in cases if q[0] == ref and q[-1] == sig]
+        assert len(group) == 128 and bounds(counts("v(adc)", group)) == expected
+        print("PASS model common AVcc", ref, "V, same SIG", sig, "V, counts", expected)
+    pair = [(q, p) for q, p in cases if q[:3] == (4.5, 7.3, .006) and q[4] == 101000.
+            and q[-1] == 2.3 and (q[3], q[5], q[6], q[7]) in
+            ((4747., 4747., 21780., -.3e-6), (4653., 4653., 22220., .3e-6))]
+    assert sorted(counts("v(adc)", pair)) == [381, 387]
+    assert sorted(round(p["v(adc)"], 6) for _, p in pair) == [1.678680, 1.700979]
+
+
+def network(q, matched_sig):
+    """Seven independent circuits sharing only the ideal reference and GND."""
+    ref, rp, load, hs, hb, rs, rd, leak, sig = q
+    parts = {"vref rail 0": ref, "vmeter rail meter": 0.}
+    for branch in ("", "hi", "lo", "star", "open", *PARASITICS):
+        vp, wire, adc = "vp"+branch, "w"+branch, "a"+branch
+        rail = "rail"
+        if not branch:
+            wire, adc = "wire", "adc"
+        elif branch == "hi":
+            vp = wire = "hi"
+            rail = "meter"
+        elif branch == "lo":
+            wire = "0"
+        parts[f"rp{branch} {rail} {vp}"] = rp
+        parts[f"iload{branch} {vp} 0"] = load
+        if branch != "hi":
+            parts[f"rhb{branch} {vp} {wire}"] = hb
+        if branch != "open":
+            src = branch or "sig"
+            parts[f"v{src} s{src} 0"] = matched_sig if branch == "star" else sig
+            parts[f"rhs{branch} s{src} {wire}"] = hs
+        if branch in PARASITICS:
+            wire = "in"+branch
+            parts[f"rpar{branch} {vp} {wire}"] = PARASITICS[branch]
+        parts[f"rseries{branch} {wire} {adc}"] = rs
+        parts[f"rdown{branch} {adc} 0"] = rd
+        parts[f"ileak{branch} 0 {adc}"] = leak
+    return parts
+
+
+def spice(cases):
     local = HERE.parents[1]/".local-tools/nglocal/bin/ngspice"
     exe = os.getenv("NGSPICE") or (str(local) if local.is_file() else shutil.which("ngspice"))
     if not exe:
         raise SystemExit("Use NGSPICE to select an installed local executable.")
-    deck = """W01 Rev D, one ideal remote-biased water logger input
+    cases = cases + [(EXAMPLE, controls(EXAMPLE, solve(EXAMPLE)))]
+    probes = list(cases[0][1])
+    assert len(probes) == 17 and sum(name.startswith("v(a") for name in probes) == 7
+    parts = network(cases[0][0], cases[0][1]["v(wstar)"])
+    deck = """W01 Rev D, remote bias and synthetic DC controls
 .options reltol=1e-9 vntol=1e-10 abstol=1e-14
-Vref rail 0 5
-Rp rail vp 9.2
-Iload vp 0 5m
-Rhs sig wire 4700
-Rhb vp wire 100k
-Rseries wire adc 4700
-Rdown adc 0 22k
-Ileak 0 adc 0
-Vsig sig 0 2.3
-.control
+"""
+    deck += "".join(f"{part} {x:.16g}\n" for part, x in parts.items())
+    deck += """.control
 set noaskquit
 set appendwrite
 set wr_singlescale
 set numdgt=15
 """
-    refs = "vref rp iload rhs rhb rseries rdown ileak vsig".split()
-    for q, _ in corners:
-        deck += "".join(f"alter {r} = {x:.12g}\n" for r, x in zip(refs, q))
-        deck += "op\nwrdata volt.dat v(adc) v(wire) v(vp) i(vsig)\ndestroy $curplot\n"
+    for q, expected in cases:
+        updated = network(q, expected["v(wstar)"])
+        assert updated.keys() == parts.keys()
+        deck += "".join(f"alter {part.split()[0]} = {x:.16g}\n"
+                        for part, x in updated.items() if x != parts[part])
+        deck += "op\nwrdata volt.dat "+" ".join(probes)+"\ndestroy $curplot\n"
+        parts = updated
     deck += "quit\n.endc\n.end\n"
     with tempfile.TemporaryDirectory(dir=HERE, prefix=".harness-") as tmp:
         (Path(tmp)/"test.cir").write_text(deck)
@@ -165,15 +280,19 @@ set numdgt=15
         if res.returncode or re.search("error:|warning:|fatal|aborted", log, re.I):
             raise RuntimeError(log[-1200:])
         rows = (Path(tmp)/"volt.dat").read_text().splitlines()
-    assert len(rows) == len(corners)
+    assert len(rows) == len(cases)
     dv, di = [], []
-    for (q, v), row in zip(corners, rows):
-        _, a, w, p, isrc = map(float, row.split())
-        dv.extend([abs(a-v["adc_V"]), abs(w-v["wire_V"]), abs(p-v["module_V"])])
-        di.append(abs(isrc+v["signal_uA"]*1e-6))
-        assert code(a, q[0]) == v["count"]
+    for (q, expected), row in zip(cases, rows):
+        values = list(map(float, row.split()[1:]))
+        assert len(values) == len(probes) and all(map(math.isfinite, values))
+        for name, actual in zip(probes, values):
+            error = abs(actual-expected[name])
+            (dv if name.startswith("v(") else di).append(error)
+            if name.startswith("v(a"):
+                assert code(actual, q[0]) == code(expected[name], q[0]), (q, name, actual)
     assert max(dv) < 1e-8 and max(di) < 1e-10
-    print("PASS ngspice", len(rows), "DC corners, max errors", max(dv), "V,", max(di), "A")
+    print("PASS ngspice", len(rows)-1, "DC corners + 1 example, 7 circuits each,",
+          len(probes), "probes, max errors", max(dv), "V,", max(di), "A")
 
 
 if __name__ == "__main__":
@@ -185,8 +304,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     corners = [(q, solve(q)) for q in product(*GRID)]
     results = model(corners)
+    cases = [(q, controls(q, normal)) for q, normal in corners]
+    check_controls(cases)
     if args.spice:
-        spice(corners)
+        spice(cases)
     text = json.dumps(results, indent=2, allow_nan=False)+"\n"
     if args.report:
         REPORT.write_text(text, encoding="utf-8")

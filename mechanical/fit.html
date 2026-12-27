@@ -67,7 +67,7 @@ const cards=[
     '按 5.08 脚距、Ø6.5 以下垫片、水平直线进线计算。线底低于台面时应另核对弯曲空间。上方开盖后拧线。另量线头、压线工具和螺钉头。请检查垫片没有压到塑壳。'],
   ['05　LED','观察角与引脚长度','以灯顶到主板面的高度为目标。逐脚套绝缘套管，按灯座底面到板面的距离裁剪。低装也要给引脚和焊点留出空间。',[
     ['height','目标灯顶高度',23],['body','灯座底至灯顶',8.6],['leg','灯座底至较短脚末端',21],['stub','板下预留焊尾',1.5],['shift','灯轴与窗心偏心',.4]],
-    '观察半角按灯顶中心到最窄窗边计算，忽略发光角和眩光。高装建议 22–24，至少留 4 的盖底余量。若脚短或不稳，改为低装、从上方观察。'],
+    '按 STL 正 48 边形灯窗内切半径 4.49036 估算。投影按 Ø5 圆片，观察半角从灯顶中心算至最窄窗边，忽略发光角和眩光。高装建议 22–24，至少留 4 的盖底余量。若脚短或不稳，改为低装、从上方观察。'],
   ['06　TRAY','杯底与上沿间距','量杯底以上 0–10 范围内的实际定位外径。锥形杯和异形杯需空杯试放，确认底部平稳。夹具和出线向外排布。',[
     ['a','A 杯定位外径',65],['b','B 杯定位外径',66],['aTop','A 杯上部最大外径',74],['bTop','B 杯上部最大外径',74],['ring','实测定位环最小内径',73.7]],
     '定位环名义内径 74，中心距 85。两杯相向滑动时的间距按名义内径估计；打印内径偏大、杯位偏差及探头夹都会影响间隙。'],
@@ -80,7 +80,7 @@ const cards=[
     '以每槽 40.4 宽、盒底至盖内面 23.6 高估算。角柱到中心线的最小横向距离为 23.4。线束窗口宽 24，高 23，需另核对插头方向、出线高度及弯曲。'],
   ['09　ALIGN','三脚端子的角度误差','脚距 5.08。量最大焊尾截面、有效孔径与每档节距偏差。板图未锁定矩形脚方向，计算取两种方向中的较差值。',[
     ['bore','最小成品孔径',1.45],['wx','焊尾最大短边',.52],['wy','焊尾最大长边',1.02],['delta','每档节距误差上限',.01],['yaw','平面偏转上限（度）',.15],['drift','其余偏心量上限',.02],['tilt','离开垂线倾角上限（度）',1.5],['boardT','板厚',1.6]],
-    '以入口面为基准，按绕三脚连线倾斜估算，计入贯穿全板的横移和截面拉长。另列倾斜方向未知时的保守下界。负下界需复核实际姿态。禁止强压或扩铣焊孔。'],
+    '在入口面对准中脚。已知绕三脚连线倾斜时，计入全板横移和截面拉长。方向未知时还要计入外脚轴距的投影变化。下界为负时须复核实际姿态，不能据此断定干涉。禁止强压或扩铣焊孔。'],
   ['10　TIE','扎带与过线台','测通道中能够全长贯通的矩形。不要把斜顶尖部计入净高。线束在过线台上平铺，扣头放在外侧。',[
     ['tw','扎带最大宽度',2.5],['th','扎带最大厚度',1.2],['sw','实测通道净宽',4.1],['sh','实测通道矩形净高',2.7],['bw','线束平铺总宽',12.16],['bh','线束最高处距台面',3]],
     '过线台名义宽 17，扎带通道 4.4 × 3.0，台面高 13.6，线窗顶边高 26。建议通道宽、高各比扎带多留 0.5，实际试穿时确认能自由移动。此项不验证抗拉强度。']
@@ -115,9 +115,11 @@ function calc(i,v){
    case 4:{
       const sleeve=v.height-v.body, gap=28-v.height;
       if(sleeve<0)return invalid('目标高度小于灯身长度');
+      // Round the 48-gon inradius down to the verified STL lower bound.
+      const edge=4.49036-v.shift;
       return [['逐脚套管参考长度',sleeve,false,'mm',true],['较短脚剩余长度',v.leg-sleeve-1.6-v.stub],
-              ['灯顶至盖底',gap,gap<4],['灯身投影至窗边',2-v.shift],
-              ['几何中心半角',Math.atan2(Math.max(0,4.5-v.shift),gap+2.4)*180/Math.PI,gap<0||v.shift>=4.5,'°']];
+              ['灯顶至盖底',gap,gap<4],['灯身投影至窗边',edge-2.5],
+              ['几何中心半角',gap<0?null:Math.atan2(Math.max(0,edge),gap+2.4)*180/Math.PI,gap<0||edge<=0,'°']];
    }
    case 5:{
       const span=85-Math.max(74,v.ring)+(v.a+v.b)/2;
@@ -133,11 +135,15 @@ function calc(i,v){
    case 8:{
       if(v.yaw>10||v.tilt>10)return invalid('超过 10°，先重新定位');
       const a=v.yaw*Math.PI/180,x=5.08*Math.sin(a),y=v.delta+5.08*(1-Math.cos(a));
-      const b=v.tilt*Math.PI/180;
-      const reach=t=>Math.max(...[[v.wx,v.wy],[v.wy,v.wx]].map(([u,w])=>
+      const b=v.tilt*Math.PI/180,sections=[[v.wx,v.wy],[v.wy,v.wx]];
+      const reach=t=>Math.max(...sections.map(([u,w])=>
           Math.hypot(u/(2*Math.cos(t))+x+v.boardT*Math.tan(t),w/2+y)))+v.drift;
       const r=reach(b),base=reach(0);
-      const bound=base+Math.hypot(v.wx,v.wy)/2*(1/Math.cos(b)-1)+v.boardT*Math.tan(b);
+      // Tilting a rigid array stretches the section of the entire array at
+      // the entry plane. Bound each orientation before taking the worse one.
+      const bound=Math.max(...sections.map(([u,w])=>
+          Math.hypot(u/2+x,w/2+y)+Math.hypot(u/2,5.08+v.delta+w/2)*(1/Math.cos(b)-1)
+        ))+v.drift+v.boardT*Math.tan(b);
       return [['倾斜时触壁孔径',2*r],['绕三脚连线倾斜余量',v.bore/2-r],
               ['垂直插脚角点余量',v.bore/2-base],['倾斜方向未知的余量下界',v.bore/2-bound],
               ['三脚完全对中时余量',(v.bore-Math.hypot(v.wx,v.wy))/2]];

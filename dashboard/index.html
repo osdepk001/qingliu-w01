@@ -232,6 +232,7 @@ td small.out{color:var(--warn);font-weight:600}
     </div>
   </div>
   <div id="notice" role="status" class="notice" hidden></div>
+  <div id="exportError" role="alert" class="notice warning" hidden></div>
   <div id="streamAlert" role="status" class="notice warning" hidden></div>
   <div id="archives">
     <div id="fragment" class="row notice archive warning" hidden>
@@ -316,6 +317,9 @@ td small.out{color:var(--warn);font-weight:600}
         <button id="next" class="arrow" aria-label="下一页"><svg class="i"><use href="#right"/></svg></button>
       </div>
     </div>
+    <div id="history" class="row notice" hidden>
+      <span id="historyText"></span><button id="latest">返回最新</button>
+    </div>
     <table>
       <thead><tr><th>相对时间</th><th>序号<span class="long"> / CRC</span></th><th>A0<span class="long"> 均值 / 范围</span></th><th>A1<span class="long"> 均值 / 范围</span></th><th>范围提示</th></tr></thead>
       <tbody id="rows"></tbody>
@@ -348,7 +352,7 @@ const flagsFor=(min0,max0,min1,max1)=>(min0<=5?1:0)|(max0>=1018?2:0)|(min1<=5?4:
 const flagNames=f=>["A0 低","A0 高","A1 低","A1 高"].filter((_,i)=>f&(1<<i)).join(" · ");
 const GROUP_MS=100, LONG_MS=180, SILENCE_MS=450, STARTUP_MS=3500;
 const wire=()=>({active:false,count:0,low:0,recovery:0});
-const blank=()=>({lastError:"",samples:[],alerts:[],lost:0,delays:0,skipped:0,badFlags:0,badCRC:0,badStats:0,legacy:0,partial:0,overlong:0,silences:0,wires:[wire(),wire()],breakNext:false});
+const blank=()=>({lastError:"",samples:[],alerts:[],lost:0,delays:0,skipped:0,badFlags:0,badCRC:0,badStats:0,legacy:0,partial:0,staleFrames:0,overlong:0,silences:0,wires:[wire(),wire()],breakNext:false});
 function breakContinuity(data){
   data.breakNext=true;
   for(const state of data.wires){state.active=false;state.low=0;state.recovery=0}
@@ -371,9 +375,18 @@ function checkWires(data,row){
 // 先清空本行状态再调用接收器。复位或达到上限时，同包后续字节不属于本轮。
 function serialFramer(accept,reject){
   const buf=new Uint8Array(60);
-  let used=0,discard=false;
+  let used=0,discard=false,started=0;
+  function expire(now,interrupted=false){
+    if(!used||(!interrupted&&now-started<=SILENCE_MS))return false;
+    // 丢到下一次 LF。即使迟到的后半行恰好能单独通过校验，也不得重新接纳。
+    used=0;discard=true;
+    reject("STALE_FRAME","已丢弃跨越静默或超时的残行");
+    return true;
+  }
   return {
-    push(bytes){
+    expire,
+    push(bytes,now=0){
+      expire(now);
       for(let i=0;i<bytes.length;i++){
         const byte=bytes[i];
         if(byte===10){
@@ -383,6 +396,7 @@ function serialFramer(accept,reject){
           if(!n||buf[n-1]!==13){reject("FORMAT","行尾须为 CRLF");continue}
           accept(String.fromCharCode(...buf.subarray(0,n-1)));
         }else if(!discard){
+          if(!used)started=now;
           if(used<buf.length)buf[used++]=byte;
           else{used=0;discard=true;reject("OVERLONG","记录过长")}
         }
@@ -541,13 +555,14 @@ function note(text="",warn=false){
   $("notice").classList.toggle("warning",warn);
   set("notice",text);
 }
+const canExport=()=>data.samples.length>0&&(!busy||session?.stopping);
 function updateControls(){
   const active=!!session;
   for(const id of ["load","demo","clear"]) $(id).disabled=busy||active;
   $("clear").disabled=busy||active||!(data.samples.length||fragment||data.skipped||data.silences);
-  $("save").disabled=busy||!data.samples.length;
+  $("save").disabled=!canExport();
   $("connect").disabled=busy;
-  set("connectText",active?"断开串口":"连接串口");
+  set("connectText",session?.stopping?"正在断开":active?"断开串口":"连接串口");
 }
 const isSerial=()=>kind==="live"||kind==="ended";
 const needsSave=()=>isSerial()&&(saved<data.samples.length||(fragment&&!fragment.verified));
@@ -570,6 +585,7 @@ function replaceData(next,source){
   data=next;
   kind=source;page=0;saved=0;pending=0;fragment=null;
   $("onlyFlags").checked=false;
+  $("exportError").hidden=true;
   visible={a0:true,a1:true};recent=false;
   focusIndex=null;note();render();
 }
@@ -582,9 +598,9 @@ function scheduleRender(){
 function render(){
   if(renderFrame){cancelAnimationFrame(renderFrame);renderFrame=0}
   const s=data.samples, last=s[s.length-1];
-  const titles={demo:"合成演示",csv:"CSV · 来源待核",synthetic:"合成 CSV",live:session?.stale?"串口暂无更新":"串口采集中",ended:"串口已断开",empty:"等待数据"};
+  const titles={demo:"合成演示",csv:"CSV · 来源待核",synthetic:"合成 CSV",live:session?.stopping?"串口关闭中":session?.stale?"串口暂无更新":"串口采集中",ended:"串口已断开",empty:"等待数据"};
   set("source",titles[kind]);
-  $("source").className="badge "+(["demo","synthetic"].includes(kind)||session?.stale?"demo":kind==="live"?"live":"");
+  $("source").className="badge "+(["demo","synthetic"].includes(kind)||session?.stale||session?.stopping?"demo":kind==="live"?"live":"");
   for(const key of ["a0","a1"]){
     const delta=last?last[key]-s[0][key]:0;
     set(key,last?last[key]:"—");
@@ -626,9 +642,10 @@ function render(){
   if(data.legacy)issues.push("已拒绝旧版五列数据 "+format(data.legacy)+" 行，请使用 Rev D 固件");
   if(data.badFlags)issues.push("标记与读数不符 "+format(data.badFlags)+" 行");
   if(data.partial)issues.push("断开时未收完 "+format(data.partial)+" 行");
+  if(data.staleFrames)issues.push("跨越静默或超时的残行 "+format(data.staleFrames)+" 行");
   if(data.overlong)issues.push("记录过长 "+format(data.overlong)+" 行");
   if(data.silences)issues.push("接收端静默 "+format(data.silences)+" 次，已中断连续低值判断");
-  const malformed=data.skipped-data.badFlags-data.badCRC-data.badStats-data.legacy-data.partial-data.overlong;
+  const malformed=data.skipped-data.badFlags-data.badCRC-data.badStats-data.legacy-data.partial-data.overlong-data.staleFrames;
   if(malformed)issues.push("格式或数值错误 "+format(malformed)+" 行");
   $("quality").hidden=!issues.length;
   set("quality",issues.join("。")+(issues.length?"。":""));
@@ -638,13 +655,19 @@ function render(){
   updateControls();archiveStatus();renderTable();draw();
 }
 const PER_PAGE=6;
+let tableEnd=0;
 function renderTable(){
   const s=$("onlyFlags").checked?data.alerts:data.samples;
-  const pages=Math.ceil(s.length/PER_PAGE);
+  // 从最新一页离开时，沿用离开前已显示的样本数。采集和导出继续使用完整记录。
+  if(page===0)tableEnd=s.length;
+  const pages=Math.ceil(tableEnd/PER_PAGE);
   page=Math.max(0,Math.min(pages-1,page));
+  const added=s.length-tableEnd;
+  $("history").hidden=!page||(!session&&!added);
+  if(!$("history").hidden)set("historyText","正在查看历史记录。"+(added?"另有 "+format(added)+" 组"+($("onlyFlags").checked?"新提示。":"新数据。"):""));
   set("pages",(pages?page+1:0)+" / "+pages);
   $("prev").disabled=page===0;$("next").disabled=page+1>=pages;
-  const start=Math.max(0,s.length-(page+1)*PER_PAGE), end=Math.max(0,s.length-page*PER_PAGE);
+  const start=Math.max(0,tableEnd-(page+1)*PER_PAGE), end=Math.max(0,tableEnd-page*PER_PAGE);
   const body=$("rows");body.replaceChildren();
   for(const r of s.slice(start,end).reverse()){
     const tr=body.insertRow();
@@ -719,16 +742,23 @@ function draw(){
     // 仅合并同一段同一像素内的极值，避免把断点两侧的恒定信号画成波动。
     let whiskers="";
     const minKey="min"+key[1], maxKey="max"+key[1];
+    const spans=new Set(),markers=new Set();
+    let column=-1;
     for(let i=i0;i<s.length;){
       const u=Math.round(x(s[i].t));
+      if(u!==column){column=u;spans.clear();markers.clear()}
       let lo=s[i][minKey],hi=s[i][maxKey];
       let j=i+1;
       while(j<s.length&&s[j].segment===s[i].segment&&Math.round(x(s[j].t))===u){
         lo=Math.min(lo,s[j][minKey]);hi=Math.max(hi,s[j][maxKey]);j++;
       }
-      if(lo!==hi)whiskers+="M"+u+" "+y(lo).toFixed(1)+"V"+y(hi).toFixed(1);
-      if(lo<=5)triggers+="M"+u+" "+y(lo).toFixed(1)+"h.01";
-      if(hi>=1018)triggers+="M"+u+" "+y(hi).toFixed(1)+"h.01";
+      // 高频缺样时，同列重叠的相同标记只绘制一次。两个 10 位端点都相同才省略竖线。
+      const pair=(lo<<10)|hi;
+      if(lo!==hi&&!spans.has(pair)){
+        spans.add(pair);whiskers+="M"+u+" "+y(lo).toFixed(1)+"V"+y(hi).toFixed(1);
+      }
+      if(lo<=5&&!markers.has(lo)){markers.add(lo);triggers+="M"+u+" "+y(lo).toFixed(1)+"h.01"}
+      if(hi>=1018&&!markers.has(hi)){markers.add(hi);triggers+="M"+u+" "+y(hi).toFixed(1)+"h.01"}
       i=j;
     }
     if(whiskers)out.push('<path d="'+whiskers+'" fill="none" stroke="'+color+'" stroke-opacity=".27" stroke-width="1.4"/>');
@@ -806,7 +836,7 @@ for(const [id,key,other] of [["showA","a0","a1"],["showB","a1","a0"]]){
   };
 }
 for(const id of ["all","recent"]) $(id).onclick=()=>{recent=id==="recent";hideCursor();render()};
-$("onlyFlags").onchange=()=>{page=0;renderTable()};
+$("latest").onclick=$("onlyFlags").onchange=()=>{page=0;renderTable()};
 $("prev").onclick=()=>{page--;renderTable()};
 $("next").onclick=()=>{page++;renderTable()};
 $("openHelp").onclick=()=>$("instructions").showModal();
@@ -830,16 +860,27 @@ $("file").onchange=async()=>{
   finally{busy=false;updateControls()}
 };
 function requestExport(records,tag){
-  const blob=new Blob([toCSV(records)],{type:"text/csv;charset=utf-8"});
-  const a=document.createElement("a"), url=URL.createObjectURL(blob);
-  a.href=url;a.download="W01-"+tag+"-"+new Date().toISOString().replace(/[:.]/g,"-")+".csv";
-  document.body.append(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  const a=document.createElement("a");
+  let url;
+  try{
+    url=URL.createObjectURL(new Blob([toCSV(records)],{type:"text/csv;charset=utf-8"}));
+    a.href=url;a.download="W01-"+tag+"-"+new Date().toISOString().replace(/[:.]/g,"-")+".csv";
+    document.body.append(a);a.click();
+    $("exportError").hidden=true;
+    return true;
+  }catch{
+    set("exportError",(tag==="STARTUP"?"接入片段":"主记录")+"下载请求失败。数据仍在本页，先前的核对状态未变。请重试导出。");
+    $("exportError").hidden=false;
+    return false;
+  }finally{
+    a.remove();
+    if(url)setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
 }
 $("save").onclick=()=>{
-  if(busy||!data.samples.length)return;
+  if(!canExport())return;
   const tag=kind==="demo"||kind==="synthetic"?"DEMO":kind==="csv"?"IMPORT":"SERIAL";
-  requestExport(data,tag);
+  if(!requestExport(data,tag))return;
   if(isSerial()){
     pending=data.samples.length;archiveStatus();
   }else note("已请求导出 "+format(data.samples.length)+" 组，请确认文件已保存到本地。");
@@ -849,7 +890,7 @@ $("checkSave").onclick=()=>{
   saved=pending;pending=0;archiveStatus();
 };
 $("saveFragment").onclick=()=>{
-  requestExport(fragment.data,"STARTUP");
+  if(!fragment||!requestExport(fragment.data,"STARTUP"))return;
   fragment.pending=true;archiveStatus();
 };
 $("checkFragment").onclick=()=>{
@@ -866,7 +907,7 @@ function isolateStartup(active){
   render();
   return true;
 }
-function acceptSerialLine(active,line){
+function acceptSerialLine(active,line,received=performance.now()){
   if(line===HEADER){
     if(data.samples.length&&!isolateStartup(active)){breakContinuity(data);throw Error("再次收到表头，板卡可能已复位。请另开一次实验。")}
     active.hasHeader=true;
@@ -874,6 +915,7 @@ function acceptSerialLine(active,line){
   }
   let sample;
   try{sample=parseRow(line)}catch(err){
+    breakContinuity(data);
     data.lastError=err.message;
     if(err.code==="FLAGS")data.badFlags++;
     if(err.code==="STATS")data.badStats++;
@@ -891,21 +933,29 @@ function acceptSerialLine(active,line){
   }
   data.lastError="";
   active.previous=null;
-  active.lastData=performance.now();
+  active.lastData=received;
   if(active.stale){note();active.stale=false}
   if(data.samples.length>=LIMIT) throw Error("已达到 86,400 组上限，请导出后重新连接。");
 }
+async function cancelRead(active){
+  try{await active.reader.cancel();return true}catch{return false}
+}
 async function readSerial(active){
-  const framer=serialFramer(line=>acceptSerialLine(active,line),(code,message)=>{
+  let received;
+  const framer=serialFramer(line=>acceptSerialLine(active,line,received),(code,message)=>{
+    breakContinuity(data);
+    if(code==="STALE_FRAME")data.staleFrames++;
     if(code==="OVERLONG")data.overlong++;
     if(code==="PARTIAL")data.partial++;
     data.skipped++;data.lastError=message;
   });
   let reason="";
   active.lastData=active.opened=performance.now();
-  function checkSilence(){
+  function checkSilence(now=performance.now()){
     const initial=!data.samples.length;
-    if(!active.stale && performance.now()-active.lastData>(initial?STARTUP_MS:SILENCE_MS)){
+    const expired=!active.stale && now-active.lastData>(initial?STARTUP_MS:SILENCE_MS);
+    if(framer.expire(now,expired))scheduleRender();
+    if(expired){
       active.stale=true;
       data.silences++;breakContinuity(data);
       note((initial?"启动已超过 3.5 秒，尚未收到有效采样。":"超过 450 ms 没有收到有效采样。当前显示的是上次读数。")+"请检查端口与板卡。",true);
@@ -917,9 +967,10 @@ async function readSerial(active){
     while(!active.stopping){
       const {value,done}=await active.reader.read();
       if(done)break;
-      checkSilence();
+      received=performance.now();
+      checkSilence(received);
       const before=data, n=data.samples.length, skipped=data.skipped;
-      framer.push(value);
+      framer.push(value,received);
       if(before!==data||n!==data.samples.length||skipped!==data.skipped)scheduleRender();
     }
     if(!active.stopping)reason="串口已停止提供数据。";
@@ -932,7 +983,12 @@ async function readSerial(active){
     clearInterval(watchdog);
     checkSilence();
     framer.finish();
-    if(reason)try{await active.reader.cancel()}catch{}
+    // read() 可在驱动取消流程结束前就返回 done。等待同一次取消，再释放端口。
+    active.stopping=true;busy=true;
+    render();
+    note(reason+"正在关闭串口。"+(data.samples.length||fragment?"已收到的有效记录仍可导出。":""),!!reason);
+    const cancelled=await (active.cancelling||cancelRead(active));
+    if(!cancelled&&!reason)reason="取消串口读取时发生错误。请核对已收记录。";
     try{active.reader.releaseLock()}catch{}
     try{await active.port.close()}catch{if(!reason)reason="端口已移除或未正常关闭。"}
     kind="ended";session=null;busy=false;
@@ -948,9 +1004,8 @@ async function readSerial(active){
 $("connect").onclick=async()=>{
   if(busy)return;
   if(session){
-    busy=true;updateControls();
-    const active=session;active.stopping=true;
-    try{await active.reader.cancel()}catch{}
+    session.stopping=true;busy=true;updateControls();
+    session.cancelling=cancelRead(session);
     return;
   }
   if(!navigator.serial){
