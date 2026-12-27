@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<title>清流 W01 Rev D · 面盖标识和干区接线卡</title>
+<rect width="210" height="297" fill="white"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif">
+<text x="12" y="15" fill="#133a4b" font-weight="650" text-anchor="start" font-size="5.7">清流 W01　面盖标识与干区接线卡</text>
+<text x="12" y="22" fill="#48697a" font-weight="400" text-anchor="start" font-size="3">REV D　/　选用标识　·　尺寸单位为毫米</text>
+<path d="M147,14 L197,14" stroke="#08796f" stroke-width="0.35" fill="none"/>
+<path d="M147,12 L147,16" stroke="#08796f" stroke-width="0.2" fill="none"/>
+<path d="M197,12 L197,16" stroke="#08796f" stroke-width="0.2" fill="none"/>
+<text x="172" y="12" fill="#08796f" font-weight="600" text-anchor="middle" font-size="3">50 mm</text>
+<text x="197" y="22" fill="#48697a" font-weight="400" text-anchor="end" font-size="3">A4　100% 原始尺寸打印</text>
+<text x="12" y="32" fill="#133a4b" font-weight="600" text-anchor="start" font-size="3.5">01　主机面盖　102 × 88</text>
+<text x="130" y="32" fill="#133a4b" font-weight="600" text-anchor="start" font-size="3.5">02　调理板盒　68 × 88</text>
+<g transform="translate(12 36)">
+<rect x="0" y="0" width="102" height="88" rx="6" fill="#f5f9fa" stroke="#5b808b" stroke-width="0.22"/>
+<rect x="3" y="3" width="96" height="82" rx="4" fill="none" stroke="#b2cacc" stroke-width="0.22"/>
+<text x="51" y="10" fill="#133a4b" font-weight="650" text-anchor="middle" font-size="3.5">清流  W01　 /　双路采集</text>
+<circle cx="28.0" cy="24.0" r="6.4" fill="#00976d" stroke="none" stroke-width="0.16"/>
+<circle cx="28.0" cy="24.0" r="5.2" fill="white" stroke="#5b808b" stroke-width="0.16"/>
+<circle cx="28.0" cy="24.0" r="4.5" fill="none" stroke="#b2cacc" stroke-width="0.16"/>
+<text x="28.0" y="35" fill="#133a4b" font-weight="550" text-anchor="middle" font-size="2.55">D1  启动</text>
+<circle cx="46.0" cy="24.0" r="6.4" fill="#147ec2" stroke="none" stroke-width="0.16"/>
+<circle cx="46.0" cy="24.0" r="5.2" fill="white" stroke="#5b808b" stroke-width="0.16"/>
+<circle cx="46.0" cy="24.0" r="4.5" fill="none" stroke="#b2cacc" stroke-width="0.16"/>
+<text x="46.0" y="35" fill="#133a4b" font-weight="550" text-anchor="middle" font-size="2.55">D2  采样</text>
+<circle cx="64.0" cy="24.0" r="6.4" fill="#ce811d" stroke="none" stroke-width="0.16"/>
+<circle cx="64.0" cy="24.0" r="5.2" fill="white" stroke="#5b808b" stroke-width="0.16"/>
+<circle cx="64.0" cy="24.0" r="4.5" fill="none" stroke="#b2cacc" stroke-width="0.16"/>
+<text x="64.0" y="35" fill="#133a4b" font-weight="550" text-anchor="middle" font-size="2.55">D3  范围</text>
+<rect x="3" y="36.5" width="13.4" height="15" rx="1.5" fill="#133a4b" stroke="none" stroke-width="0.2"/>
+<text x="9.7" y="43.5" fill="white" font-weight="650" text-anchor="middle" font-size="3.25">USB</text>
+<text x="9.7" y="48.2" fill="white" font-weight="600" text-anchor="middle" font-size="4">←</text>
+<rect x="79" y="22.08" width="20" height="18" rx="2" fill="#08796f" stroke="none" stroke-width="0.2"/>
+<text x="89" y="28.88" fill="white" font-weight="650" text-anchor="middle" font-size="3.3">J1   A  →</text>
+<text x="89" y="35.08" fill="white" font-weight="450" text-anchor="middle" font-size="2.8">G / + / IN</text>
+<rect x="79" y="47.08" width="20" height="18" rx="2" fill="#133a4b" stroke="none" stroke-width="0.2"/>
+<text x="89" y="53.879999999999995" fill="white" font-weight="650" text-anchor="middle" font-size="3.3">J2   B  →</text>
+<text x="89" y="60.08" fill="white" font-weight="450" text-anchor="middle" font-size="2.8">G / + / IN</text>
+<rect x="21.6" y="43" width="50" height="19" rx="2" fill="#dfefef" stroke="none" stroke-width="0.2"/>
+<text x="46.6" y="49.8" fill="#08796f" font-weight="650" text-anchor="middle" font-size="3.7">清水与食盐水教学</text>
+<text x="46.6" y="56.4" fill="#133a4b" font-weight="450" text-anchor="middle" font-size="2.8">仅限干区　·　断电接线</text>
+<text x="51" y="72" fill="#133a4b" font-weight="600" text-anchor="middle" font-size="3">右侧端子从上到下均为  G　+　IN</text>
+<text x="51" y="81" fill="#48697a" font-weight="450" text-anchor="middle" font-size="2.75">非医疗用途　/　REV D</text>
+<circle cx="16.0" cy="8.0" r="3.8" fill="white" stroke="#5b808b" stroke-width="0.16"/>
+<circle cx="16.0" cy="8.0" r="2.0" fill="none" stroke="#9aaeb5" stroke-width="0.16"/>
+<path d="M15.0,8.0 L17.0,8.0" stroke="#5b808b" stroke-width="0.2" fill="none"/>
+<path d="M16.0,7.0 L16.0,9.0" stroke="#5b808b" stroke-width="0.2" fill="none"/>
+<circle cx="86.0" cy="8.0" r="3.8" fill="white" stroke="#5b808b" stroke-width="0.16"/>
+<circle cx="86.0" cy="8.0" r="2.0" fill="none" stroke="#9aaeb5" stroke-width="0.16"/>
+<path d="M85.0,8.0 L87.0,8.0" stroke="#5b808b" stroke-width="0.2" fill="none"/>
+<path d="M86.0,7.0 L86.0,9.0" stroke="#5b808b" stroke-width="0.2" fill="none"/>
+<circle cx="16.0" cy="80.0" r="3.8" fill="white" stroke="#5b808b" stroke-width="0.16"/>
+<circle cx="16.0" cy="80.0" r="2.0" fill="none" stroke="#9aaeb5" stroke-width="0.16"/>
+<path d="M15.0,80.0 L17.0,80.0" stroke="#5b808b" stroke-width="0.2" fill="none"/>
+<path d="M16.0,79.0 L16.0,81.0" stroke="#5b808b" stroke-width="0.2" fill="none"/>
+<circle cx="86.0" cy="80.0" r="3.8" fill="white" stroke="#5b808b" stroke-width="0.16"/>
+<circle cx="86.0" cy="80.0" r="2.0" fill="none" stroke="#9aaeb5" stroke-width="0.16"/>
+<path d="M85.0,80.0 L87.0,80.0" stroke="#5b808b" stroke-width="0.2" fill="none"/>
+<path d="M86.0,79.0 L86.0,81.0" stroke="#5b808b" stroke-width="0.2" fill="none"/>
+</g>
+<g transform="translate(130 36)">
+<rect x="0" y="0" width="68" height="88" rx="4.8" fill="#f6fafb" stroke="#5b808b" stroke-width="0.22"/>
+<text x="34" y="8.2" fill="#133a4b" font-weight="650" text-anchor="middle" font-size="3.4">W01　/　调理板盒</text>
+<rect x="4" y="12.5" width="60" height="21" rx="2.2" fill="#08796f" stroke="none" stroke-width="0.2"/>
+<text x="10" y="26.2" fill="white" font-weight="650" text-anchor="start" font-size="9">A</text>
+<text x="24" y="22.1" fill="white" font-weight="650" text-anchor="start" font-size="3.8">试验通道</text>
+<text x="24" y="28.3" fill="white" font-weight="400" text-anchor="start" font-size="2.8">主板 J1　/　探头 A</text>
+<rect x="4" y="54.5" width="60" height="21" rx="2.2" fill="#133a4b" stroke="none" stroke-width="0.2"/>
+<text x="10" y="68.2" fill="white" font-weight="650" text-anchor="start" font-size="9">B</text>
+<text x="24" y="64.1" fill="white" font-weight="650" text-anchor="start" font-size="3.8">空白对照</text>
+<text x="24" y="70.3" fill="white" font-weight="400" text-anchor="start" font-size="2.8">主板 J2　/　探头 B</text>
+<text x="34" y="43" fill="#133a4b" font-weight="550" text-anchor="middle" font-size="3">仅限干区　·　按标记识别线束</text>
+<text x="34" y="49" fill="#48697a" font-weight="400" text-anchor="middle" font-size="2.8">两块板分别绝缘固定</text>
+<text x="34" y="82" fill="#48697a" font-weight="450" text-anchor="middle" font-size="2.65">非医疗用途　/　REV D</text>
+<circle cx="7.0" cy="7.0" r="3.8" fill="white" stroke="#5b808b" stroke-width="0.16"/>
+<circle cx="7.0" cy="7.0" r="2.0" fill="none" stroke="#9aaeb5" stroke-width="0.16"/>
+<path d="M6.0,7.0 L8.0,7.0" stroke="#5b808b" stroke-width="0.2" fill="none"/>
+<path d="M7.0,6.0 L7.0,8.0" stroke="#5b808b" stroke-width="0.2" fill="none"/>
+<circle cx="61.0" cy="7.0" r="3.8" fill="white" stroke="#5b808b" stroke-width="0.16"/>
+<circle cx="61.0" cy="7.0" r="2.0" fill="none" stroke="#9aaeb5" stroke-width="0.16"/>
+<path d="M60.0,7.0 L62.0,7.0" stroke="#5b808b" stroke-width="0.2" fill="none"/>
+<path d="M61.0,6.0 L61.0,8.0" stroke="#5b808b" stroke-width="0.2" fill="none"/>
+<circle cx="7.0" cy="81.0" r="3.8" fill="white" stroke="#5b808b" stroke-width="0.16"/>
+<circle cx="7.0" cy="81.0" r="2.0" fill="none" stroke="#9aaeb5" stroke-width="0.16"/>
+<path d="M6.0,81.0 L8.0,81.0" stroke="#5b808b" stroke-width="0.2" fill="none"/>
+<path d="M7.0,80.0 L7.0,82.0" stroke="#5b808b" stroke-width="0.2" fill="none"/>
+<circle cx="61.0" cy="81.0" r="3.8" fill="white" stroke="#5b808b" stroke-width="0.16"/>
+<circle cx="61.0" cy="81.0" r="2.0" fill="none" stroke="#9aaeb5" stroke-width="0.16"/>
+<path d="M60.0,81.0 L62.0,81.0" stroke="#5b808b" stroke-width="0.2" fill="none"/>
+<path d="M61.0,80.0 L61.0,82.0" stroke="#5b808b" stroke-width="0.2" fill="none"/>
+</g>
+<text x="12" y="136" fill="#133a4b" font-weight="600" text-anchor="start" font-size="3.5">03　干区接线卡　/　主板元件面朝上，USB 朝左</text>
+<g transform="translate(12 141)">
+<rect x="0" y="0" width="186" height="74" rx="3" fill="white" stroke="#5b808b" stroke-width="0.22"/>
+<rect x="4" y="4" width="87" height="48" rx="2" fill="#edf6f5" stroke="none" stroke-width="0.2"/>
+<rect x="4" y="4" width="87" height="11" rx="2" fill="#08796f" stroke="none" stroke-width="0.2"/>
+<text x="9" y="11" fill="white" font-weight="650" text-anchor="start" font-size="4">J1    /    A　试验杯</text>
+<circle cx="11" cy="22" r="3.25" fill="white" stroke="#08796f" stroke-width="0.25"/>
+<text x="11" y="23.1" fill="#08796f" font-weight="650" text-anchor="middle" font-size="3.1">1</text>
+<text x="19" y="23.15" fill="#48697a" font-weight="400" text-anchor="start" font-size="3.2">上</text>
+<text x="29" y="23.2" fill="#08796f" font-weight="650" text-anchor="start" font-size="3.5">G</text>
+<text x="43" y="23.1" fill="#133a4b" font-weight="400" text-anchor="start" font-size="3.1">GND　公共地</text>
+<circle cx="11" cy="33" r="3.25" fill="white" stroke="#08796f" stroke-width="0.25"/>
+<text x="11" y="34.1" fill="#08796f" font-weight="650" text-anchor="middle" font-size="3.1">2</text>
+<text x="19" y="34.15" fill="#48697a" font-weight="400" text-anchor="start" font-size="3.2">中</text>
+<text x="29" y="34.2" fill="#08796f" font-weight="650" text-anchor="start" font-size="3.5">+</text>
+<text x="43" y="34.1" fill="#133a4b" font-weight="400" text-anchor="start" font-size="3.1">VA　供电输出</text>
+<circle cx="11" cy="44" r="3.25" fill="white" stroke="#08796f" stroke-width="0.25"/>
+<text x="11" y="45.1" fill="#08796f" font-weight="650" text-anchor="middle" font-size="3.1">3</text>
+<text x="19" y="45.15" fill="#48697a" font-weight="400" text-anchor="start" font-size="3.2">下</text>
+<text x="29" y="45.2" fill="#08796f" font-weight="650" text-anchor="start" font-size="3.5">IN</text>
+<text x="43" y="45.1" fill="#133a4b" font-weight="400" text-anchor="start" font-size="3.1">IN_A　模拟信号输入</text>
+<rect x="95" y="4" width="87" height="48" rx="2" fill="#edf6f5" stroke="none" stroke-width="0.2"/>
+<rect x="95" y="4" width="87" height="11" rx="2" fill="#133a4b" stroke="none" stroke-width="0.2"/>
+<text x="100" y="11" fill="white" font-weight="650" text-anchor="start" font-size="4">J2    /    B　空白对照杯</text>
+<circle cx="102" cy="22" r="3.25" fill="white" stroke="#133a4b" stroke-width="0.25"/>
+<text x="102" y="23.1" fill="#133a4b" font-weight="650" text-anchor="middle" font-size="3.1">1</text>
+<text x="110" y="23.15" fill="#48697a" font-weight="400" text-anchor="start" font-size="3.2">上</text>
+<text x="120" y="23.2" fill="#133a4b" font-weight="650" text-anchor="start" font-size="3.5">G</text>
+<text x="134" y="23.1" fill="#133a4b" font-weight="400" text-anchor="start" font-size="3.1">GND　公共地</text>
+<circle cx="102" cy="33" r="3.25" fill="white" stroke="#133a4b" stroke-width="0.25"/>
+<text x="102" y="34.1" fill="#133a4b" font-weight="650" text-anchor="middle" font-size="3.1">2</text>
+<text x="110" y="34.15" fill="#48697a" font-weight="400" text-anchor="start" font-size="3.2">中</text>
+<text x="120" y="34.2" fill="#133a4b" font-weight="650" text-anchor="start" font-size="3.5">+</text>
+<text x="134" y="34.1" fill="#133a4b" font-weight="400" text-anchor="start" font-size="3.1">VB　供电输出</text>
+<circle cx="102" cy="44" r="3.25" fill="white" stroke="#133a4b" stroke-width="0.25"/>
+<text x="102" y="45.1" fill="#133a4b" font-weight="650" text-anchor="middle" font-size="3.1">3</text>
+<text x="110" y="45.15" fill="#48697a" font-weight="400" text-anchor="start" font-size="3.2">下</text>
+<text x="120" y="45.2" fill="#133a4b" font-weight="650" text-anchor="start" font-size="3.5">IN</text>
+<text x="134" y="45.1" fill="#133a4b" font-weight="400" text-anchor="start" font-size="3.1">IN_B　模拟信号输入</text>
+<text x="93" y="60" fill="#133a4b" font-weight="600" text-anchor="middle" font-size="3.5">断开 USB 后再接线。两端子的正极各自供电，禁止外部反向供电。</text>
+<text x="93" y="67" fill="#48697a" font-weight="400" text-anchor="middle" font-size="3.1">仅连接兼容调理板的三线口，探头经调理板接入。电子部件始终远离液体。</text>
+</g>
+<text x="12" y="227" fill="#133a4b" font-weight="600" text-anchor="start" font-size="3.5">04　杯位标识　/　置于接水盘外的干燥桌面</text>
+<rect x="12" y="232" width="91" height="22" rx="2" fill="white" stroke="#08796f" stroke-width="0.28"/>
+<rect x="15" y="235" width="16" height="16" rx="2" fill="#08796f" stroke="none" stroke-width="0.2"/>
+<text x="23" y="246.4" fill="white" font-weight="650" text-anchor="middle" font-size="9.2">A</text>
+<text x="36" y="245.6" fill="#08796f" font-weight="650" text-anchor="start" font-size="4.2">试验杯　/　一条凸线</text>
+<rect x="107" y="232" width="91" height="22" rx="2" fill="white" stroke="#133a4b" stroke-width="0.28"/>
+<rect x="110" y="235" width="16" height="16" rx="2" fill="#133a4b" stroke="none" stroke-width="0.2"/>
+<text x="118" y="246.4" fill="white" font-weight="650" text-anchor="middle" font-size="9.2">B</text>
+<text x="131" y="245.6" fill="#133a4b" font-weight="650" text-anchor="start" font-size="4.2">空白对照杯　/　两条凸线</text>
+<text x="12" y="266" fill="#133a4b" font-weight="650" text-anchor="start" font-size="3.6">使用方法</text>
+<text x="12" y="272" fill="#48697a" font-weight="400" text-anchor="start" font-size="3">可直接照图做标记。贴面前先比对孔位，沿外框裁切，将白色圆区挖空，露出灯窗和螺钉。</text>
+<text x="12" y="278" fill="#48697a" font-weight="400" text-anchor="start" font-size="3">不要遮盖开口或压在线束上。辅助盒固定后核对 A、B 方向，放置顺序相反时同步更改标记。</text>
+<text x="12" y="284" fill="#48697a" font-weight="400" text-anchor="start" font-size="3">纸样不提供防液保护。以电路板丝印、引脚表和实际接头极性为准。</text>
+</g></svg>

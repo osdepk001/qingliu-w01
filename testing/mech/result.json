@@ -1,0 +1,2530 @@
+{
+  "revision": "W01 D",
+  "units": "mm unless specified",
+  "scope": "Analytic geometry and hypothetical perturbations only. No measured tolerances, probabilities or release decision.",
+  "inputs_sha256": {
+    "electronics/pins.csv": "7e6b8809f084ec802118da3898d869c81303ea12855817d5b3fd586a7d3bdd2f",
+    "electronics/eda/PCB_W01.json": "e5f6ee0f0c7094ddfeecca11173f2442932c373664f22a6d8a9e0ed19266aad6",
+    "mechanical/parts/case.stl": "570b80c8bfceaed1b825a477d791c6025edd0629d755410bec4888420ad0e007",
+    "mechanical/layout.json": "773e2218dcf9f016472bc7bff96fef2282ed66fa94ba8d5a8db3f2d1d7013434",
+    "mechanical/parts/lid.stl": "1db4d260b9c5a71aa7516733721595269f754b966a0a46e9c2e198ccd53b78b8"
+  },
+  "bounded_screening": {
+    "pptc_projection_budget": {
+      "order": [
+        "F1-R3.2 including solder",
+        "F1-C3",
+        "F2-Nano"
+      ],
+      "max_fuse_edge_shift": 0.3,
+      "max_pad_solder_extension": 0.2,
+      "max_cap_edge_shift": 0.3,
+      "max_nano_tail_extension": 0.5,
+      "min_gaps": [
+        0.22,
+        0.62,
+        0.74
+      ]
+    },
+    "scope": "One sufficient set of hypothetical bounds, not a supplier specification or measurement.",
+    "terminal": {
+      "min_bore": 1.45,
+      "max_section_xy": [
+        0.52,
+        1.02
+      ],
+      "max_yaw_deg": 0.15,
+      "max_abs_pitch_delta": 0.01,
+      "max_extra_offset": 0.02,
+      "worst_radial_gap": 0.1161438,
+      "verification_extremes": 8
+    },
+    "four_holes": {
+      "min_pcb_hole": 3.5,
+      "max_shaft": 3.0,
+      "max_axis_offset": 0.2,
+      "min_radial_gap": 0.05
+    },
+    "lid": {
+      "min_circular_opening": 3.8,
+      "max_shaft": 3.0,
+      "max_axis_offset": 0.3,
+      "min_radial_gap": 0.1,
+      "max_relative_tab_shift": 0.3,
+      "max_combined_edge_loss": 0.3,
+      "min_tab_side_gap": 0.3
+    },
+    "washer_j1": {
+      "max_od": 6.5,
+      "max_shell_shift": 0.3,
+      "max_washer_shift": 0.2,
+      "min_gap": 0.71
+    },
+    "input_capacitors": [
+      {
+        "ref": "C1",
+        "centre_xy": [
+          11.43,
+          44.5
+        ],
+        "nominal_pitch_error_per_leg": 0.02,
+        "component_max_envelope": [
+          4.5,
+          3.0,
+          5.5
+        ],
+        "guide_margin_xy": [
+          0.47,
+          0.1
+        ],
+        "round_leg_d_contact_if_nominal": 0.86,
+        "round_leg_d_contact_if_hole_086_extra_offset_002": 0.78,
+        "nominal_clearance_to_nano_projection": 3.45
+      },
+      {
+        "ref": "C2",
+        "centre_xy": [
+          22.77,
+          44.5
+        ],
+        "nominal_pitch_error_per_leg": 0.02,
+        "component_max_envelope": [
+          4.5,
+          3.0,
+          5.5
+        ],
+        "guide_margin_xy": [
+          0.47,
+          0.1
+        ],
+        "round_leg_d_contact_if_nominal": 0.86,
+        "round_leg_d_contact_if_hole_086_extra_offset_002": 0.78,
+        "nominal_clearance_to_nano_projection": 3.45
+      }
+    ]
+  },
+  "cable_paths": {
+    "stl_triangles": 13656,
+    "positive_gauges": 6,
+    "negative_gauges": 6,
+    "checks": [
+      {
+        "test": "strap 1",
+        "low": [
+          103.3,
+          8.08,
+          6.6
+        ],
+        "high": [
+          107.5,
+          26.08,
+          9.2
+        ],
+        "expected_clear": true,
+        "triangle_hits": 0
+      },
+      {
+        "test": "blocked strap 1",
+        "low": [
+          103.1,
+          8.08,
+          6.6
+        ],
+        "high": [
+          107.7,
+          26.08,
+          9.2
+        ],
+        "expected_clear": false,
+        "triangle_hits": 164
+      },
+      {
+        "test": "opening 1",
+        "low": [
+          93,
+          6.88,
+          10.3
+        ],
+        "high": [
+          96.1,
+          27.28,
+          25.7
+        ],
+        "expected_clear": true,
+        "triangle_hits": 0
+      },
+      {
+        "test": "hits lid 1",
+        "low": [
+          93,
+          6.88,
+          10.3
+        ],
+        "high": [
+          96.1,
+          27.28,
+          26.3
+        ],
+        "expected_clear": false,
+        "triangle_hits": 222
+      },
+      {
+        "test": "flat harness 1",
+        "low": [
+          88,
+          12.08,
+          13.8
+        ],
+        "high": [
+          111,
+          22.08,
+          23.8
+        ],
+        "expected_clear": true,
+        "triangle_hits": 0
+      },
+      {
+        "test": "too low 1",
+        "low": [
+          88,
+          12.08,
+          13.4
+        ],
+        "high": [
+          111,
+          22.08,
+          23.8
+        ],
+        "expected_clear": false,
+        "triangle_hits": 222
+      },
+      {
+        "test": "strap 2",
+        "low": [
+          103.3,
+          33.08,
+          6.6
+        ],
+        "high": [
+          107.5,
+          51.08,
+          9.2
+        ],
+        "expected_clear": true,
+        "triangle_hits": 0
+      },
+      {
+        "test": "blocked strap 2",
+        "low": [
+          103.1,
+          33.08,
+          6.6
+        ],
+        "high": [
+          107.7,
+          51.08,
+          9.2
+        ],
+        "expected_clear": false,
+        "triangle_hits": 164
+      },
+      {
+        "test": "opening 2",
+        "low": [
+          93,
+          31.88,
+          10.3
+        ],
+        "high": [
+          96.1,
+          52.28,
+          25.7
+        ],
+        "expected_clear": true,
+        "triangle_hits": 0
+      },
+      {
+        "test": "hits lid 2",
+        "low": [
+          93,
+          31.88,
+          10.3
+        ],
+        "high": [
+          96.1,
+          52.28,
+          26.3
+        ],
+        "expected_clear": false,
+        "triangle_hits": 222
+      },
+      {
+        "test": "flat harness 2",
+        "low": [
+          88,
+          37.08,
+          13.8
+        ],
+        "high": [
+          111,
+          47.08,
+          23.8
+        ],
+        "expected_clear": true,
+        "triangle_hits": 0
+      },
+      {
+        "test": "too low 2",
+        "low": [
+          88,
+          37.08,
+          13.4
+        ],
+        "high": [
+          111,
+          47.08,
+          23.8
+        ],
+        "expected_clear": false,
+        "triangle_hits": 195
+      }
+    ]
+  },
+  "assembly": {
+    "measured_openings": [
+      {
+        "ref": "USB",
+        "y_edges": [
+          16.0,
+          44.0
+        ],
+        "z_clearance": [
+          11.0,
+          37.9999999
+        ],
+        "tongue_x": [
+          -5.4,
+          -3.5999999
+        ],
+        "tongue_y": [
+          16.8999996,
+          43.0999985
+        ],
+        "tongue_side_gaps": [
+          0.8999996,
+          0.9000015
+        ]
+      },
+      {
+        "ref": "J1",
+        "y_edges": [
+          6.5,
+          27.5
+        ],
+        "z_clearance": [
+          10.0,
+          26.0000004
+        ],
+        "tongue_x": [
+          93.5999985,
+          95.4000015
+        ],
+        "tongue_y": [
+          7.3999996,
+          26.5999985
+        ],
+        "tongue_side_gaps": [
+          0.8999996,
+          0.9000015
+        ]
+      },
+      {
+        "ref": "J2",
+        "y_edges": [
+          31.5,
+          52.5
+        ],
+        "z_clearance": [
+          10.0,
+          26.0000004
+        ],
+        "tongue_x": [
+          93.5999985,
+          95.4000015
+        ],
+        "tongue_y": [
+          32.4000015,
+          51.5999985
+        ],
+        "tongue_side_gaps": [
+          0.9000015,
+          0.9000015
+        ]
+      }
+    ],
+    "tilted_pins": {
+      "model": "Cylindrical straight bore. Rigid rectangular pins lean about local pitch axis. Entry or midplane registered. +0.01 pitch error and worst radial residual.",
+      "thickness": 1.6,
+      "finished_min_bore": 1.45,
+      "yaw_deg": 0.15,
+      "abs_pitch_delta": 0.01,
+      "extra_radial_offset": 0.02,
+      "models": [
+        {
+          "finished_bore": 1.45,
+          "section_xy": [
+            0.52,
+            1.02
+          ],
+          "alignment": "entry",
+          "first_contact_deg": 7.1495424,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.0001954,
+            0.0,
+            -0.0001954
+          ],
+          "signed_gaps": {
+            "0.0": 0.1175388,
+            "1.0": 0.1040175,
+            "1.5": 0.096869,
+            "2.5": 0.0818268,
+            "4.0": 0.0574871,
+            "4.5": 0.0489215,
+            "5.0": 0.0401381
+          }
+        },
+        {
+          "finished_bore": 1.45,
+          "section_xy": [
+            0.52,
+            1.02
+          ],
+          "alignment": "midplane",
+          "first_contact_deg": 13.7062912,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.0001076,
+            0.0,
+            -0.0001076
+          ],
+          "signed_gaps": {
+            "0.0": 0.1175388,
+            "1.0": 0.1108947,
+            "1.5": 0.1074613,
+            "2.5": 0.1003716,
+            "4.0": 0.0891785,
+            "4.5": 0.0852979,
+            "5.0": 0.0813421
+          }
+        },
+        {
+          "finished_bore": 1.45,
+          "section_xy": [
+            1.02,
+            0.52
+          ],
+          "alignment": "entry",
+          "first_contact_deg": 4.5153609,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.0002661,
+            0.0,
+            -0.0002661
+          ],
+          "signed_gaps": {
+            "0.0": 0.1161438,
+            "1.0": 0.0911215,
+            "1.5": 0.0784583,
+            "2.5": 0.0528335,
+            "4.0": 0.013661,
+            "4.5": 0.0004087,
+            "5.0": -0.0129412
+          }
+        },
+        {
+          "finished_bore": 1.45,
+          "section_xy": [
+            1.02,
+            0.52
+          ],
+          "alignment": "midplane",
+          "first_contact_deg": 8.6737342,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.0001447,
+            0.0,
+            -0.0001447
+          ],
+          "signed_gaps": {
+            "0.0": 0.1161438,
+            "1.0": 0.1036308,
+            "1.5": 0.0972947,
+            "2.5": 0.0844593,
+            "4.0": 0.0647863,
+            "4.5": 0.0581131,
+            "5.0": 0.0513807
+          }
+        }
+      ],
+      "complete_tilt_matrix": [
+        {
+          "finished_bore": 1.45,
+          "section_xy": [
+            0.52,
+            1.02
+          ],
+          "alignment": "entry",
+          "first_contact_deg": 7.1495424,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.0001954,
+            0.0,
+            -0.0001954
+          ],
+          "signed_gaps": {
+            "0.0": 0.1175388,
+            "1.0": 0.1040175,
+            "1.5": 0.096869,
+            "2.5": 0.0818268,
+            "4.0": 0.0574871,
+            "4.5": 0.0489215,
+            "5.0": 0.0401381
+          }
+        },
+        {
+          "finished_bore": 1.45,
+          "section_xy": [
+            0.52,
+            1.02
+          ],
+          "alignment": "midplane",
+          "first_contact_deg": 13.7062912,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.0001076,
+            0.0,
+            -0.0001076
+          ],
+          "signed_gaps": {
+            "0.0": 0.1175388,
+            "1.0": 0.1108947,
+            "1.5": 0.1074613,
+            "2.5": 0.1003716,
+            "4.0": 0.0891785,
+            "4.5": 0.0852979,
+            "5.0": 0.0813421
+          }
+        },
+        {
+          "finished_bore": 1.45,
+          "section_xy": [
+            1.02,
+            0.52
+          ],
+          "alignment": "entry",
+          "first_contact_deg": 4.5153609,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.0002661,
+            0.0,
+            -0.0002661
+          ],
+          "signed_gaps": {
+            "0.0": 0.1161438,
+            "1.0": 0.0911215,
+            "1.5": 0.0784583,
+            "2.5": 0.0528335,
+            "4.0": 0.013661,
+            "4.5": 0.0004087,
+            "5.0": -0.0129412
+          }
+        },
+        {
+          "finished_bore": 1.45,
+          "section_xy": [
+            1.02,
+            0.52
+          ],
+          "alignment": "midplane",
+          "first_contact_deg": 8.6737342,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.0001447,
+            0.0,
+            -0.0001447
+          ],
+          "signed_gaps": {
+            "0.0": 0.1161438,
+            "1.0": 0.1036308,
+            "1.5": 0.0972947,
+            "2.5": 0.0844593,
+            "4.0": 0.0647863,
+            "4.5": 0.0581131,
+            "5.0": 0.0513807
+          }
+        },
+        {
+          "finished_bore": 1.28,
+          "section_xy": [
+            0.52,
+            1.02
+          ],
+          "alignment": "entry",
+          "first_contact_deg": 2.2943305,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.0001532,
+            0.0,
+            -0.0001533
+          ],
+          "signed_gaps": {
+            "0.0": 0.0325388,
+            "1.0": 0.0190175,
+            "1.5": 0.011869,
+            "2.5": -0.0031732,
+            "4.0": -0.0275129,
+            "4.5": -0.0360785,
+            "5.0": -0.0448619
+          }
+        },
+        {
+          "finished_bore": 1.28,
+          "section_xy": [
+            0.52,
+            1.02
+          ],
+          "alignment": "midplane",
+          "first_contact_deg": 4.5379827,
+          "at_contact_minus_zero_plus_001_deg": [
+            7.85e-05,
+            0.0,
+            -7.85e-05
+          ],
+          "signed_gaps": {
+            "0.0": 0.0325388,
+            "1.0": 0.0258947,
+            "1.5": 0.0224613,
+            "2.5": 0.0153716,
+            "4.0": 0.0041785,
+            "4.5": 0.0002979,
+            "5.0": -0.0036579
+          }
+        },
+        {
+          "finished_bore": 1.28,
+          "section_xy": [
+            1.02,
+            0.52
+          ],
+          "alignment": "entry",
+          "first_contact_deg": 1.2421981,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.0002532,
+            0.0,
+            -0.0002533
+          ],
+          "signed_gaps": {
+            "0.0": 0.0311438,
+            "1.0": 0.0061215,
+            "1.5": -0.0065417,
+            "2.5": -0.0321665,
+            "4.0": -0.071339,
+            "4.5": -0.0845913,
+            "5.0": -0.0979412
+          }
+        },
+        {
+          "finished_bore": 1.28,
+          "section_xy": [
+            1.02,
+            0.52
+          ],
+          "alignment": "midplane",
+          "first_contact_deg": 2.4582186,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.0001294,
+            0.0,
+            -0.0001294
+          ],
+          "signed_gaps": {
+            "0.0": 0.0311438,
+            "1.0": 0.0186308,
+            "1.5": 0.0122947,
+            "2.5": -0.0005407,
+            "4.0": -0.0202137,
+            "4.5": -0.0268869,
+            "5.0": -0.0336193
+          }
+        },
+        {
+          "finished_bore": 1.5,
+          "section_xy": [
+            0.52,
+            1.02
+          ],
+          "alignment": "entry",
+          "first_contact_deg": 8.398069,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.000205,
+            0.0,
+            -0.000205
+          ],
+          "signed_gaps": {
+            "0.0": 0.1425388,
+            "1.0": 0.1290175,
+            "1.5": 0.121869,
+            "2.5": 0.1068268,
+            "4.0": 0.0824871,
+            "4.5": 0.0739215,
+            "5.0": 0.0651381
+          }
+        },
+        {
+          "finished_bore": 1.5,
+          "section_xy": [
+            0.52,
+            1.02
+          ],
+          "alignment": "midplane",
+          "first_contact_deg": 15.948737,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.0001154,
+            0.0,
+            -0.0001155
+          ],
+          "signed_gaps": {
+            "0.0": 0.1425388,
+            "1.0": 0.1358947,
+            "1.5": 0.1324613,
+            "2.5": 0.1253716,
+            "4.0": 0.1141785,
+            "4.5": 0.1102979,
+            "5.0": 0.1063421
+          }
+        },
+        {
+          "finished_bore": 1.5,
+          "section_xy": [
+            1.02,
+            0.52
+          ],
+          "alignment": "entry",
+          "first_contact_deg": 5.4485307,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.0002697,
+            0.0,
+            -0.0002698
+          ],
+          "signed_gaps": {
+            "0.0": 0.1411438,
+            "1.0": 0.1161215,
+            "1.5": 0.1034583,
+            "2.5": 0.0778335,
+            "4.0": 0.038661,
+            "4.5": 0.0254087,
+            "5.0": 0.0120588
+          }
+        },
+        {
+          "finished_bore": 1.5,
+          "section_xy": [
+            1.02,
+            0.52
+          ],
+          "alignment": "midplane",
+          "first_contact_deg": 10.3739413,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.0001494,
+            0.0,
+            -0.0001495
+          ],
+          "signed_gaps": {
+            "0.0": 0.1411438,
+            "1.0": 0.1286308,
+            "1.5": 0.1222947,
+            "2.5": 0.1094593,
+            "4.0": 0.0897863,
+            "4.5": 0.0831131,
+            "5.0": 0.0763807
+          }
+        },
+        {
+          "finished_bore": 1.3,
+          "section_xy": [
+            0.52,
+            1.02
+          ],
+          "alignment": "entry",
+          "first_contact_deg": 2.9339236,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.0001593,
+            0.0,
+            -0.0001594
+          ],
+          "signed_gaps": {
+            "0.0": 0.0425388,
+            "1.0": 0.0290175,
+            "1.5": 0.021869,
+            "2.5": 0.0068268,
+            "4.0": -0.0175129,
+            "4.5": -0.0260785,
+            "5.0": -0.0348619
+          }
+        },
+        {
+          "finished_bore": 1.3,
+          "section_xy": [
+            0.52,
+            1.02
+          ],
+          "alignment": "midplane",
+          "first_contact_deg": 5.7824719,
+          "at_contact_minus_zero_plus_001_deg": [
+            8.22e-05,
+            0.0,
+            -8.23e-05
+          ],
+          "signed_gaps": {
+            "0.0": 0.0425388,
+            "1.0": 0.0358947,
+            "1.5": 0.0324613,
+            "2.5": 0.0253716,
+            "4.0": 0.0141785,
+            "4.5": 0.0102979,
+            "5.0": 0.0063421
+          }
+        },
+        {
+          "finished_bore": 1.3,
+          "section_xy": [
+            1.02,
+            0.52
+          ],
+          "alignment": "entry",
+          "first_contact_deg": 1.6358651,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.0002548,
+            0.0,
+            -0.0002548
+          ],
+          "signed_gaps": {
+            "0.0": 0.0411438,
+            "1.0": 0.0161215,
+            "1.5": 0.0034583,
+            "2.5": -0.0221665,
+            "4.0": -0.061339,
+            "4.5": -0.0745913,
+            "5.0": -0.0879412
+          }
+        },
+        {
+          "finished_bore": 1.3,
+          "section_xy": [
+            1.02,
+            0.52
+          ],
+          "alignment": "midplane",
+          "first_contact_deg": 3.2261204,
+          "at_contact_minus_zero_plus_001_deg": [
+            0.0001311,
+            0.0,
+            -0.0001311
+          ],
+          "signed_gaps": {
+            "0.0": 0.0411438,
+            "1.0": 0.0286308,
+            "1.5": 0.0222947,
+            "2.5": 0.0094593,
+            "4.0": -0.0102137,
+            "4.5": -0.0168869,
+            "5.0": -0.0236193
+          }
+        }
+      ],
+      "unknown_direction_lower_bounds": {
+        "1.0": 0.0881285,
+        "1.5": 0.0740501,
+        "2.5": 0.0457409,
+        "4.0": 0.002863,
+        "4.5": -0.0115491,
+        "5.0": -0.0260248
+      },
+      "full_thickness_lean_1deg_lower_bound": 0.0881285,
+      "combined_counterexample": {
+        "section_xy": [
+          1.02,
+          0.52
+        ],
+        "pitch_delta": 0.04,
+        "yaw": 1.0,
+        "extra_radial_offset": 0.06,
+        "registration": "entry",
+        "cases": [
+          {
+            "bore": 1.45,
+            "tilt_deg": 0.0,
+            "gap": -0.0049675
+          },
+          {
+            "bore": 1.45,
+            "tilt_deg": 1.5,
+            "gap": -0.0428138
+          },
+          {
+            "bore": 1.45,
+            "tilt_deg": 2.5,
+            "gap": -0.0685039
+          },
+          {
+            "bore": 1.5,
+            "tilt_deg": 0.0,
+            "gap": 0.0200325
+          },
+          {
+            "bore": 1.5,
+            "tilt_deg": 1.5,
+            "gap": -0.0178138
+          },
+          {
+            "bore": 1.5,
+            "tilt_deg": 2.5,
+            "gap": -0.0435039
+          }
+        ]
+      },
+      "terminal_depth_registration": [
+        {
+          "ref": "J1",
+          "depth_assumption": 8.15,
+          "back_edge_to_axis_for_guide": [
+            3.05,
+            4.5
+          ],
+          "rear_gap_to_cap_if_pin_at_front": 0.55
+        },
+        {
+          "ref": "J2",
+          "depth_assumption": 8.15,
+          "back_edge_to_axis_for_guide": [
+            3.05,
+            4.5
+          ],
+          "rear_gap_to_cap_if_pin_at_front": 0.55
+        }
+      ]
+    },
+    "fastening": {
+      "screws": [
+        {
+          "group": "pcb",
+          "xy": [
+            5.0,
+            5.0
+          ],
+          "pilot_diameters_neck_and_midbevel": [
+            2.5,
+            2.8500006
+          ],
+          "blind_depth": 7.9999995,
+          "nominal_screw_insert": 5.9,
+          "max_engaged_before_thread_runout": 5.55,
+          "room_to_bottom": 2.0999995
+        },
+        {
+          "group": "pcb",
+          "xy": [
+            5.0,
+            55.0
+          ],
+          "pilot_diameters_neck_and_midbevel": [
+            2.5,
+            2.8500006
+          ],
+          "blind_depth": 7.9999995,
+          "nominal_screw_insert": 5.9,
+          "max_engaged_before_thread_runout": 5.55,
+          "room_to_bottom": 2.0999995
+        },
+        {
+          "group": "pcb",
+          "xy": [
+            85.0,
+            5.0
+          ],
+          "pilot_diameters_neck_and_midbevel": [
+            2.5,
+            2.8499987
+          ],
+          "blind_depth": 7.9999995,
+          "nominal_screw_insert": 5.9,
+          "max_engaged_before_thread_runout": 5.55,
+          "room_to_bottom": 2.0999995
+        },
+        {
+          "group": "pcb",
+          "xy": [
+            85.0,
+            55.0
+          ],
+          "pilot_diameters_neck_and_midbevel": [
+            2.5,
+            2.8499987
+          ],
+          "blind_depth": 7.9999995,
+          "nominal_screw_insert": 5.9,
+          "max_engaged_before_thread_runout": 5.55,
+          "room_to_bottom": 2.0999995
+        },
+        {
+          "group": "lid",
+          "xy": [
+            10.0,
+            -6.0
+          ],
+          "pilot_diameters_neck_and_midbevel": [
+            2.5,
+            2.8499989
+          ],
+          "blind_depth": 37.5999999,
+          "nominal_screw_insert": 5.6,
+          "max_engaged_before_thread_runout": 5.25,
+          "room_to_bottom": 31.9999999
+        },
+        {
+          "group": "lid",
+          "xy": [
+            10.0,
+            66.0
+          ],
+          "pilot_diameters_neck_and_midbevel": [
+            2.5,
+            2.8499989
+          ],
+          "blind_depth": 37.5999999,
+          "nominal_screw_insert": 5.6,
+          "max_engaged_before_thread_runout": 5.25,
+          "room_to_bottom": 31.9999999
+        },
+        {
+          "group": "lid",
+          "xy": [
+            80.0,
+            -6.0
+          ],
+          "pilot_diameters_neck_and_midbevel": [
+            2.5,
+            2.8499969
+          ],
+          "blind_depth": 37.5999999,
+          "nominal_screw_insert": 5.6,
+          "max_engaged_before_thread_runout": 5.25,
+          "room_to_bottom": 31.9999999
+        },
+        {
+          "group": "lid",
+          "xy": [
+            80.0,
+            66.0
+          ],
+          "pilot_diameters_neck_and_midbevel": [
+            2.5,
+            2.8499969
+          ],
+          "blind_depth": 37.5999999,
+          "nominal_screw_insert": 5.6,
+          "max_engaged_before_thread_runout": 5.25,
+          "room_to_bottom": 31.9999999
+        }
+      ],
+      "assumed_M3x8_under_head": 8,
+      "model_thread_pitch": 0.5,
+      "thread_engagement_not_tested": true,
+      "nominal_lid_inscribed_radius": 1.9957147,
+      "lid_screw_guaranteed_clear_offset_below": 0.4957147,
+      "nominal_head_od": 5.7,
+      "worst_head_radial_overlap_at_offset_05": 0.35,
+      "head_counterexample": {
+        "od": 4.6,
+        "offset": 0.35,
+        "shaft_gap": 0.1457147,
+        "minimum_radial_overlap": -0.05
+      },
+      "pcb_wrong_length_cases": [
+        {
+          "length": 8,
+          "washer": 0.5,
+          "nominal_bottom_gap": 2.1
+        },
+        {
+          "length": 10,
+          "washer": 0.5,
+          "nominal_bottom_gap": 0.1
+        },
+        {
+          "length": 10.0,
+          "washer": 0,
+          "nominal_bottom_gap": -0.4
+        },
+        {
+          "length": 12.0,
+          "washer": 0.5,
+          "nominal_bottom_gap": -1.9
+        }
+      ],
+      "tongue_rigid_motion": {
+        "extrapolation": 1.44,
+        "cases": [
+          {
+            "max_offset_at_each_screw": 0.5,
+            "combined_edge_loss": 0.0,
+            "minimum_tab_gap_bound": 0.1799996
+          },
+          {
+            "max_offset_at_each_screw": 0.3,
+            "combined_edge_loss": 0.3,
+            "minimum_tab_gap_bound": 0.1679996
+          }
+        ]
+      }
+    },
+    "led": {
+      "holes": [
+        {
+          "ref": "D1",
+          "centre_xy": [
+            22.0,
+            10.0
+          ],
+          "outer_radius": 4.5000009,
+          "inscribed_radius": 4.4903644
+        },
+        {
+          "ref": "D2",
+          "centre_xy": [
+            40.0,
+            10.0
+          ],
+          "outer_radius": 4.5000009,
+          "inscribed_radius": 4.4903644
+        },
+        {
+          "ref": "D3",
+          "centre_xy": [
+            58.0,
+            10.0
+          ],
+          "outer_radius": 4.5000029,
+          "inscribed_radius": 4.4903631
+        }
+      ],
+      "combined_rigid_pose_bound": 0.8,
+      "disk_diameter": 5.0,
+      "vertical_full_disk_margin": 1.1903631,
+      "geometric_half_angles": [
+        {
+          "tip_above_pcb": 10.0,
+          "gap_to_cover": 18.0,
+          "centred_tip_cone_deg": 12.4137489,
+          "offset_tip_cone_deg": 10.2539221,
+          "offset_full_d5_disk_deg": 3.3394868
+        },
+        {
+          "tip_above_pcb": 22.0,
+          "gap_to_cover": 6.0,
+          "centred_tip_cone_deg": 28.1274909,
+          "offset_tip_cone_deg": 23.7172739,
+          "offset_full_d5_disk_deg": 8.0656739
+        },
+        {
+          "tip_above_pcb": 23.0,
+          "gap_to_cover": 5.0,
+          "centred_tip_cone_deg": 31.24962,
+          "offset_tip_cone_deg": 26.5053276,
+          "offset_full_d5_disk_deg": 9.1383079
+        },
+        {
+          "tip_above_pcb": 24.0,
+          "gap_to_cover": 4.0,
+          "centred_tip_cone_deg": 35.054238,
+          "offset_tip_cone_deg": 29.968576,
+          "offset_full_d5_disk_deg": 10.5362884
+        }
+      ],
+      "scope": "A flat top-plane disk and point source only, excluding LED lean, glare and luminous intensity."
+    },
+    "connectors": {
+      "wall_probes": [
+        {
+          "name": "USB opening",
+          "low": [
+            -8.0,
+            16.1,
+            11.1
+          ],
+          "high": [
+            -0.6,
+            43.9,
+            37.9
+          ],
+          "expected_clear": true,
+          "triangle_hits": 0
+        },
+        {
+          "name": "USB high edge",
+          "low": [
+            -8.0,
+            16.1,
+            11.1
+          ],
+          "high": [
+            -0.6,
+            43.9,
+            38.1
+          ],
+          "expected_clear": false,
+          "triangle_hits": 288
+        },
+        {
+          "name": "USB wide",
+          "low": [
+            -8.0,
+            15.9,
+            11.1
+          ],
+          "high": [
+            -0.6,
+            44.1,
+            37.9
+          ],
+          "expected_clear": false,
+          "triangle_hits": 12
+        },
+        {
+          "name": "USB low edge",
+          "low": [
+            -8.0,
+            16.1,
+            10.9
+          ],
+          "high": [
+            -0.6,
+            43.9,
+            37.9
+          ],
+          "expected_clear": false,
+          "triangle_hits": 112
+        },
+        {
+          "name": "USB shoulder to x=-0.6",
+          "low": [
+            -10.0,
+            21.0,
+            20.7
+          ],
+          "high": [
+            -0.6,
+            39.0,
+            23.5
+          ],
+          "expected_clear": true,
+          "triangle_hits": 0
+        },
+        {
+          "name": "USB shoulder to x=1.0",
+          "low": [
+            -10.0,
+            21.0,
+            20.7
+          ],
+          "high": [
+            1.0,
+            39.0,
+            23.5
+          ],
+          "expected_clear": true,
+          "triangle_hits": 0
+        },
+        {
+          "name": "J1 straight clearance",
+          "low": [
+            87.3,
+            10.88,
+            13.7
+          ],
+          "high": [
+            112,
+            23.28,
+            25.9
+          ],
+          "expected_clear": true,
+          "triangle_hits": 0
+        },
+        {
+          "name": "J1 low lead",
+          "low": [
+            87.3,
+            10.88,
+            13.55
+          ],
+          "high": [
+            112,
+            23.28,
+            15.55
+          ],
+          "expected_clear": false,
+          "triangle_hits": 179
+        },
+        {
+          "name": "J1 high lead",
+          "low": [
+            87.3,
+            10.88,
+            24.05
+          ],
+          "high": [
+            112,
+            23.28,
+            26.05
+          ],
+          "expected_clear": false,
+          "triangle_hits": 164
+        },
+        {
+          "name": "J1 wire 1",
+          "low": [
+            87.3,
+            11.0,
+            14.95
+          ],
+          "high": [
+            112.0,
+            13.0,
+            16.95
+          ],
+          "expected_clear": true,
+          "triangle_hits": 0
+        },
+        {
+          "name": "J1 wire 2",
+          "low": [
+            87.3,
+            16.08,
+            14.95
+          ],
+          "high": [
+            112.0,
+            18.08,
+            16.95
+          ],
+          "expected_clear": true,
+          "triangle_hits": 0
+        },
+        {
+          "name": "J1 wire 3",
+          "low": [
+            87.3,
+            21.16,
+            14.95
+          ],
+          "high": [
+            112.0,
+            23.16,
+            16.95
+          ],
+          "expected_clear": true,
+          "triangle_hits": 0
+        },
+        {
+          "name": "J1 roof 1.25",
+          "low": [
+            104.15,
+            7.98,
+            9.0
+          ],
+          "high": [
+            106.65,
+            26.18,
+            10.2
+          ],
+          "expected_clear": true,
+          "triangle_hits": 0
+        },
+        {
+          "name": "J1 roof 1.76",
+          "low": [
+            103.64,
+            7.98,
+            9.0
+          ],
+          "high": [
+            107.16,
+            26.18,
+            10.2
+          ],
+          "expected_clear": false,
+          "triangle_hits": 126
+        },
+        {
+          "name": "J2 straight clearance",
+          "low": [
+            87.3,
+            35.88,
+            13.7
+          ],
+          "high": [
+            112,
+            48.28,
+            25.9
+          ],
+          "expected_clear": true,
+          "triangle_hits": 0
+        },
+        {
+          "name": "J2 low lead",
+          "low": [
+            87.3,
+            35.88,
+            13.55
+          ],
+          "high": [
+            112,
+            48.28,
+            15.55
+          ],
+          "expected_clear": false,
+          "triangle_hits": 179
+        },
+        {
+          "name": "J2 high lead",
+          "low": [
+            87.3,
+            35.88,
+            24.05
+          ],
+          "high": [
+            112,
+            48.28,
+            26.05
+          ],
+          "expected_clear": false,
+          "triangle_hits": 164
+        },
+        {
+          "name": "J2 wire 1",
+          "low": [
+            87.3,
+            36.0,
+            14.95
+          ],
+          "high": [
+            112.0,
+            38.0,
+            16.95
+          ],
+          "expected_clear": true,
+          "triangle_hits": 0
+        },
+        {
+          "name": "J2 wire 2",
+          "low": [
+            87.3,
+            41.08,
+            14.95
+          ],
+          "high": [
+            112.0,
+            43.08,
+            16.95
+          ],
+          "expected_clear": true,
+          "triangle_hits": 0
+        },
+        {
+          "name": "J2 wire 3",
+          "low": [
+            87.3,
+            46.16,
+            14.95
+          ],
+          "high": [
+            112.0,
+            48.16,
+            16.95
+          ],
+          "expected_clear": true,
+          "triangle_hits": 0
+        },
+        {
+          "name": "J2 roof 1.25",
+          "low": [
+            104.15,
+            32.98,
+            9.0
+          ],
+          "high": [
+            106.65,
+            51.18,
+            10.2
+          ],
+          "expected_clear": true,
+          "triangle_hits": 0
+        },
+        {
+          "name": "J2 roof 1.76",
+          "low": [
+            103.64,
+            32.98,
+            9.0
+          ],
+          "high": [
+            107.16,
+            51.18,
+            10.2
+          ],
+          "expected_clear": false,
+          "triangle_hits": 126
+        }
+      ],
+      "usb_hypothetical_shoulder": [
+        {
+          "end_x": -0.6,
+          "wall_clear": true,
+          "nano_signed_x_gap": 1.3,
+          "height_overlap": 1.5,
+          "nano_interference": false
+        },
+        {
+          "end_x": 1.0,
+          "wall_clear": true,
+          "nano_signed_x_gap": -0.3,
+          "height_overlap": 1.5,
+          "nano_interference": true
+        }
+      ],
+      "saddle_routes": [
+        {
+          "ref": "J1",
+          "saddle_y": [
+            8.5800018,
+            25.5800018
+          ],
+          "top_z": 13.6000004,
+          "tie_slot_x": [
+            103.1999969,
+            107.5999985
+          ],
+          "tangent_curves": [
+            {
+              "center": [
+                107.6,
+                11.2
+              ],
+              "radius": 2.4,
+              "segments": 12,
+              "max_chord_sag": 0.0051386
+            },
+            {
+              "center": [
+                100.5941125,
+                11.2
+              ],
+              "radius": 2.4,
+              "segments": 6,
+              "max_chord_sag": 0.0051386
+            }
+          ],
+          "tie_rect_z": [
+            6.4,
+            9.4
+          ],
+          "wire_centers_y": [
+            12.0,
+            17.08,
+            22.16
+          ],
+          "signed_lateral_change": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rev_c_parallel_route_edge_gap": 0.84,
+          "straight_clear_height": 12.4,
+          "round_wire_od": 2.0,
+          "straight_center_z_open_interval": [
+            14.6000004,
+            25.0000004
+          ],
+          "outer_wire_edge_to_saddle_edge": 2.4199982,
+          "cable_floor_clearance_at_z_15_95": 1.3499996
+        },
+        {
+          "ref": "J2",
+          "saddle_y": [
+            33.5800018,
+            50.5799999
+          ],
+          "top_z": 13.6000004,
+          "tie_slot_x": [
+            103.1999969,
+            107.5999985
+          ],
+          "tangent_curves": [
+            {
+              "center": [
+                107.6,
+                11.2
+              ],
+              "radius": 2.4,
+              "segments": 12,
+              "max_chord_sag": 0.0051386
+            },
+            {
+              "center": [
+                100.5941125,
+                11.2
+              ],
+              "radius": 2.4,
+              "segments": 6,
+              "max_chord_sag": 0.0051386
+            }
+          ],
+          "tie_rect_z": [
+            6.4,
+            9.4
+          ],
+          "wire_centers_y": [
+            37.0,
+            42.08,
+            47.16
+          ],
+          "signed_lateral_change": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rev_c_parallel_route_edge_gap": 0.84,
+          "straight_clear_height": 12.4,
+          "round_wire_od": 2.0,
+          "straight_center_z_open_interval": [
+            14.6000004,
+            25.0000004
+          ],
+          "outer_wire_edge_to_saddle_edge": 2.4199982,
+          "cable_floor_clearance_at_z_15_95": 1.3499996
+        }
+      ],
+      "passing": 13,
+      "blocked": 9
+    }
+  },
+  "terminal": {
+    "current_revision_bore": 1.5,
+    "rev_c_bore": 1.3,
+    "rev_b_bore": 1.45,
+    "part_recommended_bore": 1.3,
+    "depart_from_recommendation": true,
+    "finished_bore_assumption": 1.45,
+    "planar_gaps_at_fixed_145": [
+      0.165983,
+      0.165983,
+      0.0889966,
+      0.101938,
+      0.0685879,
+      0.0627873,
+      0.0498256,
+      0.0481465,
+      0.0269361,
+      0.0084424
+    ],
+    "comparison_order": [
+      "D",
+      "C",
+      "B"
+    ],
+    "refs": [
+      "J1",
+      "J2"
+    ],
+    "candidate": "1729131",
+    "model": "rigid rectangular sections; two orientations, no chamfer",
+    "header_pins": [
+      [
+        [
+          82.0,
+          12.0,
+          3.0,
+          1.5
+        ],
+        [
+          82.0,
+          17.08,
+          3.0,
+          1.5
+        ],
+        [
+          82.0,
+          22.16,
+          3.0,
+          1.5
+        ]
+      ],
+      [
+        [
+          82.0,
+          37.0,
+          3.0,
+          1.5
+        ],
+        [
+          82.0,
+          42.08,
+          3.0,
+          1.5
+        ],
+        [
+          82.0,
+          47.16,
+          3.0,
+          1.5
+        ]
+      ]
+    ],
+    "nominal_diagonal": 1.118034,
+    "bore_comparison": {
+      "1.50": {
+        "corner_gap": 0.190983,
+        "annular_ring_width": 0.75,
+        "free_hole_section_mm2": 1.2671459,
+        "centred_contact_yaw_deg": {
+          "0.5x1.0": 3.3958477,
+          "1.0x0.5": 2.3197715
+        }
+      },
+      "1.30": {
+        "corner_gap": 0.090983,
+        "annular_ring_width": 0.85,
+        "free_hole_section_mm2": 0.8273229,
+        "centred_contact_yaw_deg": {
+          "0.5x1.0": 1.829641,
+          "1.0x0.5": 1.1233429
+        }
+      },
+      "1.45": {
+        "corner_gap": 0.165983,
+        "annular_ring_width": 0.775,
+        "free_hole_section_mm2": 1.1512996,
+        "centred_contact_yaw_deg": {
+          "0.5x1.0": 3.0259264,
+          "1.0x0.5": 2.0233782
+        }
+      }
+    },
+    "delta_radial_gap": 0.1,
+    "delta_open_section_per_hole_mm2": 0.439823,
+    "delta_empty_prism_six_holes_mm3": 4.2223005,
+    "hypotheses": [
+      {
+        "hole_diameter_loss": 0.0,
+        "pitch_delta": 0.0,
+        "residual_offset_bound": 0.0,
+        "yaw_deg": 0.0,
+        "section_xy": [
+          0.5,
+          1.0
+        ],
+        "required_min_finished_bore": 1.118034,
+        "signed_radial_gap_150_130_145": [
+          0.190983,
+          0.090983,
+          0.165983
+        ],
+        "geometry": [
+          "gap",
+          "gap",
+          "gap"
+        ]
+      },
+      {
+        "hole_diameter_loss": 0.0,
+        "pitch_delta": 0.0,
+        "residual_offset_bound": 0.0,
+        "yaw_deg": 0.0,
+        "section_xy": [
+          1.0,
+          0.5
+        ],
+        "required_min_finished_bore": 1.118034,
+        "signed_radial_gap_150_130_145": [
+          0.190983,
+          0.090983,
+          0.165983
+        ],
+        "geometry": [
+          "gap",
+          "gap",
+          "gap"
+        ]
+      },
+      {
+        "hole_diameter_loss": 0.04,
+        "pitch_delta": 0.03,
+        "residual_offset_bound": 0.05,
+        "yaw_deg": 0.0,
+        "section_xy": [
+          0.5,
+          1.0
+        ],
+        "required_min_finished_bore": 1.2720068,
+        "signed_radial_gap_150_130_145": [
+          0.0939966,
+          -0.0060034,
+          0.0689966
+        ],
+        "geometry": [
+          "gap",
+          "overlap",
+          "gap"
+        ]
+      },
+      {
+        "hole_diameter_loss": 0.04,
+        "pitch_delta": 0.03,
+        "residual_offset_bound": 0.05,
+        "yaw_deg": 0.0,
+        "section_xy": [
+          1.0,
+          0.5
+        ],
+        "required_min_finished_bore": 1.2461239,
+        "signed_radial_gap_150_130_145": [
+          0.106938,
+          0.006938,
+          0.081938
+        ],
+        "geometry": [
+          "gap",
+          "gap",
+          "gap"
+        ]
+      },
+      {
+        "hole_diameter_loss": 0.04,
+        "pitch_delta": 0.03,
+        "residual_offset_bound": 0.05,
+        "yaw_deg": 0.5,
+        "section_xy": [
+          0.5,
+          1.0
+        ],
+        "required_min_finished_bore": 1.3128243,
+        "signed_radial_gap_150_130_145": [
+          0.0735879,
+          -0.0264121,
+          0.0485879
+        ],
+        "geometry": [
+          "gap",
+          "overlap",
+          "gap"
+        ]
+      },
+      {
+        "hole_diameter_loss": 0.04,
+        "pitch_delta": 0.03,
+        "residual_offset_bound": 0.05,
+        "yaw_deg": 0.5,
+        "section_xy": [
+          1.0,
+          0.5
+        ],
+        "required_min_finished_bore": 1.3244254,
+        "signed_radial_gap_150_130_145": [
+          0.0677873,
+          -0.0322127,
+          0.0427873
+        ],
+        "geometry": [
+          "gap",
+          "overlap",
+          "gap"
+        ]
+      },
+      {
+        "hole_diameter_loss": 0.08,
+        "pitch_delta": 0.04,
+        "residual_offset_bound": 0.06,
+        "yaw_deg": 0.5,
+        "section_xy": [
+          0.5,
+          1.0
+        ],
+        "required_min_finished_bore": 1.3503488,
+        "signed_radial_gap_150_130_145": [
+          0.0348256,
+          -0.0651744,
+          0.0098256
+        ],
+        "geometry": [
+          "gap",
+          "overlap",
+          "gap"
+        ]
+      },
+      {
+        "hole_diameter_loss": 0.08,
+        "pitch_delta": 0.04,
+        "residual_offset_bound": 0.06,
+        "yaw_deg": 0.5,
+        "section_xy": [
+          1.0,
+          0.5
+        ],
+        "required_min_finished_bore": 1.353707,
+        "signed_radial_gap_150_130_145": [
+          0.0331465,
+          -0.0668535,
+          0.0081465
+        ],
+        "geometry": [
+          "gap",
+          "overlap",
+          "gap"
+        ]
+      },
+      {
+        "hole_diameter_loss": 0.08,
+        "pitch_delta": 0.04,
+        "residual_offset_bound": 0.06,
+        "yaw_deg": 1.0,
+        "section_xy": [
+          0.5,
+          1.0
+        ],
+        "required_min_finished_bore": 1.3961279,
+        "signed_radial_gap_150_130_145": [
+          0.0119361,
+          -0.0880639,
+          -0.0130639
+        ],
+        "geometry": [
+          "gap",
+          "overlap",
+          "overlap"
+        ]
+      },
+      {
+        "hole_diameter_loss": 0.08,
+        "pitch_delta": 0.04,
+        "residual_offset_bound": 0.06,
+        "yaw_deg": 1.0,
+        "section_xy": [
+          1.0,
+          0.5
+        ],
+        "required_min_finished_bore": 1.4331152,
+        "signed_radial_gap_150_130_145": [
+          -0.0065576,
+          -0.1065576,
+          -0.0315576
+        ],
+        "geometry": [
+          "overlap",
+          "overlap",
+          "overlap"
+        ]
+      }
+    ],
+    "washer_projections": {
+      "J1": {
+        "centre_y": 17.08,
+        "washer_xy": [
+          85.0,
+          5.0
+        ],
+        "washer_od": 6.5,
+        "nominal_y_gap": 1.21,
+        "remaining_gap_for_opposing_shell_and_washer_shifts": [
+          {
+            "shell_y": 0.0,
+            "washer_y": 0.0,
+            "gap": 1.21
+          },
+          {
+            "shell_y": 0.4,
+            "washer_y": 0.2,
+            "gap": 0.61
+          },
+          {
+            "shell_y": 0.95,
+            "washer_y": 0.3,
+            "gap": -0.04
+          }
+        ]
+      },
+      "J2": {
+        "centre_y": 42.08,
+        "washer_xy": [
+          85.0,
+          55.0
+        ],
+        "washer_od": 6.5,
+        "nominal_y_gap": 2.05,
+        "remaining_gap_for_opposing_shell_and_washer_shifts": [
+          {
+            "shell_y": 0.0,
+            "washer_y": 0.0,
+            "gap": 2.05
+          },
+          {
+            "shell_y": 0.4,
+            "washer_y": 0.2,
+            "gap": 1.45
+          },
+          {
+            "shell_y": 0.95,
+            "washer_y": 0.3,
+            "gap": 0.8
+          }
+        ]
+      }
+    }
+  },
+  "mounting": {
+    "pcb_holes_x_y_d": [
+      [
+        5.0,
+        5.0,
+        3.6
+      ],
+      [
+        5.0,
+        55.0,
+        3.6
+      ],
+      [
+        85.0,
+        5.0,
+        3.6
+      ],
+      [
+        85.0,
+        55.0,
+        3.6
+      ]
+    ],
+    "measured_stl_post_xy": [
+      [
+        5.0,
+        5.0
+      ],
+      [
+        5.0,
+        55.0
+      ],
+      [
+        85.0,
+        5.0
+      ],
+      [
+        85.0,
+        55.0
+      ]
+    ],
+    "nominal_span": [
+      80.0,
+      50.0
+    ],
+    "screw_diameter_model": 3.0,
+    "rev_b_to_c_witness": {
+      "diameter_loss": 0.0,
+      "span_error_xy": [
+        0.18,
+        0.15
+      ],
+      "best_residual": 0.1171537,
+      "radial_margin": 0.1828463,
+      "geometry": "gap",
+      "rev_b_gap": -0.0171537,
+      "rev_b_geometry": "overlap"
+    },
+    "radial_margin": 0.3,
+    "max_span_vector_before_contact": 0.6,
+    "max_uniform_scale_error_percent": 0.6359987,
+    "rigid_rectangular_hypotheses": [
+      {
+        "diameter_loss": 0.0,
+        "span_error_xy": [
+          0.0,
+          0.0
+        ],
+        "best_residual": 0.0,
+        "radial_margin": 0.3,
+        "geometry": "gap",
+        "rev_b_gap": 0.1,
+        "rev_b_geometry": "gap"
+      },
+      {
+        "diameter_loss": 0.0,
+        "span_error_xy": [
+          0.12,
+          0.12
+        ],
+        "best_residual": 0.0848528,
+        "radial_margin": 0.2151472,
+        "geometry": "gap",
+        "rev_b_gap": 0.0151472,
+        "rev_b_geometry": "gap"
+      },
+      {
+        "diameter_loss": 0.0,
+        "span_error_xy": [
+          0.16,
+          0.12
+        ],
+        "best_residual": 0.1,
+        "radial_margin": 0.2,
+        "geometry": "gap",
+        "rev_b_gap": 0.0,
+        "rev_b_geometry": "contact"
+      },
+      {
+        "diameter_loss": 0.0,
+        "span_error_xy": [
+          0.18,
+          0.15
+        ],
+        "best_residual": 0.1171537,
+        "radial_margin": 0.1828463,
+        "geometry": "gap",
+        "rev_b_gap": -0.0171537,
+        "rev_b_geometry": "overlap"
+      },
+      {
+        "diameter_loss": 0.0,
+        "span_error_xy": [
+          -0.16,
+          -0.1
+        ],
+        "best_residual": 0.0943398,
+        "radial_margin": 0.2056602,
+        "geometry": "gap",
+        "rev_b_gap": 0.0056602,
+        "rev_b_geometry": "gap"
+      },
+      {
+        "diameter_loss": 0.0,
+        "span_error_xy": [
+          -0.2,
+          -0.125
+        ],
+        "best_residual": 0.1179248,
+        "radial_margin": 0.1820752,
+        "geometry": "gap",
+        "rev_b_gap": -0.0179248,
+        "rev_b_geometry": "overlap"
+      },
+      {
+        "diameter_loss": 0.0,
+        "span_error_xy": [
+          0.48,
+          0.36
+        ],
+        "best_residual": 0.3,
+        "radial_margin": 0.0,
+        "geometry": "contact",
+        "rev_b_gap": -0.2,
+        "rev_b_geometry": "overlap"
+      },
+      {
+        "diameter_loss": 0.0,
+        "span_error_xy": [
+          0.5,
+          0.4
+        ],
+        "best_residual": 0.3201562,
+        "radial_margin": -0.0201562,
+        "geometry": "overlap",
+        "rev_b_gap": -0.2201562,
+        "rev_b_geometry": "overlap"
+      },
+      {
+        "diameter_loss": 0.04,
+        "span_error_xy": [
+          0.0,
+          0.0
+        ],
+        "best_residual": 0.0,
+        "radial_margin": 0.28,
+        "geometry": "gap",
+        "rev_b_gap": 0.08,
+        "rev_b_geometry": "gap"
+      },
+      {
+        "diameter_loss": 0.04,
+        "span_error_xy": [
+          0.12,
+          0.12
+        ],
+        "best_residual": 0.0848528,
+        "radial_margin": 0.1951472,
+        "geometry": "gap",
+        "rev_b_gap": -0.0048528,
+        "rev_b_geometry": "overlap"
+      },
+      {
+        "diameter_loss": 0.04,
+        "span_error_xy": [
+          0.16,
+          0.12
+        ],
+        "best_residual": 0.1,
+        "radial_margin": 0.18,
+        "geometry": "gap",
+        "rev_b_gap": -0.02,
+        "rev_b_geometry": "overlap"
+      },
+      {
+        "diameter_loss": 0.04,
+        "span_error_xy": [
+          0.18,
+          0.15
+        ],
+        "best_residual": 0.1171537,
+        "radial_margin": 0.1628463,
+        "geometry": "gap",
+        "rev_b_gap": -0.0371537,
+        "rev_b_geometry": "overlap"
+      },
+      {
+        "diameter_loss": 0.04,
+        "span_error_xy": [
+          -0.16,
+          -0.1
+        ],
+        "best_residual": 0.0943398,
+        "radial_margin": 0.1856602,
+        "geometry": "gap",
+        "rev_b_gap": -0.0143398,
+        "rev_b_geometry": "overlap"
+      },
+      {
+        "diameter_loss": 0.04,
+        "span_error_xy": [
+          -0.2,
+          -0.125
+        ],
+        "best_residual": 0.1179248,
+        "radial_margin": 0.1620752,
+        "geometry": "gap",
+        "rev_b_gap": -0.0379248,
+        "rev_b_geometry": "overlap"
+      },
+      {
+        "diameter_loss": 0.04,
+        "span_error_xy": [
+          0.48,
+          0.36
+        ],
+        "best_residual": 0.3,
+        "radial_margin": -0.02,
+        "geometry": "overlap",
+        "rev_b_gap": -0.22,
+        "rev_b_geometry": "overlap"
+      },
+      {
+        "diameter_loss": 0.04,
+        "span_error_xy": [
+          0.5,
+          0.4
+        ],
+        "best_residual": 0.3201562,
+        "radial_margin": -0.0401562,
+        "geometry": "overlap",
+        "rev_b_gap": -0.2401562,
+        "rev_b_geometry": "overlap"
+      },
+      {
+        "diameter_loss": 0.1,
+        "span_error_xy": [
+          0.0,
+          0.0
+        ],
+        "best_residual": 0.0,
+        "radial_margin": 0.25,
+        "geometry": "gap",
+        "rev_b_gap": 0.05,
+        "rev_b_geometry": "gap"
+      },
+      {
+        "diameter_loss": 0.1,
+        "span_error_xy": [
+          0.12,
+          0.12
+        ],
+        "best_residual": 0.0848528,
+        "radial_margin": 0.1651472,
+        "geometry": "gap",
+        "rev_b_gap": -0.0348528,
+        "rev_b_geometry": "overlap"
+      },
+      {
+        "diameter_loss": 0.1,
+        "span_error_xy": [
+          0.16,
+          0.12
+        ],
+        "best_residual": 0.1,
+        "radial_margin": 0.15,
+        "geometry": "gap",
+        "rev_b_gap": -0.05,
+        "rev_b_geometry": "overlap"
+      },
+      {
+        "diameter_loss": 0.1,
+        "span_error_xy": [
+          0.18,
+          0.15
+        ],
+        "best_residual": 0.1171537,
+        "radial_margin": 0.1328463,
+        "geometry": "gap",
+        "rev_b_gap": -0.0671537,
+        "rev_b_geometry": "overlap"
+      },
+      {
+        "diameter_loss": 0.1,
+        "span_error_xy": [
+          -0.16,
+          -0.1
+        ],
+        "best_residual": 0.0943398,
+        "radial_margin": 0.1556602,
+        "geometry": "gap",
+        "rev_b_gap": -0.0443398,
+        "rev_b_geometry": "overlap"
+      },
+      {
+        "diameter_loss": 0.1,
+        "span_error_xy": [
+          -0.2,
+          -0.125
+        ],
+        "best_residual": 0.1179248,
+        "radial_margin": 0.1320752,
+        "geometry": "gap",
+        "rev_b_gap": -0.0679248,
+        "rev_b_geometry": "overlap"
+      },
+      {
+        "diameter_loss": 0.1,
+        "span_error_xy": [
+          0.48,
+          0.36
+        ],
+        "best_residual": 0.3,
+        "radial_margin": -0.05,
+        "geometry": "overlap",
+        "rev_b_gap": -0.25,
+        "rev_b_geometry": "overlap"
+      },
+      {
+        "diameter_loss": 0.1,
+        "span_error_xy": [
+          0.5,
+          0.4
+        ],
+        "best_residual": 0.3201562,
+        "radial_margin": -0.0701562,
+        "geometry": "overlap",
+        "rev_b_gap": -0.2701562,
+        "rev_b_geometry": "overlap"
+      }
+    ],
+    "single_corner_outward_diagonal_hypotheses": [
+      {
+        "local_displacement": 0.15,
+        "best_residual": 0.075,
+        "radial_margin": 0.225,
+        "geometry": "gap"
+      },
+      {
+        "local_displacement": 0.2,
+        "best_residual": 0.1,
+        "radial_margin": 0.2,
+        "geometry": "gap"
+      },
+      {
+        "local_displacement": 0.25,
+        "best_residual": 0.125,
+        "radial_margin": 0.175,
+        "geometry": "gap"
+      },
+      {
+        "local_displacement": 0.6,
+        "best_residual": 0.3,
+        "radial_margin": 0.0,
+        "geometry": "contact"
+      },
+      {
+        "local_displacement": 0.65,
+        "best_residual": 0.325,
+        "radial_margin": -0.025,
+        "geometry": "overlap"
+      }
+    ],
+    "common_offset": "A pure offset can be removed by translation if no other features constrain assembly."
+  },
+  "pptc": {
+    "pair_order": [
+      "F1 vs R3.2 pad edge",
+      "F1 vs C3",
+      "F2 vs Nano right edge"
+    ],
+    "f1_xy": [
+      64.89,
+      17.08
+    ],
+    "c3_xy": [
+      71.7,
+      15.81
+    ],
+    "f2_xy": [
+      50.54,
+      35.3
+    ],
+    "nano_reference_right_x": 45.0,
+    "silk_projection_gaps": [
+      0.62,
+      1.11,
+      1.44
+    ],
+    "candidate_max_width_projection_gaps": [
+      0.72,
+      1.22,
+      1.54
+    ],
+    "nominal_per_leg_pitch_mismatch": 0.01,
+    "max_round_leg_before_contact_at_nominal_pitch": 0.88,
+    "pitch_hypotheses": [
+      {
+        "bore_loss": 0,
+        "excess_offset": 0,
+        "contact_round_leg_diameter": 0.88
+      },
+      {
+        "bore_loss": 0.04,
+        "excess_offset": 0.02,
+        "contact_round_leg_diameter": 0.8
+      },
+      {
+        "bore_loss": 0.08,
+        "excess_offset": 0.05,
+        "contact_round_leg_diameter": 0.7
+      }
+    ],
+    "hypotheses": [
+      {
+        "signed_dx_f1_c3_f2_nano": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "projection_gaps": [
+          0.72,
+          1.22,
+          1.54
+        ],
+        "projection_geometry": [
+          "gap",
+          "gap",
+          "gap"
+        ],
+        "f2_height": 9.3,
+        "nano_underside": 10,
+        "f2_nano_z_gap": 0.7,
+        "f2_nano_box_intersection": false
+      },
+      {
+        "signed_dx_f1_c3_f2_nano": [
+          -0.75,
+          0,
+          0,
+          0
+        ],
+        "projection_gaps": [
+          -0.03,
+          1.97,
+          1.54
+        ],
+        "projection_geometry": [
+          "overlap",
+          "gap",
+          "gap"
+        ],
+        "f2_height": 9.3,
+        "nano_underside": 10,
+        "f2_nano_z_gap": 0.7,
+        "f2_nano_box_intersection": false
+      },
+      {
+        "signed_dx_f1_c3_f2_nano": [
+          0.7,
+          -0.6,
+          -0.7,
+          0.9
+        ],
+        "projection_gaps": [
+          1.42,
+          -0.08,
+          -0.06
+        ],
+        "projection_geometry": [
+          "gap",
+          "overlap",
+          "overlap"
+        ],
+        "f2_height": 9.3,
+        "nano_underside": 10,
+        "f2_nano_z_gap": 0.7,
+        "f2_nano_box_intersection": false
+      },
+      {
+        "signed_dx_f1_c3_f2_nano": [
+          0.7,
+          -0.6,
+          -0.7,
+          0.9
+        ],
+        "projection_gaps": [
+          1.42,
+          -0.08,
+          -0.06
+        ],
+        "projection_geometry": [
+          "gap",
+          "overlap",
+          "overlap"
+        ],
+        "f2_height": 10.2,
+        "nano_underside": 10,
+        "f2_nano_z_gap": -0.2,
+        "f2_nano_box_intersection": true
+      },
+      {
+        "signed_dx_f1_c3_f2_nano": [
+          0.6,
+          -0.6,
+          -0.6,
+          0.9
+        ],
+        "projection_gaps": [
+          1.32,
+          0.02,
+          0.04
+        ],
+        "projection_geometry": [
+          "gap",
+          "gap",
+          "gap"
+        ],
+        "f2_height": 10.2,
+        "nano_underside": 10,
+        "f2_nano_z_gap": -0.2,
+        "f2_nano_box_intersection": false
+      }
+    ]
+  }
+}

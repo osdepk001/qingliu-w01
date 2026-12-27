@@ -1,0 +1,149 @@
+{
+  "units": "mm",
+  "clearances": {
+    "pcb_to_wall_min": 3.6,
+    "pcb_to_lid_boss": 1.8,
+    "under_board": 8.0,
+    "above_board": 28.0,
+    "nominal_3p_envelope_to_window_y_min": 2.8,
+    "washer_to_nominal_3p_envelope_y_min": 1.21,
+    "saddle_width": 17.0,
+    "saddle_edge_radius": 2.4,
+    "outer_d2_wire_to_saddle_edge": 2.42,
+    "tie_slot_width": 4.4,
+    "tie_slot_rect_height": 3.0,
+    "tie_slot_roof_web": 2.0,
+    "usb_opening_width": 28.0,
+    "usb_opening_height": 27.0,
+    "tongue_side_gap": 0.9,
+    "lid_hole_to_screw_radial": 0.5,
+    "board_screw_engagement": 5.9,
+    "board_screw_to_floor": 2.1,
+    "lid_screw_engagement": 5.6,
+    "board_thread_after_bevel": 5.55,
+    "lid_thread_after_bevel": 5.25,
+    "led_to_window_radial": 2.0,
+    "cup_70_to_ring_radial": 2.0,
+    "tray_edge_to_ring": 3.1,
+    "aux_42mm_board_to_lid_boss": 2.4
+  },
+  "parts": {
+    "case": {
+      "size_mm": [
+        116.0,
+        88.0,
+        40.0
+      ],
+      "triangles": 9962,
+      "manifold": true,
+      "connected": true,
+      "positive_winding": true,
+      "through_holes": 2,
+      "possible_pairs_tested": 109258,
+      "intersections": 0,
+      "solid_cm3": 63.67
+    },
+    "lid": {
+      "size_mm": [
+        102.0,
+        88.0,
+        16.4
+      ],
+      "triangles": 3694,
+      "manifold": true,
+      "connected": true,
+      "positive_winding": true,
+      "through_holes": 7,
+      "possible_pairs_tested": 88528,
+      "intersections": 0,
+      "solid_cm3": 21.95
+    },
+    "cup_tray": {
+      "size_mm": [
+        170.0,
+        88.0,
+        12.4
+      ],
+      "triangles": 2808,
+      "manifold": true,
+      "connected": true,
+      "positive_winding": true,
+      "through_holes": 0,
+      "possible_pairs_tested": 50012,
+      "intersections": 0,
+      "solid_cm3": 47.04
+    },
+    "aux_case": {
+      "size_mm": [
+        68.0,
+        88.0,
+        26.0
+      ],
+      "triangles": 3776,
+      "manifold": true,
+      "connected": true,
+      "positive_winding": true,
+      "through_holes": 0,
+      "possible_pairs_tested": 63664,
+      "intersections": 0,
+      "solid_cm3": 32.19
+    },
+    "aux_lid": {
+      "size_mm": [
+        68.0,
+        88.0,
+        2.4
+      ],
+      "triangles": 2124,
+      "manifold": true,
+      "connected": true,
+      "positive_winding": true,
+      "through_holes": 4,
+      "possible_pairs_tested": 55446,
+      "intersections": 0,
+      "solid_cm3": 14.19
+    }
+  },
+  "board_fit": {
+    "source": "electronics/eda/PCB_W01.json",
+    "board_outline": true,
+    "post_axes": 4,
+    "led_centers": 3,
+    "terminal_pads": 6,
+    "terminal_finished_bore_mm": 1.5,
+    "terminal_annulus_mm": 0.75,
+    "nano_centerline": true,
+    "nano_pads_and_roles": 30,
+    "csv_pads_checked": 68,
+    "pptc_pads": 4,
+    "f1_to_r3_pad_mm": 0.62,
+    "f2_to_u1_mm": 1.44,
+    "pcb_body_pairs_checked": 171,
+    "closest_envelopes": [
+      "C3",
+      "F1"
+    ],
+    "min_silk_envelope_gap_mm": 1.11,
+    "min_washer_to_envelope_mm": 1.21,
+    "nearest_pad_axis_to_mount_axis_mm": 7.616,
+    "min_standoff_to_pad_mm": 2.316
+  },
+  "mesh_fit": {
+    "stl_rings_verified": 52,
+    "cable_windows_verified": 7,
+    "cap_tongues_verified": 3,
+    "pcb_screw_radial_nominal_mm": 0.3,
+    "external_tie_channels": 2,
+    "stl_lid_hole_clearance_radial_mm": 0.496,
+    "stl_cup_inner_flat_to_flat_mm": 73.978,
+    "max_cup_base_diameter_mm": 70,
+    "nominal_cup_centres_mm": 85.0,
+    "min_centre_spacing_for_65mm_cup_bases_mm": 76.0,
+    "led_tip_centre_cone_half_angles_deg": {
+      "10": 12.44,
+      "22": 28.18,
+      "23": 31.3,
+      "24": 35.11
+    }
+  }
+}

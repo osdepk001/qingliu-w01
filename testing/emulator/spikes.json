@@ -1,0 +1,190 @@
+{
+  "schedule": "Rev D 16 pairs @ 6250 us, two conversions per channel",
+  "mode": "AVR8js 0.21.2 / simulated ATmega328P / no physical hardware",
+  "sha256": "3d8c2d4cf061d66bf952bae0d892dc91d291590bf1de3c13460ac8b9ea46b36a",
+  "bytes": 3876,
+  "cpuHz": 16000000,
+  "cycles": 9952000,
+  "executedInstructions": 7261990,
+  "tailConversions": 16,
+  "adcConversions": 320,
+  "poisonedDiscardReads": 160,
+  "serial": {
+    "requested": 38400,
+    "ubrr": 51,
+    "doubleSpeed": true,
+    "modelBaud": 38461.538462,
+    "differencePercent": 0.160256,
+    "framing": "8N1",
+    "dashboardRoundTrip": true
+  },
+  "samples": [
+    {
+      "id": "one_low",
+      "startMs": 100.176625,
+      "source": "isolated ADC excursions",
+      "startBMs": 100.484938,
+      "ms": 100,
+      "seq": 0,
+      "a": 480,
+      "b": 512,
+      "flags": 1,
+      "min0": 0,
+      "max0": 512,
+      "min1": 512,
+      "max1": 512,
+      "jitterUs": 101.375,
+      "centerSkewMs": 0.212328,
+      "blueMs": 19.763313,
+      "scanMs": 94.19175,
+      "skewMs": 0.308312
+    },
+    {
+      "id": "one_high",
+      "startMs": 200.186187,
+      "source": "isolated ADC excursions",
+      "startBMs": 200.398438,
+      "ms": 200,
+      "seq": 1,
+      "a": 512,
+      "b": 544,
+      "flags": 8,
+      "min0": 512,
+      "max0": 512,
+      "min1": 512,
+      "max1": 1023,
+      "jitterUs": 8.9375,
+      "centerSkewMs": 0.212328,
+      "blueMs": 19.089125,
+      "scanMs": 94.189688,
+      "skewMs": 0.21225
+    },
+    {
+      "id": "opposite",
+      "startMs": 300.215062,
+      "source": "isolated ADC excursions",
+      "startBMs": 300.427313,
+      "ms": 300,
+      "seq": 2,
+      "a": 480,
+      "b": 544,
+      "flags": 9,
+      "min0": 5,
+      "max0": 512,
+      "min1": 512,
+      "max1": 1018,
+      "jitterUs": 9.375,
+      "centerSkewMs": 0.21259,
+      "blueMs": 20.434,
+      "scanMs": 94.191438,
+      "skewMs": 0.21225
+    },
+    {
+      "id": "all_bits",
+      "startMs": 400.173875,
+      "source": "isolated ADC excursions",
+      "startBMs": 400.386125,
+      "ms": 400,
+      "seq": 3,
+      "a": 512,
+      "b": 512,
+      "flags": 15,
+      "min0": 0,
+      "max0": 1023,
+      "min1": 5,
+      "max1": 1018,
+      "jitterUs": 10.375,
+      "centerSkewMs": 0.212422,
+      "blueMs": 18.777375,
+      "scanMs": 94.188812,
+      "skewMs": 0.21225
+    },
+    {
+      "id": "clear",
+      "startMs": 500.19325,
+      "source": "isolated ADC excursions",
+      "startBMs": 500.4055,
+      "ms": 500,
+      "seq": 4,
+      "a": 480,
+      "b": 544,
+      "flags": 0,
+      "min0": 6,
+      "max0": 512,
+      "min1": 512,
+      "max1": 1017,
+      "jitterUs": 9.0625,
+      "centerSkewMs": 0.212324,
+      "blueMs": 19.113563,
+      "scanMs": 94.187813,
+      "skewMs": 0.21225
+    }
+  ],
+  "edges": [
+    {
+      "pin": 4,
+      "level": 1,
+      "ms": 0.466875
+    },
+    {
+      "pin": 2,
+      "level": 1,
+      "ms": 194.363687
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 194.368375
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 214.131687
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 294.375875
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 313.465
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 394.4065
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 414.8405
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 494.362687
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 513.140062
+    },
+    {
+      "pin": 2,
+      "level": 0,
+      "ms": 594.376375
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 594.381062
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 613.494625
+    }
+  ]
+}

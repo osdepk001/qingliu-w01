@@ -1,0 +1,36 @@
+W01 D / time-aligned input transients / virtual stimulus only
+.options reltol=1e-8 vntol=1e-10 abstol=1e-13
+R4 adc_a in_a 4.7k
+R5 adc_a 0 22k
+R6 adc_b in_b 4.7k
+R7 adc_b 0 22k
+C1 adc_a 0 4.7u
+C2 adc_b 0 4.7u
+C3 va 0 100n
+C4 vb 0 100n
+RF1 v5 va 9.2
+RF2 v5 vb 9.2
+Vusb v5 0 5
+Vsrc src 0 PWL(0 2.3 1.2 2.3 1.20000001 0 1.7 0 1.70000001 2.3
++ 1.95 2.3 1.95000001 0 2.2 0 2.20000001 2.3)
+Vctrl ctrl 0 PWL(0 1 3.2 1 3.20000001 0 6.5 0 6.50000001 1
++ 7.2 1 7.20000001 0 11 0 11.00000001 1)
+Sopen src in_a ctrl 0 wire
+.model wire sw(ron=0.001 roff=1e13 vt=0.5 vh=0.01)
+Ileak 0 adc_a PWL(0 0 7.2 0 7.20000001 0.3u 11 0.3u 11.00000001 0)
+* B: remote low-impedance 0V output, 4.7k series + 100k to loaded VB
+Ib vb 0 3m
+Rbseries remote 0 4.7k
+Rbbias vb remote 100k
+VgateB gateb 0 PWL(0 1 3.2 1 3.20000001 0 6.5 0 6.50000001 1)
+Sb remote in_b gateb 0 wire
+IleakB 0 adc_b PWL(0 0 3.2 0 3.20000001 0.3u 6.5 0.3u 6.50000001 0)
+.control
+set numdgt=15
+set wr_singlescale
+set noaskquit
+tran 100u 12.2 0 100u
+wrdata trace.dat v(adc_a) v(adc_b)
+quit
+.endc
+.end

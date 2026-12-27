@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>清流 W01 Rev D · 双杯扩散观察台</title>
+<style>
+:root{color-scheme:light;--ink:#152f39;--muted:#56707b;--line:#dfe8ea;--a:#008579;--b:#555ecd;--warn:#98500c;--focus:#127dd7}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7f7;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}button,select,input{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;padding:0 15px;min-height:39px;white-space:nowrap;border:1px solid #d0dee1;background:white;border-radius:9px;font-weight:550;transition:background .14s,border-color .14s}
+button:hover:enabled{border-color:#8daeb4;background:#f7fafa}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button.primary{background:#006d65;border-color:#006d65;color:white}
+button.primary:hover:enabled{background:#005850;border-color:#005850}
+button.plain{border-color:transparent;background:none;min-height:32px;font-size:13px;padding:0 5px}
+button.plain:hover:enabled{background:#e7f0f0;border-color:transparent}
+svg{display:block;flex-shrink:0}
+.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.row,.toolbar,.title,.actions,.status,.metric,.legend,.tools,.filters,header,.flags,footer{display:flex;align-items:center;gap:10px}
+.wrap{max-width:1200px;width:92%;margin:auto}
+.top{background:white;border-bottom:1px solid var(--line)}
+header{height:65px;gap:12px}
+.brand{font-size:21px;font-weight:750;letter-spacing:.4px}
+.model{font-size:12px;letter-spacing:1px;line-height:1.4;color:#405f65;font-weight:650}
+.div{border-left:1px solid var(--line);height:19px;margin:0 5px}
+.local{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+main.wrap{padding:28px 0 20px}
+.toolbar{justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:16px}
+.title{gap:14px;flex-wrap:wrap}h1{font-size:27px;line-height:1.35;letter-spacing:-.6px}h2{font-size:17px;line-height:1.4}
+.subtitle{color:var(--muted);font-size:13px;margin-top:6px}
+.badge{display:inline-flex;align-items:center;gap:6px;color:#435e67;background:#e3ebee;padding:4px 10px;border-radius:16px;font-size:12px;font-weight:550}
+.badge:before,.dot{content:"";display:inline-block;background:currentColor;width:7px;height:7px;border-radius:50%}
+.badge.demo,.warning,.flag{background:#fff0d4;color:var(--warn)}
+.badge.live{background:#d7f3ec;color:#00685f}
+.actions{flex-wrap:wrap;gap:9px}
+.notice{border-radius:10px;padding:10px 14px;font-size:13px;background:#e4eded;color:#284b53;margin:0 0 14px;overflow-wrap:anywhere}
+.notice.warning{background:#fff0d4;color:var(--warn)}
+.notice.row{justify-content:space-between;flex-wrap:wrap;gap:6px 14px}
+.notice.row span{flex:1 1 230px}
+.notice button{font-size:13px;min-height:30px;padding:0 10px}
+.notice button+button{margin-left:4px}
+.archive{margin-bottom:8px}
+.archive:last-child{margin-bottom:14px}
+#quality{margin:0;padding:0 0 15px;font-size:13px;color:var(--warn)}
+.card{background:white;border-radius:18px;border:1px solid #dce6e7;box-shadow:0 3px 10px rgba(38,82,91,.025);padding:0 26px;margin-bottom:18px}
+.metrics{display:grid;grid-template-columns:1fr 1fr .86fr;border-bottom:1px solid var(--line);padding:25px 0}
+.metric{gap:18px;border-right:1px solid var(--line);padding:0 clamp(16px,3vw,44px)}
+.metric:first-child{padding-left:0}.metric:last-child{border:0;padding-right:0}
+.a{--color:var(--a);--soft:#e2f5ef}.b{--color:var(--b);--soft:#eceefe}
+.cup{width:66px;height:72px;color:var(--color)}
+.metric-label{font-size:14px;font-weight:550;color:#435e68;display:flex;align-items:center;gap:9px}
+.control .i{width:18px;height:18px;color:var(--muted)}
+.pin{line-height:1.55;background:var(--soft);color:var(--color);padding:0 6px;border-radius:5px;font-size:13px;font-weight:700}
+.count{display:flex;align-items:baseline;gap:15px;line-height:1.1;margin-top:7px;flex-wrap:wrap}
+.number,.count,td,.tooltip,.stats{font-variant-numeric:tabular-nums}
+strong.reading{font-weight:650;letter-spacing:-1.4px;font-size:clamp(30px,3.2vw,42px);color:var(--color,var(--ink))}
+.control .reading{font-size:clamp(25px,2.85vw,38px);letter-spacing:-.7px}
+.control .reading.long-time{font-size:clamp(20px,2.2vw,30px)}
+.count small{color:var(--muted);font-size:13px;white-space:nowrap}
+.count b{font-size:14px;color:var(--ink);font-weight:550}
+.reading.out{color:var(--warn)}
+.tools,.flags,.table-head,footer{justify-content:space-between;flex-wrap:wrap}
+.tools{padding:19px 0 10px}
+.legend{gap:15px;flex-wrap:wrap}
+.legend h2{margin-right:4px}
+.legend button{border:0;background:none;font-size:13px;min-height:28px;padding:0 4px;color:var(--muted);font-weight:500;gap:6px}
+.legend button:hover:enabled{background:var(--soft)}
+.swatch{width:18px;height:3px;background:var(--color);border-radius:4px}
+.b .swatch{background:repeating-linear-gradient(90deg,var(--color) 0 7px,transparent 7px 10px)}
+.legend button[aria-pressed=false]{text-decoration:line-through;opacity:.55}
+.segment{display:flex;background:#edf3f4;border-radius:9px;padding:3px;gap:2px}
+.segment button{background:none;border:0;min-height:28px;border-radius:7px;color:var(--muted);font-weight:500;padding:0 13px;font-size:13px}
+.segment button[aria-pressed=true]{color:#123d46;background:white;box-shadow:0 1px 4px #132f3c1a;font-weight:600}
+.plot{position:relative;height:clamp(255px,35vh,370px);cursor:crosshair;touch-action:pan-y}
+#chart{width:100%;height:100%;overflow:visible}
+#chart text{fill:#627c86;font-size:12px;font-variant-numeric:tabular-nums}
+.empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
+.tooltip{position:absolute;top:25px;width:158px;max-width:80%;border:1px solid #d3e1e4;padding:10px 13px;border-radius:11px;background:#fffffff7;box-shadow:0 3px 12px #15374912;font-size:13px;pointer-events:none}
+.tooltip div{display:flex;justify-content:space-between;gap:8px;color:var(--color);margin-top:4px}
+.flags{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding:15px 0;gap:8px}
+.flags .row{gap:22px;flex-wrap:wrap}
+.status{gap:6px}.status .i{color:var(--a)}
+.status.problem,.status.problem .i{color:var(--warn);font-weight:600}
+.table-head{padding:18px 0 14px}
+.filters{gap:8px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.filters label{display:flex;align-items:center;cursor:pointer;gap:7px;margin-right:10px}
+input[type=checkbox]{width:15px;height:15px;margin:0;accent-color:var(--a)}
+button.arrow{padding:0;width:29px;min-height:29px;border-radius:7px}
+#pages{min-width:65px;text-align:center}
+table{border-collapse:collapse;text-align:right;width:100%;font-size:14px}
+th{color:var(--muted);font-size:13px;font-weight:500;background:#f3f7f8}
+td,th{padding:11px 14px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;border-radius:8px 0 0 8px}
+td:last-child,th:last-child{text-align:left;padding-left:7%;border-radius:0 8px 8px 0;width:29%}
+tr+tr{border-top:1px solid #e8eeee}
+td:nth-child(3),th:nth-child(3){color:var(--a);font-weight:600}
+td:nth-child(4),th:nth-child(4){color:var(--b);font-weight:600}
+td:last-child{color:var(--muted);font-size:13px}
+.flag{padding:3px 7px;border-radius:5px;white-space:normal;display:inline-block}
+.table-card{padding-bottom:7px;overflow-x:auto}
+footer{color:var(--muted);font-size:13px}
+dialog{padding:24px 28px;border:1px solid var(--line);border-radius:16px;width:min(92%,550px);max-height:86vh;color:var(--ink)}
+dialog::backdrop{background:#15374955}
+dialog p{line-height:1.75;color:#405e67;margin:14px 0}
+dialog strong{color:var(--ink)}
+dialog h2{font-size:20px}
+code{font:13px/1.45 ui-monospace,monospace;color:#125451;background:#e5f4f2;padding:1px 4px;border-radius:4px}
+[hidden]{display:none!important}
+@media(max-width:1060px){
+  .wrap{width:94%}.metric{padding:0 20px;gap:12px}.cup{width:48px;height:54px}
+  .count{gap:8px}.count small{font-size:12px}.card{padding-inline:20px}
+}
+@media(max-width:900px){
+  .metrics{grid-template-columns:1fr 1fr auto}.count{align-items:flex-start;flex-direction:column;gap:6px}
+  .control{min-width:145px}.control .reading{font-size:28px}
+  .metric:last-child{padding-left:26px}.control .count{gap:8px}
+  .local{font-size:0;gap:0}.toolbar{gap:14px}.tools{gap:8px}.legend{gap:8px}
+}
+@media(max-width:660px){
+  .wrap{width:92%}header{height:57px;gap:7px}.brand{font-size:18px}.top .brand-icon{width:30px}
+  .top .desc,.top .div,.local .i{display:none}.top .model{font-size:11px}
+  main.wrap{padding:20px 0}.title{gap:10px}h1{font-size:23px}.subtitle{font-size:12px}
+  .toolbar{margin-bottom:15px}.actions{width:100%;gap:6px}.actions button{flex:1;font-size:13px;padding:0 6px;gap:5px}
+  .card{padding-inline:14px;border-radius:14px;margin-bottom:14px}
+  .metrics{grid-template-columns:1fr 1fr;padding:17px 0 12px;row-gap:13px}
+  .metric{padding:0;gap:4px}.metric:nth-child(2){border:0;padding-left:14px}
+  .metric-label{font-size:13px;gap:6px}.pin{font-size:12px}
+  .cup{display:none}.count{margin-top:5px;gap:4px}
+  .metric.control{grid-column:1/-1;border-top:1px solid var(--line);min-width:0;padding:11px 0 0}
+  .control>div{width:100%;display:flex;align-items:center;gap:10px}.control .i{width:15px}
+  .control .count{margin:0;flex:1;align-items:center;justify-content:space-between;flex-direction:row;gap:4px}
+  .control .reading,.control .reading.long-time,.control .count b{font-size:14px;letter-spacing:0}
+  .tools{padding:12px 0 6px}.tools h2{font-size:14px;margin:0}.legend{gap:3px}
+  .legend button{font-size:12px;gap:4px}.legend .long{display:none}.swatch{width:14px}
+  .segment button{font-size:12px;padding:0 8px;min-height:25px}.plot{height:240px}
+  #chart text{font-size:11px}.flags,.status{font-size:12px}.flags .row{gap:10px 14px}
+  .flags{padding:12px 0;gap:6px}.status .i{width:15px}
+  .table-head{padding:12px 0;gap:8px}.table-head h2{font-size:15px}.filters{gap:5px;font-size:12px}
+  .filters label{margin-right:4px}.filters #pages{min-width:auto}
+  th,td{font-size:12px;padding:9px 4px}td:last-child,th:last-child{padding-left:8px;width:25%;font-size:12px}
+  .table-card .long{display:none}footer{font-size:12px;gap:5px}.flag{padding:3px}
+}
+@media(max-width:370px){.actions button .i{display:none}.tools h2{font-size:12px}.legend{gap:1px}.segment button{padding:0 6px}.actions button{font-size:12px}.filters{gap:4px}.card{padding-inline:10px}}
+code{overflow-wrap:anywhere}
+.span-reading{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;font-variant-numeric:tabular-nums}
+.span-reading.out{color:#905205;font-weight:650}
+#latestFlag{padding:9px 13px;background:#fff0cd;color:#7c4605;display:flex;gap:8px;align-items:center;font-weight:570;border-radius:8px;font-size:13px;margin-top:12px}
+#wirePanel{display:flex;gap:6px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:11px 0;font-size:12px;color:var(--muted)}
+#wireHistory{display:flex;gap:7px 12px;align-items:center;flex-wrap:wrap}
+#wireHistory strong{color:var(--ink);font-weight:600}
+#wireHistory span{border-radius:6px;font-variant-numeric:tabular-nums;background:#eff5f6;padding:3px 7px}
+#wireHistory .on{color:#8c3100;background:#ffe6d6;font-weight:650}
+#wireWarning{flex-basis:100%;color:#8c3100;background:#ffefe2;border-radius:8px;padding:10px 12px;margin-top:3px;line-height:1.55;font-size:13px}
+#wireWarning strong{display:block;margin-bottom:2px}
+#wireHint{line-height:1.5}
+#latestFlag:before{content:"";width:10px;height:10px;flex:none;border-radius:50%;background:#f6b60d;border:1px solid #b87906}
+td small{display:block;font-size:12px;color:var(--muted);font-weight:450;margin-top:1px}
+td small.out{color:var(--warn);font-weight:600}
+.tooltip{width:190px}
+.tooltip small{display:block;color:var(--muted);font-size:12px;margin:2px 0 4px}
+.tooltip .flag{font-size:12px}
+#chart .trigger{stroke:#dc900c;stroke-width:5;stroke-linecap:round;fill:none}
+#crcStatus{color:var(--a);font-size:12px;line-height:1.45}
+#crcStatus.bad{color:var(--warn)}
+@media(max-width:660px){
+ .span-reading{font-size:11px;margin-top:5px}
+ #crcStatus{display:none}
+ td small{font-size:11px}
+ td:nth-child(2){white-space:normal;overflow-wrap:anywhere}
+ td:last-child,th:last-child{width:22%}
+ .table-card td .flag{white-space:normal}
+}
+@media(max-width:380px){
+ .model{letter-spacing:0}
+ .top .model{font-size:10px}
+ th,td{padding-inline:2px}
+ td small{font-size:10px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14M12 17v.1"/></symbol>
+  <symbol id="plug" viewBox="0 0 24 24"><path d="M8 3v5m8-5v5M4 8h16M6 8v4a6 6 0 0 0 12 0V8m-6 10v4"/></symbol>
+  <symbol id="import" viewBox="0 0 24 24"><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M12 3v12m-5-7 5-5 5 5"/></symbol>
+  <symbol id="export" viewBox="0 0 24 24"><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M12 3v12m-5-5 5 5 5-5"/></symbol>
+  <symbol id="timer" viewBox="0 0 24 24"><path d="M9 2h6m-3 3V2m6.4 5.4L20.5 5M12 9v5"/><circle cx="12" cy="13.5" r="8.5"/></symbol>
+  <symbol id="warn" viewBox="0 0 24 24"><path d="M10 4 2 18a2 2 0 0 0 2 3h16a2 2 0 0 0 2-3L14 4a2.2 2.2 0 0 0-4 0ZM12 9v5m0 3v.2"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 9A8 8 0 1 1 6 18M4 3v6h6"/></symbol>
+  <symbol id="cup" viewBox="0 0 72 78">
+    <g stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M9 28Q19 22 36 28T62 28V63Q62 70 55 70H17Q9 70 9 63Z" fill="currentColor" fill-opacity=".13" stroke="none"/>
+      <path d="M9 28Q19 22 36 28T62 28" stroke-opacity=".6"/>
+      <path d="M9 63V17L4 11H66L62 17V63Q62 70 55 70H16Q9 70 9 63Z"/>
+      <path d="M10 22h7m-7 10h4m-4 10h7m-7 10h4m-4 10h7"/>
+    </g>
+  </symbol>
+</defs>
+</svg>
+<div class="top">
+  <header class="wrap">
+    <svg class="brand-icon" width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+      <rect width="36" height="36" rx="11" fill="#006e66"/>
+      <g fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round">
+        <path d="M7 18C14 9 19 27 29 16M8 24C15 15 20 33 28 22"/>
+        <path d="M10 12C14 7 19 15 23 14" stroke="#9dead3"/>
+      </g><circle cx="27" cy="10" r="2" fill="#9dead3"/>
+    </svg>
+    <span class="brand">清流</span><span class="model">W01 · Rev D</span><span class="div"></span><span class="desc">水溶液扩散观察台</span>
+    <span class="local"><svg class="i"><use href="#timer"/></svg>仅在本地运行</span><span class="div"></span>
+    <button class="plain" id="openHelp"><svg class="i"><use href="#help"/></svg>使用说明</button>
+  </header>
+</div>
+<main class="wrap">
+  <div class="toolbar">
+    <div>
+      <div class="title"><h1>双杯扩散实验</h1><span class="badge demo" id="source">合成演示</span></div>
+      <p class="subtitle">仅供清水和食盐水教学实验。非医疗设备，禁止接入人体或血液。</p>
+    </div>
+    <div class="actions">
+      <input type="file" id="file" accept=".csv,.txt,text/csv,text/plain" hidden>
+      <button id="load"><svg class="i"><use href="#import"/></svg>导入 CSV</button>
+      <button id="save"><svg class="i"><use href="#export"/></svg>导出 CSV</button>
+      <button class="primary" id="connect"><svg class="i"><use href="#plug"/></svg><span id="connectText">连接串口</span></button>
+    </div>
+  </div>
+  <div id="notice" role="status" class="notice" hidden></div>
+  <div id="streamAlert" role="status" class="notice warning" hidden></div>
+  <div id="archives">
+    <div id="fragment" class="row notice archive warning" hidden>
+      <span id="fragmentText"></span>
+      <button id="saveFragment">导出接入片段</button>
+      <button id="checkFragment" hidden>已核对片段文件</button>
+    </div>
+    <div id="receipt" class="row notice archive" hidden>
+      <span id="receiptText"></span><button id="checkSave">已核对文件</button>
+    </div>
+  </div>
+  <section class="card" aria-label="采样概览">
+    <div class="metrics">
+      <div class="metric a">
+        <svg class="cup" viewBox="0 0 72 78" aria-hidden="true">
+          <use href="#cup"/>
+          <path d="M30 6H45L43 16Q57 58 41 58H34Q21 58 32 16Z" fill="#c3efe0" stroke="currentColor" stroke-dasharray="3 2" stroke-width="1.6"/>
+          <path d="M28 15H47" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <g fill="currentColor"><circle cx="37" cy="27" r="2"/><circle cx="41" cy="37" r="1.8"/><circle cx="34" cy="43" r="2"/><circle cx="39" cy="49" r="2"/><circle cx="22" cy="37" r="1.5"/><circle cx="54" cy="49" r="1.5"/><circle cx="27" cy="61" r="1.5"/></g>
+        </svg>
+        <div><div class="metric-label"><span class="pin">A0</span> 试验杯外液</div>
+          <div class="count"><strong class="reading" id="a0">—</strong><small>较起点 <b id="da0">—</b></small></div>
+          <p class="span-reading" id="span0">组内范围 —</p>
+        </div>
+      </div>
+      <div class="metric b">
+        <svg class="cup" viewBox="0 0 72 78" aria-hidden="true">
+          <use href="#cup"/>
+          <path d="M30 6H45L43 16Q57 58 41 58H34Q21 58 32 16Z" fill="#edf0ff" stroke="currentColor" stroke-dasharray="3 2" stroke-width="1.6"/>
+          <path d="M28 15H47" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <g fill="currentColor" opacity=".6"><circle cx="30" cy="41" r="1.8"/><circle cx="49" cy="49" r="1.5"/><circle cx="37" cy="59" r="1.5"/></g>
+        </svg>
+        <div><div class="metric-label"><span class="pin">A1</span> 空白对照杯</div>
+          <div class="count"><strong class="reading" id="a1">—</strong><small>较起点 <b id="da1">—</b></small></div>
+          <p class="span-reading" id="span1">组内范围 —</p>
+        </div>
+      </div>
+      <div class="metric control">
+        <div><div class="metric-label"><svg class="i"><use href="#timer"/></svg>观察时长</div>
+          <div class="count"><strong class="reading" id="duration">—</strong><small>共 <b id="total">0</b> 组</small></div>
+          <p class="span-reading" id="crcStatus"></p>
+        </div>
+      </div>
+    </div>
+    <div id="latestFlag" role="status" hidden></div>
+    <div id="wirePanel">
+      <div id="wireHistory"><strong>连续低值</strong> <span id="wireA"></span> <span id="wireB"></span></div>
+      <span id="wireHint">仅按远端偏置水样线解释 · 连续 3 组全低时提示</span>
+      <div id="wireWarning" role="status" hidden></div>
+    </div>
+    <div class="tools">
+      <div class="legend">
+        <h2>ADC 均值</h2>
+        <button class="a" id="showA" aria-pressed="true" title="切换 A0 曲线"><span class="swatch"></span>A0<span class="long">试验</span></button>
+        <button class="b" id="showB" aria-pressed="true" title="切换 A1 曲线"><span class="swatch"></span>A1<span class="long">对照</span></button>
+      </div>
+      <div class="segment">
+        <button id="all" aria-pressed="true">全程</button><button id="recent" aria-pressed="false">近 60 秒</button>
+      </div>
+    </div>
+    <div class="plot" id="plot" tabindex="0" aria-label="两路 ADC 计数随时间变化。横轴为相对时间。使用左右方向键逐点查看，按 Escape 隐藏读数。">
+      <svg id="chart" role="img" aria-label="原始计数趋势图"></svg>
+      <div class="empty" id="empty" hidden>等待采样</div>
+      <div class="tooltip" id="tip" hidden aria-live="polite"></div>
+    </div>
+    <div class="flags">
+      <div class="row">
+        <span class="status" id="near"><svg class="i"><use id="rangeIcon" href="#timer"/></svg><span id="range"></span></span>
+        <span id="lost" class="status"></span><span id="delay" class="status"></span><span id="skipped" class="status"></span>
+      </div>
+      <span>约 10 Hz · 组内任一读数 ≤ 5 或 ≥ 1018 时提示</span>
+    </div>
+    <p id="quality" hidden></p>
+  </section>
+  <section class="card table-card" aria-label="采样记录">
+    <div class="row table-head">
+      <h2>采样记录</h2>
+      <div class="filters">
+        <label><input type="checkbox" id="onlyFlags">仅看范围提示</label>
+        <button id="prev" class="arrow" aria-label="上一页"><svg class="i"><use href="#left"/></svg></button>
+        <span id="pages" class="number"></span>
+        <button id="next" class="arrow" aria-label="下一页"><svg class="i"><use href="#right"/></svg></button>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>相对时间</th><th>序号<span class="long"> / CRC</span></th><th>A0<span class="long"> 均值 / 范围</span></th><th>A1<span class="long"> 均值 / 范围</span></th><th>范围提示</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+  <footer>
+    <p>数据仅保留在当前页面，关闭前请自行导出。</p>
+    <div class="row">
+      <button class="plain" id="demo"><svg class="i"><use href="#reset"/></svg>载入合成演示</button>
+      <span class="div"></span><button class="plain" id="clear">清空数据</button>
+    </div>
+  </footer>
+</main>
+<dialog id="instructions" aria-labelledby="helpTitle">
+  <h2 id="helpTitle">使用说明</h2>
+  <p><strong>仅供教学。</strong>只使用清水、食盐水或电位器测试信号。电子盒、电脑和线缆接头置于干区。禁止连接人体、血液或治疗设备。</p>
+  <p><strong>读数。</strong>A0、A1 每 100 ms 启动一组，均值为 16 次有效 ADC 读数的四舍五入值，范围为最低至最高计数。上方显示最新均值与各自首组的差。曲线表示均值，浅色竖线表示同一连续段在该像素内的极值范围，橙点表示触及阈值的极值。点击图例可隐藏一路，图中纵轴会自动缩放。移到曲线上或按方向键查看样本。合成数据仅用于体验界面。</p>
+  <p><strong>串口。</strong>在支持 Web Serial 的桌面浏览器中关闭占用串口的其他程序，点击连接并选择本板端口。只读，38400 8N1。开端口可能触发板卡复位。结束时先断开，再导出数据。</p>
+  <p><strong>文件。</strong>使用 Rev D 十列 CSV，每行以 CRLF 结束，可带表头 <code>seq,ms,a0,a1,flags,min0,max0,min1,max1,crc16</code>。末列为前九列的 CRC 校验值，拒绝旧版五列数据。只载入同一次连续采样，最多 86,400 组，按 10 Hz 约 2.4 小时。导出保留有效行的原始字段，缺样处不补值。网页无法自动确认下载已完成，保存串口数据后请核对文件。</p>
+  <p><strong>来源。</strong>导入文件不会被认定为实测数据。连接初期如收到复位前的旧记录，可在“接入片段”中单独导出。这些记录不并入本轮。</p>
+  <p><strong>范围提示。</strong>任一有效样本 ≤5 或 ≥1018 都会提示，即使均值远离阈值。低、高可以同时触发。每组有效读数覆盖约 94 ms，仍可能漏掉短暂变化。输入滤波也会延缓响应。无提示不保证接线完整。两路传感器未经校准，不可把计数换算为浓度或任何医疗指标。</p>
+  <p><strong>连续低值。</strong>仅适用于 Rev D 远端偏置水样线。A0、A1 分别连续 3 组最大值 ≤5 时，提示疑似断线或对地短路。连续 3 组最小值 &gt;5 后解除。缺样、长间隔、静默或复位时中断判断。历史次数按触发段计。干测调零、未加偏置或掉电也可能触发，不能确认线缆状态。</p>
+  <p><strong>水样接线。</strong>每路在转接板信号输出处串 4.7 kΩ，串后节点经 100 kΩ 接本路正端，并连至主板 IN。板上 R5、R7 均为 22 kΩ。零输出标称约 32 计数，端点模型为 30–33。回板线开路可接近 0，偏置前断开却仍可能为 171–181。导入文件不含接收端静默信息，重新计算的历史可能不同。</p>
+  <form method="dialog"><button class="primary">知道了</button></form>
+</dialog>
+<script id="data-model">
+"use strict";
+const HEADER="seq,ms,a0,a1,flags,min0,max0,min1,max1,crc16", LIMIT=86400, MAX_BYTES=6*1024*1024;
+const flagsFor=(min0,max0,min1,max1)=>(min0<=5?1:0)|(max0>=1018?2:0)|(min1<=5?4:0)|(max1>=1018?8:0);
+const flagNames=f=>["A0 低","A0 高","A1 低","A1 高"].filter((_,i)=>f&(1<<i)).join(" · ");
+const GROUP_MS=100, LONG_MS=180, SILENCE_MS=450, STARTUP_MS=3500;
+const wire=()=>({active:false,count:0,low:0,recovery:0});
+const blank=()=>({lastError:"",samples:[],alerts:[],lost:0,delays:0,skipped:0,badFlags:0,badCRC:0,badStats:0,legacy:0,partial:0,overlong:0,silences:0,wires:[wire(),wire()],breakNext:false});
+function breakContinuity(data){
+  data.breakNext=true;
+  for(const state of data.wires){state.active=false;state.low=0;state.recovery=0}
+}
+function checkWires(data,row){
+  row.wireMask=0;row.wireStart=0;row.wireClear=0;
+  for(let i=0;i<2;i++){
+    const w=data.wires[i], bit=1<<i;
+    if(w.active){
+      w.recovery=row["min"+i]>5?w.recovery+1:0;
+      if(w.recovery>=3){w.active=false;w.recovery=0;row.wireClear|=bit}
+    }else{
+      w.low=row["max"+i]<=5?w.low+1:0;
+      if(w.low>=3){w.active=true;w.low=0;w.count++;row.wireStart|=bit}
+    }
+    if(w.active)row.wireMask|=bit;
+  }
+}
+// 接收原始串口字节。上限按字节计，残行最多保留 59 字节正文与一个 CR。
+// 先清空本行状态再调用接收器。复位或达到上限时，同包后续字节不属于本轮。
+function serialFramer(accept,reject){
+  const buf=new Uint8Array(60);
+  let used=0,discard=false;
+  return {
+    push(bytes){
+      for(let i=0;i<bytes.length;i++){
+        const byte=bytes[i];
+        if(byte===10){
+          const n=used;
+          used=0;
+          if(discard){discard=false;continue}
+          if(!n||buf[n-1]!==13){reject("FORMAT","行尾须为 CRLF");continue}
+          accept(String.fromCharCode(...buf.subarray(0,n-1)));
+        }else if(!discard){
+          if(used<buf.length)buf[used++]=byte;
+          else{used=0;discard=true;reject("OVERLONG","记录过长")}
+        }
+      }
+    },
+    finish(){
+      if(used)reject("PARTIAL","断开时最后一行未收完");
+      used=0;discard=false;
+    }
+  };
+}
+// CRC-16/IBM-3740 (CCITT-FALSE), non-reflected, init FFFF, xorout 0000.
+const crcTable=Uint16Array.from({length:256},(_,byte)=>{
+  let crc=byte<<8;
+  for(let i=0;i<8;i++)crc=((crc<<1)^((crc&0x8000)?0x1021:0))&0xffff;
+  return crc;
+});
+function crc16(ascii){
+  let crc=0xffff;
+  for(let i=0;i<ascii.length;i++){
+    const byte=ascii.charCodeAt(i);
+    if(byte>127)throw Error("仅允许 ASCII");
+    crc=((crc<<8)^crcTable[(crc>>>8)^byte])&0xffff;
+  }
+  return crc.toString(16).toUpperCase().padStart(4,"0");
+}
+function frame(fields){
+  const body=fields.join(",");
+  return body+","+crc16(body);
+}
+function fault(code,message){
+  const err=Error(message);err.code=code;throw err;
+}
+// 16 个样本中上下限必须都实际出现。可达总和为 15×低+高 至 15×高+低。
+function feasible(mean,low,high){
+  return low<=high && mean>=((15*low+high+8)>>4) && mean<=((15*high+low+8)>>4);
+}
+function parseRow(line){
+  if(line.length>59)fault("FORMAT","记录过长");
+  if(line.split(",").length===5)fault("LEGACY","旧版五列记录缺少极值和 CRC，无法作为 Rev D 数据读取");
+  if(!/^(?:(?:0|[1-9][0-9]{0,9}),){9}[0-9A-F]{4}$/.test(line))
+    fault("FORMAT","需要 9 个无前导零的十进制整数与 4 位大写十六进制 CRC");
+  const body=line.slice(0,-5), crc=line.slice(-4);
+  if(crc16(body)!==crc)fault("CRC","CRC 校验失败");
+  const [seq,ms,a0,a1,flags,min0,max0,min1,max1]=body.split(",").map(Number);
+  if(seq>4294967295 || ms>4294967295 || Math.max(a0,a1,min0,max0,min1,max1)>1023)
+    fault("FORMAT","序号、时间或计数超出范围");
+  if(!feasible(a0,min0,max0)||!feasible(a1,min1,max1))
+    fault("STATS","16 次采样的均值与极值不相容");
+  if(flags!==flagsFor(min0,max0,min1,max1))fault("FLAGS","范围标记与两路极值不符");
+  return {seq,ms,a0,a1,flags,min0,max0,min1,max1,crc16:crc};
+}
+function addRow(data,sample){
+  const s=data.samples, prev=s[s.length-1];
+  if(s.length>=LIMIT) throw Error("一次最多载入 86,400 组数据");
+  sample.t=0;
+  sample.gap=false;
+  sample.segment=0;
+  if(prev){
+    // 按无符号差识别自然回卷，明显倒序或复位时停止，避免拼接两次实验。
+    const dSeq=(sample.seq-prev.seq)>>>0, dt=(sample.ms-prev.ms)>>>0;
+    if(!dSeq || !dt || dSeq>=2147483648 || dt>=2147483648){
+      breakContinuity(data);throw Error("时间或序号不连续，请检查重复记录、倒序或板卡复位");
+    }
+    // 相邻采样组的板上毫秒计数差至少为 100，发送拥塞仍会推进采样序号。
+    if(dt<dSeq*GROUP_MS){breakContinuity(data);throw Error("序号跳变与时间间隔不符，无法确认记录连续性")}
+    sample.t=prev.t+dt;
+    data.lost+=dSeq-1;
+    if(dSeq===1 && dt>LONG_MS) data.delays++;
+    sample.gap=dSeq>1 || dt>LONG_MS || data.breakNext;
+    sample.segment=prev.segment+Number(sample.gap);
+  }
+  if(sample.gap)breakContinuity(data);
+  data.breakNext=false;
+  checkWires(data,sample);
+  s.push(sample);
+  if(sample.flags) data.alerts.push(sample);
+}
+function fromCSV(text){
+  if(text.length>MAX_BYTES)throw Error("文件过大");
+  if(text.startsWith("\ufeff"))text=text.slice(1);
+  if(text.startsWith("seq,ms,a0,a1,flags\r\n")||text.startsWith("seq,ms,a0,a1,flags\n"))
+    fault("LEGACY","旧版五列 CSV 缺少极值和 CRC，请使用 Rev D 原始文件。");
+  if(!text.endsWith("\r\n"))throw Error("缺少末行 CRLF，请检查文件是否完整。");
+  const data=blank();
+  let pos=0,i=0;
+  while(pos<text.length){
+    const end=text.indexOf("\r\n",pos);
+    const line=text.slice(pos,end);
+    pos=end+2;++i;
+    if(i===1&&line===HEADER)continue;
+    try{addRow(data,parseRow(line))}
+    catch(err){fault(err.code||"ORDER","第 "+i+" 行，"+err.message+"。")}
+  }
+  if(!data.samples.length)throw Error("文件中没有有效数据。");
+  return data;
+}
+function toCSV(data){
+  return [HEADER,...data.samples.map(r=>[r.seq,r.ms,r.a0,r.a1,r.flags,r.min0,r.max0,r.min1,r.max1,r.crc16].join(","))].join("\r\n")+"\r\n";
+}
+function demoData(){
+  const d=blank();
+  let seed=27;
+  const noise=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296-.5};
+  // 仅为观察界面提供可复现的合成样本，不表示扩散系数、传感器标定或实验结果。
+  for(let i=0;i<=6000;i++){
+    const t=i*GROUP_MS/1000;
+    const a0=Math.round(58+272*(1-Math.exp(-t/185))+Math.sin(t/23)*1.9+noise()*4);
+    const a1=Math.round(54+0.004*t+Math.sin(t/34)*.9+noise()*3);
+    const min0=a0-2,max0=a0+2,min1=a1-1,max1=a1+1;
+    addRow(d,parseRow(frame([i,(i+1)*GROUP_MS,a0,a1,flagsFor(min0,max0,min1,max1),min0,max0,min1,max1])));
+  }
+  return d;
+}
+function clock(ms,digits=0){
+  const t=Math.floor(ms/1000), pad=n=>String(n).padStart(2,"0");
+  return (t>=3600?pad(Math.floor(t/3600))+":":"")+pad(Math.floor(t/60)%60)+":"+pad(t%60)+(digits?"."+String(ms%1000).padStart(3,"0").slice(0,digits):"");
+}
+function firstAtOrAfter(samples,t){
+  let lo=0,hi=samples.length;
+  while(lo<hi){
+    const mid=(lo+hi)>>>1;
+    if(samples[mid].t<t)lo=mid+1;else hi=mid;
+  }
+  return lo;
+}
+// 每像素至多 4 点。另用样本段号阻止压缩后跨越缺口连线。
+function reducedIndices(samples,start,key,x){
+  const result=[];
+  for(let i=start;i<samples.length;){
+    const col=Math.floor(x(samples[i].t));
+    let j=i+1,min=i,max=i;
+    while(j<samples.length && Math.floor(x(samples[j].t))===col){
+      if(samples[j][key]<samples[min][key]) min=j;
+      if(samples[j][key]>samples[max][key]) max=j;
+      j++;
+    }
+    if(j-i<=4){for(let k=i;k<j;k++)result.push(k)}
+    else for(const k of [i,Math.min(min,max),Math.max(min,max),j-1]){
+      if(result[result.length-1]!==k)result.push(k);
+    }
+    i=j;
+  }
+  return result;
+}
+</script>
+<script id="app">
+"use strict";
+const $=id=>document.getElementById(id), set=(id,val)=>{$(id).textContent=val};
+const format=n=>n.toLocaleString("zh-CN");
+let data=blank(), kind="empty", busy=false, session=null, page=0;
+let saved=0,pending=0,fragment=null,renderFrame=0;
+let visible={a0:true,a1:true}, recent=false, geometry=null, focusIndex=null;
+function note(text="",warn=false){
+  $("notice").hidden=!text;
+  $("notice").classList.toggle("warning",warn);
+  set("notice",text);
+}
+function updateControls(){
+  const active=!!session;
+  for(const id of ["load","demo","clear"]) $(id).disabled=busy||active;
+  $("clear").disabled=busy||active||!(data.samples.length||fragment||data.skipped||data.silences);
+  $("save").disabled=busy||!data.samples.length;
+  $("connect").disabled=busy;
+  set("connectText",active?"断开串口":"连接串口");
+}
+const isSerial=()=>kind==="live"||kind==="ended";
+const needsSave=()=>isSerial()&&(saved<data.samples.length||(fragment&&!fragment.verified));
+function archiveStatus(){
+  $("fragment").hidden=!fragment;
+  if(fragment){
+    set("fragmentText","连接初期有 "+fragment.data.samples.length+" 组记录，已与本轮分开。"+(fragment.verified?"片段已核对。":fragment.pending?"请核对下载的片段文件。":"请单独核对接入片段的来源。"));
+    $("checkFragment").hidden=!fragment.pending;
+  }
+  $("receipt").hidden=!pending&&!saved;
+  $("checkSave").hidden=!pending;
+  if(pending){
+    set("receiptText","已请求导出前 "+format(pending)+" 组。请先打开文件核对内容，再确认保存。");
+  }else if(saved){
+    const remaining=data.samples.length-saved;
+    set("receiptText","已核对前 "+format(saved)+" 组。"+(remaining?"另有 "+format(remaining)+" 组新数据待导出。":""));
+  }
+}
+function replaceData(next,source){
+  data=next;
+  kind=source;page=0;saved=0;pending=0;fragment=null;
+  $("onlyFlags").checked=false;
+  visible={a0:true,a1:true};recent=false;
+  focusIndex=null;note();render();
+}
+function allowReplace(){
+  return !needsSave() || confirm("有尚未确认保存的串口记录。继续会清除本页数据，确定继续吗？");
+}
+function scheduleRender(){
+  if(!renderFrame)renderFrame=requestAnimationFrame(render);
+}
+function render(){
+  if(renderFrame){cancelAnimationFrame(renderFrame);renderFrame=0}
+  const s=data.samples, last=s[s.length-1];
+  const titles={demo:"合成演示",csv:"CSV · 来源待核",synthetic:"合成 CSV",live:session?.stale?"串口暂无更新":"串口采集中",ended:"串口已断开",empty:"等待数据"};
+  set("source",titles[kind]);
+  $("source").className="badge "+(["demo","synthetic"].includes(kind)||session?.stale?"demo":kind==="live"?"live":"");
+  for(const key of ["a0","a1"]){
+    const delta=last?last[key]-s[0][key]:0;
+    set(key,last?last[key]:"—");
+    const ch=key[1];
+    set("span"+ch,"组内范围 "+(last?last["min"+ch]+"–"+last["max"+ch]:"—"));
+    $("span"+ch).classList.toggle("out",!!last && !!(last.flags&(ch==="0"?3:12)));
+    $(key).classList.toggle("out",!!last && !!(last.flags & (key==="a0"?3:12)));
+    set("d"+key,last?(delta>0?"+":"")+delta:"—");
+  }
+  $("streamAlert").hidden=!data.lastError;
+  set("streamAlert",data.lastError?"已丢弃异常记录。"+data.lastError+"。"+(last?"下方保留上次有效采样。":"尚未收到有效采样。"):"");
+  $("latestFlag").hidden=!last||!last.flags;
+  set("latestFlag",last&&last.flags?"最新一组触及阈值　"+flagNames(last.flags):"");
+  const suspected=[];
+  data.wires.forEach((w,i)=>{
+    const id=i?"wireB":"wireA";
+    set(id,"A"+i+" · "+format(w.count)+" 次"+(w.active?" · 提示中":""));
+    $(id).classList.toggle("on",w.active);
+    if(w.active)suspected.push("A"+i+(w.recovery?"（解除观察 "+w.recovery+"/3）":""));
+  });
+  $("wireWarning").hidden=!suspected.length;
+  $("wireWarning").innerHTML=suspected.length?"<strong>"+suspected.join("、")+"　疑似断线或对地短路</strong>限远端偏置水样线。干测零位、未偏置或掉电也可能出现连续低值，不能确认线缆状态。":"";
+  $("crcStatus").classList.toggle("bad",!!data.lastError);
+  set("crcStatus",data.lastError?"末次记录未通过校验":last?"末组 CRC "+last.crc16+" · 校验通过":"等待有效数据");
+  set("duration",last?clock(last.t,1):"—");set("total",format(s.length));
+  $("duration").classList.toggle("long-time",!!last&&last.t>=3600000);
+  set("range","范围提示 "+format(data.alerts.length)+" 组");
+  $("near").classList.toggle("problem",data.alerts.length>0);
+  $("rangeIcon").setAttribute("href",data.alerts.length?"#warn":"#timer");
+  for(const [id,n,label] of [["lost",data.lost,"缺样 "+format(data.lost)+" 组"],["delay",data.delays,"长间隔 "+format(data.delays)+" 次"],["skipped",data.skipped,"丢弃 "+format(data.skipped)+" 行"]]){
+    $(id).classList.toggle("problem",n>0);
+    set(id,label);
+    $(id).hidden=id!=="lost"&&!n;
+  }
+  const issues=[];
+  if(data.lost)issues.push("缺样按序号推算，与错行可能重叠，无法据此判断丢失原因");
+  if(data.badCRC)issues.push("CRC 校验失败 "+format(data.badCRC)+" 行");
+  if(data.badStats)issues.push("均值与极值不符 "+format(data.badStats)+" 行");
+  if(data.legacy)issues.push("已拒绝旧版五列数据 "+format(data.legacy)+" 行，请使用 Rev D 固件");
+  if(data.badFlags)issues.push("标记与读数不符 "+format(data.badFlags)+" 行");
+  if(data.partial)issues.push("断开时未收完 "+format(data.partial)+" 行");
+  if(data.overlong)issues.push("记录过长 "+format(data.overlong)+" 行");
+  if(data.silences)issues.push("接收端静默 "+format(data.silences)+" 次，已中断连续低值判断");
+  const malformed=data.skipped-data.badFlags-data.badCRC-data.badStats-data.legacy-data.partial-data.overlong;
+  if(malformed)issues.push("格式或数值错误 "+format(malformed)+" 行");
+  $("quality").hidden=!issues.length;
+  set("quality",issues.join("。")+(issues.length?"。":""));
+  for(const [id,on] of [["all",!recent],["recent",recent],["showA",visible.a0],["showB",visible.a1]]){
+    $(id).setAttribute("aria-pressed",String(on));
+  }
+  updateControls();archiveStatus();renderTable();draw();
+}
+const PER_PAGE=6;
+function renderTable(){
+  const s=$("onlyFlags").checked?data.alerts:data.samples;
+  const pages=Math.ceil(s.length/PER_PAGE);
+  page=Math.max(0,Math.min(pages-1,page));
+  set("pages",(pages?page+1:0)+" / "+pages);
+  $("prev").disabled=page===0;$("next").disabled=page+1>=pages;
+  const start=Math.max(0,s.length-(page+1)*PER_PAGE), end=Math.max(0,s.length-page*PER_PAGE);
+  const body=$("rows");body.replaceChildren();
+  for(const r of s.slice(start,end).reverse()){
+    const tr=body.insertRow();
+    tr.insertCell().textContent=clock(r.t,3);
+    for(const [value,detail,mask] of [[r.seq,r.crc16,0],[r.a0,r.min0+"–"+r.max0,3],[r.a1,r.min1+"–"+r.max1,12]]){
+      const td=tr.insertCell(), small=document.createElement("small");
+      td.textContent=value;small.textContent=detail;
+      if(r.flags&mask)small.className="out";
+      td.append(small);
+    }
+    const td=tr.insertCell();
+    if(r.flags){
+      const span=document.createElement("span");span.className="flag";span.textContent=flagNames(r.flags);td.append(span);
+    }else td.textContent="—";
+    for(const [mask,label] of [[r.wireStart,"连续低值"],[r.wireClear,"低值解除"]]){
+      if(!mask)continue;
+      const note=document.createElement("small");note.className="out";
+      note.textContent=(mask===3?"A0、A1":mask===1?"A0":"A1")+" "+label;td.append(note);
+    }
+  }
+  if(!s.length){
+    const cell=body.insertRow().insertCell();cell.colSpan=5;cell.style.textAlign="center";
+    cell.textContent=$("onlyFlags").checked?"没有触及提示阈值的样本":"暂无采样记录";
+  }
+}
+function draw(){
+  const s=data.samples, svg=$("chart"), w=$("plot").clientWidth, h=$("plot").clientHeight;
+  if(!w||!h) return;
+  $("empty").hidden=!!s.length;
+  $("tip").hidden=true;
+  if(!s.length){geometry=null;svg.replaceChildren();return}
+  const end=s[s.length-1].t, start=recent?Math.max(0,end-60000):0;
+  const i0=firstAtOrAfter(s,start);
+  const keys=["a0","a1"].filter(k=>visible[k]);
+  const compact=w<540, long=end>=3600000;
+  let min=1023, max=0;
+  for(let i=i0;i<s.length;i++){
+    if(visible.a0){min=Math.min(min,s[i].min0);max=Math.max(max,s[i].max0)}
+    if(visible.a1){min=Math.min(min,s[i].min1);max=Math.max(max,s[i].max1)}
+  }
+  const target=Math.max(2,(max-min)/4);
+  const step=[2,5,10,20,25,40,50,75,100,150,200,250,300].find(n=>n>=target);
+  let low=Math.max(0,Math.floor((min-0.16*step)/step)*step);
+  let high=Math.ceil((max+.16*step)/step)*step;
+  if(high-low<3*step){low=Math.max(0,low-step);high=low+3*step}
+  // 如果范围靠近满量程，只在需要时增加 1023 刻度。
+  high=Math.min(1023,high);
+  const span=Math.max(GROUP_MS,end-start);
+  const detailed=span<7000, axis=t=>clock(t,detailed?1:0);
+  const left=long?42:compact?33:40,right=w-(long?35:detailed?30:23),top=17,bottom=h-37;
+  const x=t=>left+(t-start)/span*(right-left), y=n=>top+(high-n)/(high-low)*(bottom-top);
+  geometry={left,right,top,bottom,x,y,i0,start,span,keys};
+  const out=['<defs><linearGradient id="shading" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#029884" stop-opacity=".11"/><stop offset="1" stop-color="#029884" stop-opacity=".01"/></linearGradient></defs>'];
+  function grid(v){
+    out.push('<path d="M'+left+' '+y(v)+'H'+right+'" stroke="#dce7e9" stroke-dasharray="'+(v===low?"none":"3 4")+'"/><text text-anchor="end" x="'+(left-11)+'" y="'+(y(v)+4)+'">'+v+'</text>');
+  }
+  for(let n=low;n<high;n+=step) if(y(n)-top>=20) grid(n);
+  grid(high);
+  const ticks=Math.max(1,Math.min(10,Math.floor((right-left)/(long?82:compact?55:80))));
+  const interval=[.1,.2,.5,1,2,5,10,15,20,30,60,120,300,600,900,1800,3600,7200,10800,14400,21600,28800,43200,86400].find(t=>1000*t*ticks>=span);
+  const delta=(interval||Math.ceil(span/1000/ticks))*1000;
+  let lastTick=left-100;
+  for(let t=Math.ceil(start/delta)*delta;t<start+span;t+=delta){
+    if(right-x(t)<(long?70:detailed?60:46) || axis(t)===axis(start+span)) break;
+    out.push('<text text-anchor="middle" x="'+x(t)+'" y="'+(bottom+24)+'">'+axis(t)+'</text>');
+    lastTick=x(t);
+  }
+  if(right-lastTick>=40)out.push('<text text-anchor="middle" x="'+right+'" y="'+(bottom+24)+'">'+axis(start+span)+'</text>');
+  let triggers="";
+  for(const key of keys){
+    const color=key==="a0"?"#008579":"#555ecd", dashed=key==="a0"?"":' stroke-dasharray="7 4"';
+    // 仅合并同一段同一像素内的极值，避免把断点两侧的恒定信号画成波动。
+    let whiskers="";
+    const minKey="min"+key[1], maxKey="max"+key[1];
+    for(let i=i0;i<s.length;){
+      const u=Math.round(x(s[i].t));
+      let lo=s[i][minKey],hi=s[i][maxKey];
+      let j=i+1;
+      while(j<s.length&&s[j].segment===s[i].segment&&Math.round(x(s[j].t))===u){
+        lo=Math.min(lo,s[j][minKey]);hi=Math.max(hi,s[j][maxKey]);j++;
+      }
+      if(lo!==hi)whiskers+="M"+u+" "+y(lo).toFixed(1)+"V"+y(hi).toFixed(1);
+      if(lo<=5)triggers+="M"+u+" "+y(lo).toFixed(1)+"h.01";
+      if(hi>=1018)triggers+="M"+u+" "+y(hi).toFixed(1)+"h.01";
+      i=j;
+    }
+    if(whiskers)out.push('<path d="'+whiskers+'" fill="none" stroke="'+color+'" stroke-opacity=".27" stroke-width="1.4"/>');
+    const points=reducedIndices(s,i0,key,x);
+    let path="",fill="",isolated="",segment="",firstX=0,prevX=0,prevY=0,previousSegment=-1;
+    function finish(){
+      if(!segment)return;
+      if(prevX===firstX) isolated+="M"+prevX+" "+prevY+"h.01";
+      else{
+        path+=segment;
+        if(key==="a0")fill+=segment+"V"+bottom+"H"+firstX+"Z";
+      }
+    }
+    for(const i of points){
+      const u=x(s[i].t).toFixed(2),v=y(s[i][key]).toFixed(2);
+      if(s[i].segment!==previousSegment){finish();segment="M"+u+" "+v;firstX=u}
+      else segment+="L"+u+" "+v;
+      previousSegment=s[i].segment;
+      prevX=u;prevY=v;
+    }
+    finish();
+    if(fill)out.push('<path d="'+fill+'" fill="url(#shading)"/>');
+    if(path)out.push('<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"'+dashed+'/>');
+    if(isolated)out.push('<path d="'+isolated+'" fill="none" stroke="'+color+'" stroke-width="4" stroke-linecap="round"/>');
+    out.push('<circle cx="'+prevX+'" cy="'+prevY+'" r="4.6" fill="'+color+'" stroke="white" stroke-width="1.7"/>');
+  }
+  if(triggers)out.push('<path class="trigger" d="'+triggers+'"/>');
+  out.push('<g id="cursor"/>');
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  svg.innerHTML=out.join("");
+  if(focusIndex!==null) highlight(focusIndex);
+}
+function hideCursor(){
+  focusIndex=null;$("tip").hidden=true;
+  $("cursor")?.replaceChildren();
+}
+function highlight(index){
+  if(!geometry)return;
+  const {x,y,top,bottom,i0,right,keys}=geometry, s=data.samples;
+  focusIndex=Math.max(i0,Math.min(s.length-1,index));
+  const r=s[focusIndex], u=x(r.t);
+  $("cursor").innerHTML='<path d="M'+u+' '+top+'V'+bottom+'" stroke="#70919d" stroke-dasharray="3 3"/>'+
+    keys.map(k=>'<circle cx="'+u+'" cy="'+y(r[k])+'" r="5" fill="'+(k==="a0"?"#008579":"#555ecd")+'" stroke="white" stroke-width="2"/>').join("");
+  const tip=$("tip");tip.hidden=false;
+  tip.innerHTML='<b>'+clock(r.t,3)+'</b><div class="a">A0 试验 <b>'+r.a0+'</b></div><small>组内范围 '+r.min0+'–'+r.max0+'</small>'+
+    '<div class="b">A1 对照 <b>'+r.a1+'</b></div><small>组内范围 '+r.min1+'–'+r.max1+'</small>'+
+    (r.flags?'<span class="flag">'+flagNames(r.flags)+'</span>':"");
+  tip.style.left=Math.max(0,u+tip.offsetWidth+12<right?u+12:u-tip.offsetWidth-12)+"px";
+}
+function inspectPoint(e){
+  if(!geometry)return;
+  const {left,right,start,span,i0}=geometry;
+  const at=start+(e.clientX-$("plot").getBoundingClientRect().left-left)/(right-left)*span;
+  const s=data.samples;
+  let idx=Math.min(s.length-1,firstAtOrAfter(s,at));
+  if(idx>i0 && at-s[idx-1].t<s[idx].t-at)idx--;
+  if(idx!==focusIndex)highlight(idx);
+}
+$("plot").onpointermove=inspectPoint;
+$("plot").onpointerdown=inspectPoint;
+$("plot").onpointerleave=e=>{if(e.pointerType!=="touch")hideCursor()};
+$("plot").onblur=hideCursor;
+$("plot").onkeydown=e=>{
+  if(e.key==="Escape")hideCursor();
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+    e.preventDefault();
+    highlight(focusIndex===null?data.samples.length-1:focusIndex+(e.key==="ArrowLeft"?-1:1));
+  }
+};
+for(const [id,key,other] of [["showA","a0","a1"],["showB","a1","a0"]]){
+  $(id).onclick=()=>{
+    visible[key]=!visible[key];
+    if(!visible[key])visible[other]=true;
+    hideCursor();render();
+  };
+}
+for(const id of ["all","recent"]) $(id).onclick=()=>{recent=id==="recent";hideCursor();render()};
+$("onlyFlags").onchange=()=>{page=0;renderTable()};
+$("prev").onclick=()=>{page--;renderTable()};
+$("next").onclick=()=>{page++;renderTable()};
+$("openHelp").onclick=()=>$("instructions").showModal();
+$("clear").onclick=()=>{if(allowReplace())replaceData(blank(),"empty")};
+$("demo").onclick=()=>{if(allowReplace())replaceData(demoData(),"demo")};
+$("load").onclick=()=>$("file").click();
+$("file").onchange=async()=>{
+  const f=$("file").files[0];
+  $("file").value="";
+  if(!f||busy||session)return;
+  busy=true;updateControls();
+  try{
+    if(f.size>MAX_BYTES)throw Error("文件超过 6 MiB，请分段载入。");
+    // Blob.text() 会先吞掉一枚 BOM。原样解码后只由 fromCSV 接受一次文件头标记。
+    const next=fromCSV(new TextDecoder("utf-8",{ignoreBOM:true,fatal:true}).decode(await f.arrayBuffer()));
+    if(!allowReplace())return;
+    const synthetic=next.samples.length===6001 && toCSV(next)===toCSV(demoData());
+    replaceData(next,synthetic?"synthetic":"csv");
+    note("已载入 "+f.name+"。"+(synthetic?"全部样本与内置合成演示相同。":"本页无法核实文件的采集来源。"));
+  }catch(err){note("导入失败，已保留原数据。"+err.message,true)}
+  finally{busy=false;updateControls()}
+};
+function requestExport(records,tag){
+  const blob=new Blob([toCSV(records)],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a"), url=URL.createObjectURL(blob);
+  a.href=url;a.download="W01-"+tag+"-"+new Date().toISOString().replace(/[:.]/g,"-")+".csv";
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$("save").onclick=()=>{
+  if(busy||!data.samples.length)return;
+  const tag=kind==="demo"||kind==="synthetic"?"DEMO":kind==="csv"?"IMPORT":"SERIAL";
+  requestExport(data,tag);
+  if(isSerial()){
+    pending=data.samples.length;archiveStatus();
+  }else note("已请求导出 "+format(data.samples.length)+" 组，请确认文件已保存到本地。");
+};
+$("checkSave").onclick=()=>{
+  if(!pending)return;
+  saved=pending;pending=0;archiveStatus();
+};
+$("saveFragment").onclick=()=>{
+  requestExport(fragment.data,"STARTUP");
+  fragment.pending=true;archiveStatus();
+};
+$("checkFragment").onclick=()=>{
+  if(!fragment?.pending)return;
+  fragment.verified=true;fragment.pending=false;archiveStatus();
+};
+// 仅请求用户手动选择的串口。只读取输入流，不申请输出流。
+function isolateStartup(active){
+  if(active.hasHeader||fragment||data.samples.length>3||performance.now()-active.opened>STARTUP_MS)return false;
+  // 核对凭据只能覆盖导出瞬间的快照，部分导出不能据此确认整个接入片段。
+  fragment={data,verified:saved===data.samples.length,pending:pending===data.samples.length};
+  data=blank();saved=0;pending=0;page=0;focusIndex=null;
+  active.lastData=performance.now();active.stale=false;note();
+  render();
+  return true;
+}
+function acceptSerialLine(active,line){
+  if(line===HEADER){
+    if(data.samples.length&&!isolateStartup(active)){breakContinuity(data);throw Error("再次收到表头，板卡可能已复位。请另开一次实验。")}
+    active.hasHeader=true;
+    return;
+  }
+  let sample;
+  try{sample=parseRow(line)}catch(err){
+    data.lastError=err.message;
+    if(err.code==="FLAGS")data.badFlags++;
+    if(err.code==="STATS")data.badStats++;
+    if(err.code==="CRC")data.badCRC++;
+    if(err.code==="LEGACY")data.legacy++;
+    data.skipped++;return;
+  }
+  try{addRow(data,sample)}catch(err){
+    const prev=data.samples[data.samples.length-1];
+    // 只有序号明确退回零、时钟也明确倒退才推测重启。正常回卷已由 addRow 接收。
+    if(!prev||sample.seq!==0||prev.seq===0||sample.ms>=prev.ms||
+       ((sample.seq-prev.seq)>>>0)<2147483648||((sample.ms-prev.ms)>>>0)<2147483648||
+       !isolateStartup(active))throw err;
+    addRow(data,sample);
+  }
+  data.lastError="";
+  active.previous=null;
+  active.lastData=performance.now();
+  if(active.stale){note();active.stale=false}
+  if(data.samples.length>=LIMIT) throw Error("已达到 86,400 组上限，请导出后重新连接。");
+}
+async function readSerial(active){
+  const framer=serialFramer(line=>acceptSerialLine(active,line),(code,message)=>{
+    if(code==="OVERLONG")data.overlong++;
+    if(code==="PARTIAL")data.partial++;
+    data.skipped++;data.lastError=message;
+  });
+  let reason="";
+  active.lastData=active.opened=performance.now();
+  function checkSilence(){
+    const initial=!data.samples.length;
+    if(!active.stale && performance.now()-active.lastData>(initial?STARTUP_MS:SILENCE_MS)){
+      active.stale=true;
+      data.silences++;breakContinuity(data);
+      note((initial?"启动已超过 3.5 秒，尚未收到有效采样。":"超过 450 ms 没有收到有效采样。当前显示的是上次读数。")+"请检查端口与板卡。",true);
+      scheduleRender();
+    }
+  }
+  const watchdog=setInterval(checkSilence,100);
+  try{
+    while(!active.stopping){
+      const {value,done}=await active.reader.read();
+      if(done)break;
+      checkSilence();
+      const before=data, n=data.samples.length, skipped=data.skipped;
+      framer.push(value);
+      if(before!==data||n!==data.samples.length||skipped!==data.skipped)scheduleRender();
+    }
+    if(!active.stopping)reason="串口已停止提供数据。";
+  }catch(err){
+    if(!active.stopping){
+      const errors={BufferOverrunError:"串口接收缓冲区溢出",ParityError:"串口奇偶校验错误",FramingError:"串口帧错误",BreakError:"串口中断"};
+      reason="采集停止。"+(errors[err.name]?errors[err.name]+"，请核对已收记录并另开一轮。":err.message||err.name);
+    }
+  }finally{
+    clearInterval(watchdog);
+    checkSilence();
+    framer.finish();
+    if(reason)try{await active.reader.cancel()}catch{}
+    try{active.reader.releaseLock()}catch{}
+    try{await active.port.close()}catch{if(!reason)reason="端口已移除或未正常关闭。"}
+    kind="ended";session=null;busy=false;
+    if(active.previous){
+      const n=data.skipped;
+      ({data,kind,saved,pending,fragment}=active.previous);
+      reason=(reason||"串口已断开。")+"未获得有效采样，已恢复上次记录。"+(n?"本次共丢弃 "+n+" 行。":"");
+    }
+    render();
+    note(reason||"串口已断开。请在关闭页面前导出需要保留的记录。",!!reason);
+  }
+}
+$("connect").onclick=async()=>{
+  if(busy)return;
+  if(session){
+    busy=true;updateControls();
+    const active=session;active.stopping=true;
+    try{await active.reader.cancel()}catch{}
+    return;
+  }
+  if(!navigator.serial){
+    note("当前浏览器未提供 Web Serial。可导入本地 CSV，或用支持串口的桌面浏览器打开本文件。",true);
+    return;
+  }
+  if(!allowReplace())return;
+  busy=true;updateControls();
+  let opened=null;
+  try{
+    const port=await navigator.serial.requestPort();
+    await port.open({baudRate:38400,dataBits:8,parity:"none",stopBits:1,flowControl:"none"});
+    opened=port;
+    const reader=port.readable.getReader();
+    const previous=(isSerial()&&(data.samples.length||fragment))||kind==="csv"||kind==="synthetic"
+      ?{data,kind,saved,pending,fragment}:null;
+    session={port,reader,stopping:false,previous,hasHeader:false,stale:false};
+    busy=false;replaceData(blank(),"live");readSerial(session);
+  }catch(err){
+    if(opened)try{await opened.close()}catch{}
+    busy=false;session=null;updateControls();
+    if(err.name!=="NotFoundError")note("无法打开串口，请检查浏览器权限、USB 线及端口占用。"+err.message,true);
+  }
+};
+window.addEventListener("beforeunload",event=>{
+  if(needsSave()||session?.previous){event.preventDefault();event.returnValue=""}
+});
+new ResizeObserver(draw).observe($("plot"));
+replaceData(demoData(),"demo");
+</script>
+</body>
+</html>

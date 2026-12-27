@@ -1,0 +1,29 @@
+W01 Rev D / shared_supply
+* From the pad nets of the Rev D PCB. Only the two analog branches.
+* PPTC represented by fixed cold resistance. No thermal or trip model.
+.options reltol=1e-8 vntol=1e-10 abstol=1e-13
+R4 adc_a in_a 4.7k
+R5 adc_a 0 22k
+R6 adc_b in_b 4.7k
+R7 adc_b 0 22k
+C1 adc_a 0 4.7u
+C2 adc_b 0 4.7u
+C3 va 0 100n
+C4 vb 0 100n
+RF1 v5 va 9.2
+RF2 v5 vb 9.2
+Vsource bus 0 5
+Rshared bus v5 0.5
+Ia va 0 pulse(3m 6m 1m 1u 1u 5m 15m)
+Ib vb 0 3m
+Vsa in_a 0 1
+Vsb in_b 0 2.3
+.control
+set numdgt=15
+set wr_singlescale
+set noaskquit
+tran 2u 3m 0 2u
+wrdata values.dat v(va) v(vb) v(v5)
+quit
+.endc
+.end

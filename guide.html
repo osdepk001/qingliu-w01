@@ -1,0 +1,1899 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:"><title>清流 W01 · 工程手册</title><style>
+*{box-sizing:border-box}html{scroll-padding:24px}body{margin:auto;max-width:1250px;padding:24px 3vw;color:#14343f;background:#f6f9f9;font:16px/1.84 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;display:grid;grid-template-columns:190px minmax(0,1fr);gap:34px}
+a{color:#006e69;text-underline-offset:4px}nav{position:sticky;top:26px;align-self:start;display:grid;gap:12px}nav a{font-size:15px;text-decoration:none}nav a:first-child{font-weight:bold;font-size:19px;margin-bottom:12px}section{margin:0 auto 28px;padding:32px 4%;background:white;border:1px solid #dce7e7;border-radius:18px}h1{line-height:1.4;margin-top:0;font-size:27px}h2{font-size:21px;margin-top:34px}h3{font-size:17px}img{width:100%;height:auto}.table,pre{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%}th,td{border-bottom:1px solid #dce7e7;vertical-align:top;text-align:left;min-width:110px;padding:10px 9px;overflow-wrap:anywhere}th,code,pre{background:#eff5f4}pre{font-size:14px;padding:14px;border-radius:9px;line-height:1.55}li{margin-top:6px}ol,ul{padding-left:1.5em}
+input,select{min-width:0;max-width:100%;border:1px solid #a1bfb9;border-radius:6px;font:inherit;padding:4px 6px;color:#123841;background:#f5faf9}input:focus,select:focus{outline:2px solid #007973}#qa td:has(input){min-width:140px}#qa td:has(select){min-width:105px}#qa input{width:100%}a,code,h1,h2,h3,p{overflow-wrap:anywhere}pre code{overflow-wrap:normal}@media(max-width:840px){body{display:block;font-size:15px}nav{position:static;display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:22px}nav a:first-child{width:100%}h1{font-size:22px}section{padding-top:18px}}
+@media print{main:has(#qa:target) section:not(#qa){display:none}#qa:target{break-before:auto}body{display:block;padding:0;background:white;font-size:10pt}nav{display:none}section{border:none;break-before:page;padding:0}section:first-child{break-before:auto}.table{overflow:visible}table{font-size:9pt;table-layout:fixed}th,td,#qa td:has(input),#qa td:has(select){min-width:0;padding:4px}#qa table{table-layout:auto}#qa input,#qa select{font-size:8pt;min-width:0;padding:0}input{font-family:monospace}tr,pre,h1,h2,h3{break-inside:avoid}pre{white-space:pre-wrap}h1,h2,h3{break-after:avoid}}
+</style></head><body><nav><a href="index.html">← 清流 W01</a><a href="#eda">01　嘉立创工程</a><a href="#sourcing">02　选件依据</a><a href="#hardware">03　接线与干测</a><a href="#analog">04　电气核算</a><a href="#harness">05　偏置线边界</a><a href="#firmware">06　采集固件</a><a href="#display">07　观察与导出</a><a href="#case">08　打印与装配</a><a href="#qa">09　首件验收</a><a href="#water">10　双杯实验</a><a href="#study">11　成本研究</a></nav><main><section id="eda"><h1>嘉立创 EDA · W01 Rev D 设计记录</h1>
+<p><strong><a href="electronics/W01_LCEDA_Std.zip">下载标准版联合包</a></strong>，可在嘉立创 EDA 专业版全离线模式导入。源码包只含标准版工程与重建工具。只用于两路共地电压采集，禁止接入患者、血液、医疗管路或医疗设备。没有下单，没有打板。</p>
+<h2>版次和检查记录</h2>
+<p>顶视 USB 朝左，右侧两个端子从上到下都是 G、+、IN。双层 90 × 60 mm，设计厚度 1.6 mm，四角安装孔 Ø3.6 mm，电源和地线宽 0.64 mm，信号线 0.38 mm。走线回地，无整面地层。实物噪声、供电压降、插头配合与串扰待测。</p>
+<p>C1、C2 为 4.7 µF，C3、C4 为 100 nF。输入 RC 极点约 8.74 Hz，适用于此教学模型中的慢变化。两路端子供电分别经 F1、F2 引出，VA 到 J1.2、VB 到 J2.2，C3、C4 移至各支路的模块侧。两路仍共用 USB 上游和地。PPTC 有热延迟，不能防反接、信号过压或提供电气隔离。接线和测量前先读<a href="#analog">双路电气核算</a>。本版不应沿用旧板端子正极直接相通的假定。</p>
+<h3>Rev D 电路变更</h3>
+<ul>
+<li>主板两路 R5、R7 各从 100 kΩ 改为 22 kΩ。R4、R6 各 4.7 kΩ，C1、C2 各 4.7 µF。断开后的标称放电时间常数从 470 ms 降至 103.4 ms。改动降低了输入阻抗和直流增益，不能直接套用旧读数。</li>
+<li>水样线的 HS 与 HB 装在模块侧，A、B 各一套。它们属于线束，未列入主板 19 个位号。<strong>干测分压器不装偏置。</strong> 先核对<a href="#harness">远端电流、驱动和断点范围</a>。断开的是偏置结点到主板的信号线时才能按低值判读。模块输出侧、探头、电源或地线故障仍可能漏报。</li>
+<li>J1、J2 共 6 个成品孔改为 Ø1.50 mm，铜面仍为 Ø3 mm，名义铜环 0.75 mm。孔径比候选件推荐值大 0.20 mm。原倾斜反例按 Ø1.45 mm 假设低限计算，余量约 +0.07846 mm。<a href="testing/mech/README.md">装配复核</a>包含更大误差下的干涉反例，尚须试配、试焊和验证焊点支撑。</li>
+</ul>
+<p><img src="electronics/harness.svg" alt="模块端偏置接线"></p>
+<h3>专业版检查</h3>
+<p>D 版标准包在嘉立创 EDA 专业版 V4.1.140 全离线模式下另建为 W01_RevD。见<a href="electronics/review.json">检查结果与文件指纹</a>。按动作分组核对后，唯一的差异为 19 个元件的通道 ID。同步这些属性后保存 PCB，未导入附加设计规则，也未更新走线网络。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>视图</th>
+<th>本版编辑器结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PCB_W01</td>
+<td>检查 126 项，未发现问题</td>
+</tr>
+<tr>
+<td>Sheet_1</td>
+<td>致命错误、错误、警告、信息均为 0</td>
+</tr>
+</tbody></table></div>
+<p>规则检查未覆盖端子实物配合、模块驱动能力、焊点机械强度、真实噪声或临床适用性。</p>
+<h3>独立回读</h3>
+<ul>
+<li><p>分别检查联合包文件集合、层号和规则表，68 个脚位功能名、空脚与结点、80 段走线和 198 个顶层丝印图元。故障注入包含在多个导出文件中同时放回旧下拉与旧端子孔的两个反例。</p>
+</li>
+<li><p>对铜皮外缘和走线中心分别检查。按本版布线约定，支路在公共顶点或焊盘中心收尾，仅金属化通孔贯通两层。单靠外缘相碰、存在孤枝或重叠线段时检查失败。丝印按已审定笔画几何比对，不能替代可读性检查。此约定只针对当前直插设计，没有推定为其他板的通用规则。</p>
+</li>
+<li><p><a href="electronics/checks.json">检查记录</a>来自对标准版 ZIP 中原理图和 PCB 的回读。与独立预期表和引脚 CSV 核对了 19 个元件、68 个焊盘、14 个网络及 22 个明确未接脚。不同网络铜间距最小约 0.4341 mm，铜离板边最小 4.10 mm，丝印离焊盘最小约 0.485 mm，均为源文件名义值。</p>
+</li>
+<li><p><a href="electronics/test_faults.py">故障回归</a>在内存副本注入 42 种变更，含断路、短路、漏件、双文件同错值和换网。每项须按预期原因被拒绝，未修改的工程必须前后都能通过。独立脚本只覆盖本版使用的图元组合。</p>
+</li>
+<li><p><strong>丝印和可见图注使用固定图形或文字。</strong> 在编辑器修改位号、值或封装后，需同步更新图注和物料表。候选 J1/J2 推荐孔为 1.30 mm，本版板孔为 1.50 mm，实物样件试配前暂缓定型。见<a href="#sourcing">选件依据</a>。未经厂家 DFM、制板、焊接、电性能或安全试验，不能据此量产。</p>
+</li>
+</ul>
+<h2>设计入口与重建</h2>
+<ul>
+<li><a href="electronics/schematic.svg">原理图</a> · <a href="electronics/pcb.svg">双层走线图</a> · <a href="electronics/assembly.svg">顶面装配图</a> · <a href="electronics/pins.csv">逐脚坐标 CSV</a>。这些是本地解析器渲染的缩放预览，不用于按比例开孔。</li>
+<li><a href="#hardware">接线与装配</a>说明信号源、极性、端子限值和故障排查。自建直插封装没有绑定商城料号。BOM 请以<a href="docs/bom.csv">项目物料表</a>为准，核对实际器件图纸和焊脚尺寸。</li>
+<li>可编辑的参数与布线在 <a href="electronics/design.py">design.py</a>。从根目录依次运行以下命令可重建标准版源、验证并渲染预览。命令不会覆盖专业版工程。在专业版手改后，Python 源和预览不会随之自动改变。</li>
+</ul>
+<pre><code class="language-sh">python3 -B electronics/generate.py
+python3 -B electronics/verify.py
+python3 -B electronics/test_faults.py
+python3 -B electronics/preview.py
+</code></pre>
+<p>需要从标准版重新生成专业版时，先确认客户端标题栏显示“全离线”。使用文件菜单的“导入 → 嘉立创EDA(标准版)”选择 <a href="electronics/W01_LCEDA_Std.zip">W01_LCEDA_Std.zip</a>，保持两份 JSON 在同一压缩包内。选择导入文档、使用源文件样式、自动关联封装，关闭自动关联 3D 模型。另建本地工程，保留已核验版本。开 PCB 检查 DRC，若提示网表差异，点“导入更新”逐项核对。只有确认仅为元件通道 ID 时才应用该项。若有删改走线、改位号、增删器件或重配网络，请先与源文件逐脚复核。保存后分别再跑两处 DRC。</p>
+<p>公开格式依据见<a href="https://prodocs.lceda.cn/cn/import-export/import-easyeda/">嘉立创联合导入说明</a>、<a href="https://docs.easyeda.com/en/DocumentFormat/2-EasyEDA-Schematic-File-Format/">原理图格式</a>和 <a href="https://docs.easyeda.com/en/DocumentFormat/3-EasyEDA-PCB-File-Format/">PCB 格式</a>。运行脚本不访问这些站点。</p>
+</section><section id="sourcing"><h1>清流 W01 Rev D · 选件与备料依据</h1>
+<p>打开<a href="docs/parts.html">交互备料页</a>可从图上点击元件，或搜索位号、参考型号和立创编号。原始<a href="docs/bom.csv">物料表</a>含 46 项物料、15 列，覆盖主板、工具、干测、水实验和选配件。<a href="docs/placement.csv">手装表</a>按 19 个位号逐行列出脚群中心、1 脚及方向，坐标原点为 PCB 元件面左上，单位毫米，向右和向下为正。手装表不可用于自动贴片。下列厂家与商城链接需主动联网查阅。</p>
+<p><strong>当前为备选清单。尚未锁定供应商、询价、采购或验证批次。</strong> 立创编号用于查找候选物料，不能替代完整制造商型号。未查到可靠对应项的编号留空。嘉立创中的自建封装没有绑定库料，不能直接按商城一键配料。确认可采购状态、最小包装、含税价、运费及替代审批后，再将实际单价填入<a href="docs/cost.html">预算页</a>。课程用采集台架禁止接入人体、血液或医疗设备。</p>
+<h2>板上用量和参考型号</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>位号</th>
+<th>每台用量与型号</th>
+<th>选型依据及来料要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>U1</td>
+<td>1 块 <a href="https://store.arduino.cc/products/arduino-nano">Arduino A000005</a>，<a href="https://www.lcsc.com/product-detail/C19189484.html">C19189484</a></td>
+<td>经典版，5 V，16 MHz，ATmega328P。<a href="https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf">引脚顺序</a>和 USB 方向都要核对。预算按兼容板估价 22 元，原装板另询</td>
+</tr>
+<tr>
+<td>U1 插座</td>
+<td>2 条 <a href="https://www.samtec.com/products/ssw-115-01-f-s">Samtec SSW-115-01-F-S</a>，<a href="https://www.lcsc.com/product-detail/C6236582.html">C6236582</a></td>
+<td>1×15，2.54 mm。U1 的两排孔先装排母，模块要带公针。按实际尾脚对角和成品孔公差试插，核对 USB 高度</td>
+</tr>
+<tr>
+<td>R1、R2、R3</td>
+<td>3 只 YAGEO <a href="https://www.lcsc.com/product-detail/C1364484.html">MFR-25FBF52-1K</a></td>
+<td>1 kΩ。干测另需同款 2 只，一起备料共 5 只</td>
+</tr>
+<tr>
+<td>R4、R6</td>
+<td>2 只 YAGEO <a href="https://www.lcsc.com/product-detail/C1371435.html">MFR-25FBF52-4K7</a></td>
+<td>4.7 kΩ。与下拉电阻一起影响读数，焊前分袋测阻。水样线 HS 另用同款 2 只</td>
+</tr>
+<tr>
+<td>R5、R7</td>
+<td>2 只 22 kΩ，厂商与料号待定</td>
+<td>1/4 W、±1% 轴向卧装，折脚间距 10.16 mm，卧装本体不大于 7 × 2.7 mm，核对 Ø0.90 mm 成品孔。勿把水样线 HB 的 100 kΩ 装到这里</td>
+</tr>
+<tr>
+<td>C1、C2</td>
+<td>2 只 <a href="https://product.tdk.com/en/search/capacitor/ceramic/lead-mlcc/info?part_no=FG14X7R1E475KRT00">TDK FG14X7R1E475KRT00</a>，立创编号未核实</td>
+<td>信号滤波。4.7 µF、X7R、25 V、±10%，标称脚距 2.50 mm，板上 2.54 mm。按宽 4.5、厚 3.0、高 5.5 mm 上限试配，检查脚形、偏移和实际偏压下的有效容量</td>
+</tr>
+<tr>
+<td>C3、C4</td>
+<td>2 只 <a href="https://search.kemet.com/download/specsheet/C320C104K5R5TA">KEMET C320C104K5R5TA</a>，<a href="https://www.lcsc.com/product-detail/C600221.html">C600221</a></td>
+<td>电源去耦。100 nF、X7R、±10%，耐压至少 16 V，参考件 50 V。2.54 mm 脚距。最大厚度 3.18 mm，C3 与 F1 紧邻，须校对本体偏移</td>
+</tr>
+<tr>
+<td>F1、F2</td>
+<td>2 只 <a href="https://www.bourns.com/docs/product-datasheets/mf-r.pdf">Bourns MF-R005-2</a>，<a href="https://www.lcsc.com/product-detail/Resettable-Fuses_BOURNS-MF-R005-2_C913267.html">C913267</a></td>
+<td>标称 5.1 mm 脚距，板上 5.08 mm。最大宽 8.0 mm、厚 3.1 mm。样件检查焊脚成形、相邻焊点、热影响和压降</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>1 只 <a href="https://www.kingbrightusa.com/images/catalog/SPEC/WP7113LGD.pdf">Kingbright WP7113LGD</a></td>
+<td>绿色漫射。<a href="https://www.lcsc.com/product-image/C6751669.html">C6751669</a> 只有图片索引作为检索线索，未确认该编号详情，下单前需二次核对</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>1 只 <a href="https://www.kingbrightusa.com/images/catalog/SPEC/WP7113LVBC-D.pdf">Kingbright WP7113LVBC/D</a>，<a href="https://www.lcsc.com/product-detail/C6350219.html">C6350219</a></td>
+<td>透明蓝光。先在盒盖下观察亮度和眩光</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>1 只 <a href="https://www.kingbrightusa.com/images/catalog/SPEC/WP7113LYD.pdf">Kingbright WP7113LYD</a>，<a href="https://www.lcsc.com/product-detail/C7117619.html">C7117619</a></td>
+<td>黄光漫射，对应图纸 AMBER。三灯都用 Ø5 mm，右脚阳极</td>
+</tr>
+<tr>
+<td>J1、J2</td>
+<td>2 只 <a href="https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkdsn-15-3-508-1729131">Phoenix Contact 1729131</a>，<a href="https://www.lcsc.com/product-detail/C91154.html">C91154</a></td>
+<td><strong>待试配。</strong> 3 位、脚距 5.08 mm，宽 15.24 mm、深 8.15 mm。候选推荐 Ø1.30 mm，Rev D 的镀后成品孔改为 Ø1.50 mm。偏离推荐值，须确认孔差、试插与试焊</td>
+</tr>
+</tbody></table></div>
+<p>19 个位号合计包含 1 个 U1 模块、7 个电阻、4 个电容、3 只 LED、2 只 PPTC、2 个三位端子。两条排母共用 U1 孔位，不另计位号。安装孔不计入 68 个电气焊盘。</p>
+<h2>先解决三处实物问题</h2>
+<ol>
+<li><strong>端子和导线。</strong> 参考件插针标称截面 0.5 × 1.0 mm，名义对角约 1.12 mm。在 Ø1.50 mm 成品孔内居中时角点余量约 0.191 mm，Ø3 mm 铜盘名义环宽 0.75 mm。Ø1.45 mm 只是<a href="testing/mech/README.md">几何计算</a>的成品孔低限假设，组合误差仍可能卡阻。用最小成品孔与最大插针尺寸复核，再试插全部三脚。检查焊锡填充、线束受力、右侧进线、螺钉方向和线径。若不满足，调整设计或更换端子并重跑检查。不要强压引脚或手工扩大金属化孔。</li>
+<li><strong>灯窗和光强。</strong> 三种 LED 的手册在 2 mA 下给出约 1.90、2.65、1.85 V 的典型正向压降。用 5 V 理想高电平和 1 kΩ 粗估电流分别为 3.10、2.35、3.15 mA。实际压降随电流变化，GPIO 输出也有压降。蓝灯比另两只亮，完整组结束时蓝灯亮约 20 ms，正常约每秒 10 次，避免近距离直视。先低装并用盖板试视角和眩光。高装选件为 6 段独立绝缘支撑套管，需结合灯身和短脚长度裁切，不能靠裸脚支撑。</li>
+<li><strong>供电与装配。</strong> 先用<a href="mechanical/template.svg">实寸纸模</a>检查孔位，四个 Ø3.60 mm 非金属化安装孔与 M3 螺钉的单边名义余量为 0.30 mm。实板四颗螺钉应能同时自由穿入。确认排母、USB 插头、F1 与 R3、C3、F2 与 Nano 尾部的间隙。PPTC 有热动作延迟，两路共地，不能提供电气隔离。详见<a href="#analog">计算和假设</a>及<a href="mechanical/fit.html">试装测算</a>。</li>
+</ol>
+<h2>板外附件与预算</h2>
+<ul>
+<li>干测用两个带绝缘旋钮的 B10k 线性电位器、两组三芯引线、另备两只 1 kΩ 电阻、绝缘测试板与 4 根跳线。只在干区使用，按<a href="#hardware">接线顺序</a>分开测试。</li>
+<li>水实验用两套 <a href="https://wiki.dfrobot.com/sen0244">DFRobot SEN0244</a>，每套配自己的转接板、探头及三芯转接线。若附赠线已适配，避免重复购买。模块本体和所有接头留在干区。先确认模块的模拟输出能双向驱动<a href="#harness">远端偏置负载</a>，再按<a href="#water">水实验指南</a>备齐独立杯、膜袋、夹具和接水盘。</li>
+<li><a href="electronics/harness.svg">水样线</a>每路在模块侧另装 HS 4.7 kΩ 和 HB 100 kΩ 各一只，均为 1/4 W、±1%，另备独立绝缘支撑和线缆固定。两路合计两只 HS、两只 HB。HS 同 R4、R6，整套共 4 只 4.7 kΩ。HB 候选为 YAGEO <a href="https://www.lcsc.com/product-detail/C1364475.html">MFR-25FBF52-100K</a>。这三项合计 1.20 元，已计入水实验预算。干测不接偏置线。</li>
+<li><a href="#case">五件打印件与紧固件</a>全部计入完整预算。主盒含两座过线台，合盖后 116 × 88 × 42.4 mm，另计线束和外露紧固件空间。主盒用 8 颗 M3 × 8 mm、4 片尼龙垫片，选用辅助盒再加 4 颗同款螺钉。自备项目以零元列出，实际缺少的工具需另计。</li>
+<li>两路各用一条尼龙扎带，宽 2.5 mm、厚 ≤1.2 mm、长约 100 mm。两座过线台各宽 17 mm，沿出线方向有 R2.4 mm 圆角，核对 4.4 × 3.0 mm 穿带通道，扣头留在通道外。预算只计一次装配，换线需另备。</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th align="right">每台假设预算</th>
+<th>口径</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主机</td>
+<td align="right">62.94 元</td>
+<td>含两只 PPTC、两条扎带及 0.30 元高装套管，低装可省套管</td>
+</tr>
+<tr>
+<td>主机加干测</td>
+<td align="right">68.04 元</td>
+<td>在主机上加 5.10 元</td>
+</tr>
+<tr>
+<td>主机加双杯</td>
+<td align="right">252.60 元</td>
+<td>在主机上加 189.66 元，不含辅助盒与干测附件</td>
+</tr>
+<tr>
+<td>双杯含辅助盒</td>
+<td align="right">260.16 元</td>
+<td>在双杯配置上加 7.56 元，不含干测附件</td>
+</tr>
+<tr>
+<td>全部配齐</td>
+<td align="right">265.26 元</td>
+<td>主机只计一次，含干测、水实验和辅助盒</td>
+</tr>
+</tbody></table></div>
+<p>预算仅供比较教学配置，不含运费、起订差额、损耗、人工和未拥有的工具。外部型号未经实物验证。所有结果都应在<a href="#qa">首件记录</a>中按本台样件重做。</p>
+</section><section id="hardware"><h1>清流 W01 Rev D · 接线、装配与干测</h1>
+<p><strong>顶视元件面，三盏灯在上，USB 向左，端子朝右。</strong> 右上 J1 接试验杯，右下 J2 接空白杯。两个端子从上到下都是 G、+、IN。每路正极各串一只自恢复保险丝，F1 后为 VA，F2 后为 VB。</p>
+<p>仅供电位器干测及清水、食盐水教学。禁止接入人体、动物、血液、体液、医疗管路或临床设备。主板不具备电气隔离或防水能力。<strong>接线、换线或拆装前拔下 USB。严禁带电短路测试，严禁短接两路正极。</strong> 本文读数均为计算示例，尚未进行实板测试。可用<a href="#qa">逐步验收记录</a>填写测量结果。</p>
+<h2>1　实物和封装核对</h2>
+<p>先对照<a href="docs/bom.csv">物料表</a>、<a href="electronics/schematic.svg">原理图</a>、<a href="electronics/assembly.svg">顶视装配图</a>和<a href="electronics/pins.csv">逐脚坐标</a>确认板号为 Rev D，板上有 F1、F2。两种电容要分开放置，焊前核对容量。普通预览图不按实寸出图。试排器件请用<a href="mechanical/template.svg">实寸纸模</a>，按 100% 打印并核实横纵标尺。坐标原点为板左上角，X 向右，Y 向下。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>规格与数量</th>
+<th>装配前检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PCB</td>
+<td>1 块，双层，90 × 60 × 1.6 mm</td>
+<td>4 个 Ø3.60 mm 非金属化安装孔，中心为 (5,5)、(85,5)、(5,55)、(85,55) mm</td>
+</tr>
+<tr>
+<td>U1</td>
+<td>经典 Nano，ATmega328P，5 V、16 MHz，配两条 1×15 排母</td>
+<td>脚距 2.54 mm，排距 15.24 mm，孔 Ø1.05 mm。核对排母尾脚对角尺寸、USB 插头和板尾至 F2 间隙</td>
+</tr>
+<tr>
+<td>R1–R3</td>
+<td>1 kΩ，3 只，LED 限流</td>
+<td>R1–R7 均按 ±1%、1/4 W 轴向卧装设计，孔距 10.16 mm，孔 Ø0.90 mm</td>
+</tr>
+<tr>
+<td>R4、R6 和 R5、R7</td>
+<td>4.7 kΩ 串联、22 kΩ 下拉，各 2 只</td>
+<td>用阻值挡分组确认，避免两种电阻对调</td>
+</tr>
+<tr>
+<td>C1、C2</td>
+<td>ADC 输入滤波，2 只 4.7 µF、25 V、X7R、±10%，无极性直插</td>
+<td><a href="https://product.tdk.com/en/search/capacitor/ceramic/lead-mlcc/info?part_no=FG14X7R1E475KRT00">TDK FG14X7R1E475KRT00</a> 标称脚距 2.50 mm。孔距 2.54 mm，孔 Ø0.90 mm。核对成形、外形和偏压下的有效容量</td>
+</tr>
+<tr>
+<td>C3、C4</td>
+<td>电源去耦，2 只 100 nF、≥16 V、X7R、±10%，无极性直插</td>
+<td>脚距 2.54 mm，孔 Ø0.90 mm。分别接在 VA、VB 与地之间。参考件 50 V</td>
+</tr>
+<tr>
+<td>F1、F2</td>
+<td>Bourns MF-R005-2，2 只，径向 PPTC</td>
+<td>标称脚距 5.1 mm，孔距 5.08 mm，孔 Ø0.90 mm。逐只检查引脚成形及本体偏心，直立安装，不压相邻焊点</td>
+</tr>
+<tr>
+<td>D1、D2、D3</td>
+<td>Ø5 mm 低电流直插 LED，绿、蓝、琥珀各 1 只</td>
+<td>脚距 2.54 mm，孔 Ø1.00 mm。右侧 1 脚接阳极，左侧 2 脚接阴极</td>
+</tr>
+<tr>
+<td>J1、J2</td>
+<td>3 位螺钉端子，2 只，脚距 5.08 mm</td>
+<td>向右侧进线，从上方拧紧。设计占位 9.6 × 15.24 mm，镀后成品孔 Ø1.50 mm</td>
+</tr>
+</tbody></table></div>
+<p><strong>端子待试配。</strong> 候选 <a href="https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkdsn-15-3-508-1729131">Phoenix Contact 1729131</a> 推荐孔径 Ø1.30 mm，<strong>本版改用 Ø1.50 mm，偏离推荐值</strong>。Ø3 mm 铜盘单侧名义环宽为 0.75 mm。0.5 × 1.0 mm 矩形尾脚居中时，角点到孔壁名义余量约 0.191 mm。Ø1.45 mm 为<a href="testing/mech/README.md">倾斜测试</a>采用的低限假设，需向板厂核实。核对成品孔公差、实际尾脚截面和塑壳方向，先试插全部三脚，确认能自然就位。试焊后查焊锡填充、线束受力和上盖间隙。孔配合或焊点支撑不合适时，调整封装或换料，再重新检查板图和外壳。</p>
+<h3>Nano 和指示灯方向</h3>
+<p>原理图把 USB 画在上方，实板安装时朝左。按 <a href="https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf">Arduino Nano 引脚图</a>核对左上 D12、左下 D13、右上 TX、右下 VIN。插入前确认排针没有错开一位。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>位置与元件位号</th>
+<th>Nano GPIO 与焊盘</th>
+<th>高电平点亮时的含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>左 D1 绿，串 R1</td>
+<td>D4，U1.7</td>
+<td>已初始化。绿灯常亮不能证明程序仍在运行</td>
+</tr>
+<tr>
+<td>中 D2 蓝，串 R2</td>
+<td>D3，U1.6</td>
+<td>完成一组采样后亮约 20 ms，正常约 10 Hz。避开近距离直视，亮灯不代表电脑已收到数据</td>
+</tr>
+<tr>
+<td>右 D3 黄，串 R3</td>
+<td>D2，U1.5</td>
+<td>任一路任一有效读数 ≤5 或 ≥1018，或因采样计时、ADC 返回值异常丢组。下一完整组重新判断</td>
+</tr>
+</tbody></table></div>
+<p>阳极对准灯位的 <code>+</code>。常见 LED 短脚和平边对应阴极，装前按实物资料或万用表二极管挡确认。低装可从盖顶直视。若选高装，从 <strong>PCB 元件面量到灯顶 22–24 mm</strong>，与盖内面名义间隙为 6–4 mm。每根脚单独套绝缘管，共 6 段。先检查短脚余量和稳定性，再试盖、焊接。灯脚不够长或支撑不稳时改低装。</p>
+<h2>2　端子和电气边界</h2>
+<p>仅从 Nano USB 供电。禁止从 VIN、5V、端子 <code>+</code> 或外部模块反灌。不要将两个模块的输出并接。插头的插合面与出线面看起来左右相反，按针号核对，勿凭线色判断。可打印<a href="mechanical/labels.svg">接线卡</a>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>顶视顺序</th>
+<th>板上丝印</th>
+<th>J1 试验通道</th>
+<th>J2 空白通道</th>
+<th>SEN0244 转接板三线口</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>上 1</td>
+<td>G</td>
+<td>GND</td>
+<td>GND</td>
+<td>1，负端</td>
+</tr>
+<tr>
+<td>中 2</td>
+<td>+</td>
+<td>VA，F1 后的供电输出</td>
+<td>VB，F2 后的供电输出</td>
+<td>2，正端</td>
+</tr>
+<tr>
+<td>下 3</td>
+<td>IN</td>
+<td>IN_A → R4 → A0，U1.19</td>
+<td>IN_B → R6 → A1，U1.20</td>
+<td>3，模拟输出经 HS 到偏置结点，再由信号线回 IN</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>U1.27 为 V5，分别接 F1、F2 输入。U1.4 和 U1.29 接公共地。两支路共享上游电源，PPTC 不能隔离两路。不得绕过 PPTC，也不得在电流挡下将表笔跨接电源两端。</li>
+<li><a href="https://www.bourns.com/docs/product-datasheets/mf-r.pdf">MF-R005-2</a> 在 23 °C 下保持电流 50 mA、动作电流 100 mA。它有热延迟，不能精确限流或防止反接。手册的 5.0 s 最长动作时间对应规定的 0.5 A 测试条件。不要在此板复现故障测试。</li>
+<li>每路可接一套 <a href="https://wiki.dfrobot.com/sen0244">DFRobot SEN0244</a> 和匹配探头。转接板约 42 × 32 mm，供电 3.3–5.5 V，单套耗流 3–6 mA，模拟输出 0–2.3 V。探头只接配套转接板，勿直接接 IN、电源或地。</li>
+<li>IN 相对 GND 必须处在 0 V 与实际 AVcc、5 V 两者中较低者之间。不接受负压或主板掉电后继续驱动的信号。以低源阻、AVcc 为 5.00 V 为例，直接驱动 IN 到 2.30 V 时理想计数约 388，水样线另有分压和上拉。计算采用 <code>1024 × ADC 节点电压 / AVcc</code>，输出限于 0–1023。分压、供电和滤波误差见<a href="#analog">双路电气核算</a>。</li>
+</ul>
+<h3>区分干测线和水样线</h3>
+<ul>
+<li><strong>干测</strong>使用无偏置引线。电位器滑端或被动分压中点直接接 IN，不接模块、HS 或 HB。</li>
+<li><strong>双杯实验</strong>须在每个模块端各做一组独立偏置接头。按<a href="electronics/harness.svg">水样线图</a>核对，先确认转接板输出适配，再接入主机。下图的 X 表示偏置结点，无需增加主板焊盘。</li>
+</ul>
+<pre><code class="language-text">1 GND ─────────────────────────────── G
+2 V+  ───────────────┬─────────────── + (VA / VB)
+                     │
+                 HB 100 kΩ
+                     │
+3 SIG ── HS 4.7 kΩ ──┴ X ──────────── IN
+</code></pre>
+<p>HS 和 HB 都在转接板旁，位于干区。每路用绝缘支撑片固定，接头分别绝缘并留出线缆松弛段。先将线束两端都从模块和主板断开，用电阻挡量模块侧 SIG 引脚到回板 IN 线端约 4.7 kΩ，V+ 到 IN 约 100 kΩ，SIG 到 V+ 约 104.7 kΩ。正线与地线各自端到端应导通，彼此不应短接。插入模块后不能沿用上述电阻值。不要把 HB 装到主机侧，也不要跨接 VA 和 VB。</p>
+<p><a href="#harness">负载计算</a>要求 SIG 在不同电平下既能吸收又能提供电流。模型稳态吸收约 36–41 µA 或输出约 47–54 µA，瞬态分别可达约 205 µA 和 232 µA。模块整机耗流不能证明输出适配。未确认输出驱动、连接器针号和绝缘前，保留无模块干测配置。不要通过带电插拔验证。</p>
+<h2>3　装配与断电检查</h2>
+<ol>
+<li><strong>先空装。</strong> 在无液体的工作台上，用<a href="mechanical/fit.html">机械试装测算</a>复核焊尾、排母、端子、保险丝、USB 插头、灯窗和盖舌。主板上方名义净高 28 mm，板下 8 mm。核实四颗螺钉都可自由穿入，不用螺钉强拉主板就位。</li>
+<li><strong>先焊低件，再装高件。</strong> 装好电阻和电容，用定位件保持两条排母平行。端子开口向右。检查 F1 靠近 R3、C3 的位置和 F2 靠近 Nano 板尾的位置。最后定灯高，修剪焊尾，清掉锡屑和散丝，检查焊盘间有无连锡。焊接时 Nano 和 USB 均应拔下。</li>
+<li><strong>拔掉 USB，取下 Nano，拆掉所有外接线。</strong> 等电容放电后再测电阻。先记录表笔短接时的引线电阻，低阻测量时扣除该值。按下表检查，待读数稳定后记录。若电源对地持续近零、供电支路开路或接线与图纸不一致，停止上电并返查。</li>
+<li><strong>安装控制板。</strong> 在干区给单独的 Nano 写入<a href="#firmware">本地固件</a>，断电后核对方向再将模块插入排母。主板和面盖分用 4 颗 M3 × 8 mm 盘头螺钉，共 8 颗。板上螺钉头下各垫一片厚 0.5 mm、外径不超过 6.5 mm 的绝缘垫片。按<a href="#case">机械装配说明</a>先试攻 M3 × 0.5 盲孔。不得用过长螺钉顶穿盒底。</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>断电测点，Nano 与外接线均已取下</th>
+<th>预期</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>J1.1、J2.1 到 U1.4、U1.29</td>
+<td>共同接地，扣除表笔电阻后接近 0 Ω</td>
+</tr>
+<tr>
+<td>U1.27、J1.2、J2.2 分别对地</td>
+<td>电容暂态后无持续低阻短路</td>
+</tr>
+<tr>
+<td>U1.27 到 J1.2，U1.27 到 J2.2</td>
+<td>分别经过 F1、F2。初始阻值示例每路约 7.3–11.1 Ω</td>
+</tr>
+<tr>
+<td>J1.2 到 J2.2</td>
+<td>依次经过 F1、F2。初始阻值示例约 14.6–22.2 Ω，应接近前两项实测之和。蜂鸣不代表零欧短路</td>
+</tr>
+<tr>
+<td>J1.3 到 U1.19，J2.3 到 U1.20</td>
+<td>各约 4.7 kΩ</td>
+</tr>
+<tr>
+<td>U1.19、U1.20 各自对地</td>
+<td>各约 22 kΩ</td>
+</tr>
+<tr>
+<td>J1.3、J2.3 各自对地</td>
+<td>各约 26.7 kΩ</td>
+</tr>
+</tbody></table></div>
+<p>PPTC 的温度、焊接及动作历史会影响实测电阻。手册中的 22 Ω 为规定条件下的单只 R1max，不能作运行电阻上限。若读数异常，记录环境和恢复时间，结合实物资料排查，勿凭蜂鸣挡或单一数值判定合格。</p>
+<h2>4　无液体自检</h2>
+<p><strong>每次更换测试配置，都先拔下 USB。</strong> 做电压测量时，断电预接绝缘测试夹，核对万用表插孔和直流电压挡，再上电读数。换测点前断电。严禁在带电电路上测电阻或用短路检查 PPTC。</p>
+<p>先空载上电，检查绿灯常亮、蓝灯约每秒闪 10 次，单次约 20 ms。黄灯通常在首个完整低值组后亮起。在支持 Web Serial 的桌面浏览器打开<a href="dashboard/index.html">本地观察页</a>，点“连接串口”并选择实际端口，确认来源为“串口采集中”，同时核对实际板卡。一次只开一个串口程序。打开端口可能触发复位。空载下 VA、VB 应接近 V5。可在断电时从 F1.1 或 F2.1 引出 V5 测试线，用公共地作参考。</p>
+<p><strong>先等稳态。</strong> C1、C2 由 22 kΩ 下拉放电时，标称时间常数约 103.4 ms。满幅余差降至半个最低有效位的理想时间约 0.788 s。每次上电、改接或调节后，建议先留 5 s，再确认后续几组新数据已稳定。若仍在变化，继续等并记录。实际时间受元件、漏电、信号源和采样时刻影响。黄灯不能判定断线、短路或过压。</p>
+<h3>对照灯光与接收记录</h3>
+<p>本版仅用 <strong>38400 8N1</strong>，启动时输出一次表头 <code>seq,ms,a0,a1,flags,min0,max0,min1,max1,crc16</code>。每行以 CRLF 结束。前九列为无前导零的十进制整数。第十列是前九列原始 ASCII 的 CRC-16/IBM-3740，含列间逗号，不含末逗号和换行，写为四位大写十六进制。观察页会拒绝旧格式、校验失败和统计矛盾的记录。</p>
+<ul>
+<li><strong>目标每秒 10 组。</strong> 相邻组起点至少相隔 100 ms，每组转换覆盖约 94 ms。初始化后首组约在 100 ms 开始，首行数据约在 194 ms 准备发送。板上 <code>ms</code> 记组起点，不是接收时间。每组 16 对，目标起点相隔 6,250 µs。每对依次读 A0 两次、A1 两次，各弃第一次，共 64 次转换。<code>a0</code>、<code>a1</code> 为各自 16 个有效读数四舍五入后的均值，<code>min0,max0,min1,max1</code> 为同批极值。</li>
+<li><strong>均值居中也会亮黄灯。</strong> <code>min0 ≤ 5</code>、<code>max0 ≥ 1018</code>、<code>min1 ≤ 5</code>、<code>max1 ≥ 1018</code> 分别对应 1、2、4、8。将满足条件的数值相加得 <code>flags</code>，同一路低、高两项可同时出现。若低阻端子输入等于 AVcc，连续模型约 843.75，静态模拟 ADC 取 843。不要提高电压尝试点亮黄灯。</li>
+<li><strong>灯和串口可不同步。</strong> 各对若比计划起点迟超过 500 µs、四次转换完成晚于计划起点 1,500 µs，或整组耗时达到 100 ms、保留读数越界，固件丢弃整组。该组亮黄灯，不闪蓝灯，若上组蓝灯还亮则熄灭，也无数据行。若完整采完但发送缓冲余量不足 61 字节，灯仍按采样结果更新，整行跳过。两类丢组都占用 <code>seq</code>，仅凭序号无法确定原因。</li>
+</ul>
+<h3>同源与通道辨认</h3>
+<p>移除所有传感器和电位器。用两只额外的 1 kΩ、1% 电阻在绝缘测试板上串接于 J1.2 和 J1.1 之间。<strong>仅 J1.2 给分压器供电，J2.2 留空。</strong> 两个 IN 只接同一个被动分压中点。</p>
+<pre><code class="language-text">J1.2 (+，VA) ── 1 kΩ ──┬── 1 kΩ ── J1.1 (G)
+                        ├── J1.3 (IN)
+                        └── J2.3 (IN)
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>A0 预期</th>
+<th>A1 预期</th>
+<th>常见 flags</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>两路空载</td>
+<td>近 0</td>
+<td>近 0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>两个 IN 均接中点</td>
+<td>约 404</td>
+<td>约 404</td>
+<td>0</td>
+</tr>
+<tr>
+<td>只断开 J1.3，分压器仍由 J1.2 供电</td>
+<td>近 0</td>
+<td>约 412</td>
+<td>1</td>
+</tr>
+<tr>
+<td>仅接回 J1.3，断开 J2.3</td>
+<td>约 412</td>
+<td>近 0</td>
+<td>4</td>
+</tr>
+</tbody></table></div>
+<p>同源两路均接时，中点约 2.398 V，连续理想计数为 404.71。只接一路时约 2.443 V、412.19 计数。表中按模拟 ADC 逐次向下取整，16 次静态读数再求舍入均值。示例以 V5 = AVcc = 5.00 V、F1 为 9.2 Ω 演算。该阻值只是初始区间中点。漏电可能使空载读数超过 5，传感器有效低电压也可能点亮黄灯。上述数值用于核对量级，不能直接设为实板合格线。</p>
+<h3>独立调节与采样连续性</h3>
+<p>断电拆掉分压器。每路各接一个 B10k 线性电位器，两固定端分别接本路 <code>+</code> 和 <code>G</code>，滑端接本路 <code>IN</code>。上电后只操作绝缘旋钮。逐路从低端调到高端，预期约 0、385、842，分别对应低端、电气中点和高端。理想连续计数为 0、385.37、842.68，机械中点和电气中点可能不同。另一通道应大致稳定。记录跨通道变化和电位器实际阻值。</p>
+<p>固定两个旋钮并保留一段连续数据。序号跳号计“缺样”，序号连续但板上相邻组相隔超过 180 ms 计“长间隔”。坏行另计“丢弃”，与缺样可能重合。打开端口后允许 3.5 s 启动等待，开始采集后超过 450 ms 无有效数据会显示“串口暂无更新”。电脑端静默和板上长间隔分别记录。</p>
+<p>结束时点“断开串口”，再点“导出 CSV”。打开下载文件，核对行数、首末序号和数值，再点“已核对文件”。若有接入片段，单独导出核对，不并入本轮。保存至未同步的本地目录。重新导入通常显示“CSV · 来源待核”，文件无法证明板卡版本。单次最多 86,400 组，按 10 Hz 约 2.4 小时，文件上限 6 MiB。详见<a href="#display">观察台说明</a>。异常发热、异味、反复复位或意外电压时立即断电，先查明原因再复测。</p>
+<h3>观察台的低值提示</h3>
+<p>观察台分别检查 A0、A1。连续 3 组各自最大值都 ≤5，显示“疑似断线或对地短路”，同一持续段只计一次。连续 3 组各自最小值都 &gt;5 才解除。仅一次采到 5 就会触发本组低端标记，但不一定整组全低。缺样、长间隔、静默、乱序或复位会中断判断，中断不代表已恢复。干测空载、旋钮零位、未装偏置也可能触发。</p>
+<p>只在接好 Rev D 偏置水样线、供电与模块正常的前提下解释提示。按<a href="#analog">电气模型</a>，SIG 为 0 V 时约 30–33，偏置结点到 IN 的回板线断开时约 0–1。SIG 到 HS 之间断开且 HB 仍有电时可达 171–181，可能漏报。HB 断开且 SIG 为零时可能误报。漏电、接地与模块供电异常也会改变读数。不要仅按提示判定故障位置。</p>
+<h2>5　进入双杯教学前</h2>
+<p>断电移除全部干测附件，核对每块转接板的三线口。用<a href="electronics/harness.svg">水样线图</a>排除把 SIG 直接接 IN、将 HB 误接主板侧等错误。主机盒右侧两个开口各走一组线，转接板分别绝缘固定在干区。使用可选辅助盒时每个隔间放一块板，面盖另用 4 颗 M3 × 8 mm 螺钉。</p>
+<p><strong>先固定线束再合盖。</strong> 每路三根线在过线台上并排，端子前留少许松弛。每台用两条尼龙扎带，宽 2.5 mm、厚 ≤1.2 mm、长约 100 mm。台宽 17 mm，沿线束方向两端为 R2.4 mm 过渡，三线可保持 5.08 mm 间距。带身穿过台下 4.4 × 3.0 mm 通道，绕过整束线，扣头留在通道外。不要让单芯线穿带孔。断电轻拉外侧线束，检查无松动、压痕、散丝或夹线。扎带只用于整理，抗拉能力尚未实测。换线另备扎带。检查两模块极性和带载供电，放置液体前断电并拆掉测试夹。</p>
+<p>完成<a href="#qa">实物记录</a>中的干区检查后，按<a href="#water">双杯实验</a>布置。只有探头允许浸水部分接触液体。主机、转接板、电脑和所有接头留在干区。定位托另放在接水盘内，不能依赖电子盒或杯托防水。</p>
+</section><section id="analog"><h1>清流 W01 Rev D · 双路输入与供电核算</h1>
+<p><strong>干测先看三个数。</strong> 断电接线，用 J1.2 给两个 1 kΩ 电阻串联供电，中点同时接两个 IN 端，预计两路都约 <strong>404</strong>。拔下 USB，断开其中一个 IN 端，再上电，仍接着的通道约 <strong>412</strong>，另一通道接近 <strong>0</strong>。这是理想 ADC 向下取整的稳态示例。不要接水样线，等上电和放电过程结束、读数稳定再比较。接法见<a href="#hardware">接线与干测指南</a>。</p>
+<p>本页为清水教学台架的计算示例，没有实板测量结果。数值用于核对接线和读数量级，不能作为出厂合格限值、故障保护保证或任何诊疗依据。</p>
+<h2>1　端子电源和自恢复保险丝</h2>
+<p>U1.27 的 V5 经 F1 到 VA、J1.2 和 C3，经 F2 到 VB、J2.2 和 C4。两路共用上游电源和地。<strong>不得把 VA 与 VB 短接、向端子反向供电，或通过人为短路验证动作。</strong> C3、C4 是支路电源去耦电容，各 100 nF、X7R、±10%，耐压至少 16 V，直流稳态按开路计算。</p>
+<p>以每块 <a href="https://wiki.dfrobot.com/sen0244">SEN0244 模块</a>耗流 3–6 mA 为例，单支路的压降为 <code>I × RF</code>，保险丝损耗为 <code>I² × RF</code>。V5 取 5.00 V，初始电阻取 <a href="https://www.bourns.com/docs/product-datasheets/mf-r.pdf">Bourns MF-R005 系列手册</a>的 7.3–11.1 Ω。下表只计单路模块负载，未计远端 HB 支路、上游 USB、主机、走线和接头损耗。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>支路条件</th>
+<th>端子电压</th>
+<th>保险丝压降</th>
+<th>保险丝损耗</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3 mA，初始电阻范围</td>
+<td>4.967–4.978 V</td>
+<td>21.9–33.3 mV</td>
+<td>0.066–0.100 mW</td>
+</tr>
+<tr>
+<td>6 mA，初始电阻范围</td>
+<td>4.933–4.956 V</td>
+<td>43.8–66.6 mV</td>
+<td>0.263–0.400 mW</td>
+</tr>
+<tr>
+<td>6 mA，假设 22 Ω</td>
+<td>4.868 V</td>
+<td>132 mV</td>
+<td>0.792 mW</td>
+</tr>
+</tbody></table></div>
+<p>两路均为 6 mA 时，V5 端对这两条支路合计供给约 60 mW。若两只保险丝都取初始上限 11.1 Ω，两块模块合计消耗约 59.2 mW，两只保险丝合计约 0.8 mW。V5 若降到 4.50 V，同一初始阻值、同一负载下每路端子约 4.433 V。实际装机应测量带载 V5、VA 和 VB，分别核对模块的 3.3–5.5 V 供电条件。</p>
+<p><strong>保护有热延迟。</strong> MF-R005-2 的 23 °C 保持电流为 50 mA，动作电流为 100 mA。手册中最长 5.0 s 对应规定条件下的 0.5 A 测试。不能把这些数字解读为精确限流、瞬时切断或任意故障均会在 5 秒内清除。22 Ω 为手册规定恢复条件下的 R1max，本页仅用它做敏感性计算，不能当作运行中电阻的持续上限。</p>
+<p>环境温度、自热、焊接和动作恢复历史均可能改变实际电阻和动作特性。上述静态功耗不足以推算器件温升或短路行为。PPTC 不提供电气隔离、反接保护或信号过压保护。若发现异味、异常发热、反复复位或端子电压异常，立即在干区断开 USB，排查原因后再进行干测。</p>
+<h2>2　干测分压为什么偏低</h2>
+<p>以下示例用 V5 = AVcc = 5.00 V，保险丝取初始电阻区间的算术中点 9.2 Ω。这个中点只是演算假设。板上每路 IN 对地的直流负载为 4.7 kΩ + 22 kΩ = 26.7 kΩ。两个 IN 同接一个被动分压器时，两路并联得到 13.35 kΩ，分压器上臂还串有 F1。<strong>两路共用的是分压器中点，只有 J1.2 供电，J2.2 留空。</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>测试状态</th>
+<th>IN 端电压</th>
+<th>已接入通道的理想计数</th>
+<th>电阻端点组合的计数范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>两只 1 kΩ，两个 IN 均接入</td>
+<td>2.398 V</td>
+<td>404.71</td>
+<td>398.74–410.71</td>
+</tr>
+<tr>
+<td>两只 1 kΩ，仅一个 IN 接入</td>
+<td>2.443 V</td>
+<td>412.19</td>
+<td>406.18–418.22</td>
+</tr>
+<tr>
+<td>单路 B10k，电气中点</td>
+<td>2.284 V</td>
+<td>385.37</td>
+<td>383.71–387.01</td>
+</tr>
+<tr>
+<td>单路 B10k，滑端到正端</td>
+<td>4.994 V</td>
+<td>842.68</td>
+<td>839.47–845.85</td>
+</tr>
+</tbody></table></div>
+<p>表格是连续模型。模拟器先将每次 ADC 结果向下取整，固件随后对各路 16 个保留整数求舍入均值。所以无噪声、完全静态的 404.71 每次读到 404，均值仍为 404。<a href="testing/emulator/simulated_uart.csv">模拟串口记录</a>中上述四个值对应 404、412、385 和 842。实测还会受到量化边界、输入噪声等影响。</p>
+<p>同源双路枚举两只外接 1 kΩ、四只板上电阻各自 ±1% 和 F1 初始阻值的两个端点，共 128 种组合。各组合内的两路差值最大约 2.88 计数，单路另算 32 种组合。该差值只来自电阻模型，未含 ADC 误差、参考电压变化、漏电和噪声，不可据此要求实测两路差值不超过该值。若 F1 假设为 22 Ω，其他电阻仍取标称值，双路约 402.06，单路约 409.53。</p>
+<p>B10k 按每路一个、分别从本路供电、总阻值恰为 10 kΩ 的线性电位器计算。表内区间只改变板上电阻和 PPTC。实际总阻公差、滑端接触电阻以及机械中点偏差均未计入。V5 和 AVcc 等比例改变时，理想被动分压读数基本不变。独立电压源直接将 IN 驱动到 AVcc 时，连续模型约为 843.75，模拟 ADC 取 843，和经过 PPTC 供电的电位器顶端略有差别。</p>
+<h2>3　源阻、参考电压与滤波</h2>
+<p>将外部信号简化为开路电压 E 串联输出电阻 Z。R 代表 4.7 kΩ 串联电阻，D 代表 22 kΩ 下拉，C 代表每路 ADC 节点对地的输入电容。C1、C2 各用一只 <a href="https://product.tdk.com/en/search/capacitor/ceramic/lead-mlcc/info?part_no=FG14X7R1E475KRT00">TDK FG14X7R1E475KRT00</a>，标称 <strong>4.7 µF</strong>（4,700 nF）、25 V、X7R、±10%。两只电阻的标称公差均为 ±1%。</p>
+<p>沿用 <a href="https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061A.pdf">Microchip ATmega328P 数据手册 DS40002061A</a>的 10 位 ADC 理想传递关系。为方便比较，表中保留计算小数，实际串口输出的 ADC 计数为 0–1023 的整数。</p>
+<pre><code class="language-text">ADC 节点电压 = E × D / (Z + R + D)
+理想计数     ≈ 1024 × ADC 节点电压 / AVcc，限制在 0–1023
+时间常数 τ   = C × [D 与 (Z + R) 的并联电阻]
+</code></pre>
+<p>下表把直接接到 IN 的外部信号 E 固定为 2.30 V，不含模块侧 HS 和 HB，仅改变假设的源阻和参考电压。源阻值用于说明灵敏度，未测得模块的真实输出阻抗。空载表示拔掉信号线，电容通过 D 放电。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>假设源阻</th>
+<th>AVcc 4.50 V</th>
+<th>AVcc 4.75 V</th>
+<th>AVcc 5.00 V</th>
+<th>标称 τ</th>
+<th>R、D ±1% 和 C ±10% 下的 τ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0 Ω</td>
+<td>431.25</td>
+<td>408.55</td>
+<td>388.12</td>
+<td>18.201 ms</td>
+<td>16.218–20.222 ms</td>
+</tr>
+<tr>
+<td>1 kΩ</td>
+<td>415.68</td>
+<td>393.80</td>
+<td>374.11</td>
+<td>21.277 ms</td>
+<td>18.985–23.606 ms</td>
+</tr>
+<tr>
+<td>10 kΩ</td>
+<td>313.74</td>
+<td>297.23</td>
+<td>282.37</td>
+<td>41.416 ms</td>
+<td>37.054–45.827 ms</td>
+</tr>
+<tr>
+<td>空载稳态</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>103.40 ms</td>
+<td>92.13–114.88 ms</td>
+</tr>
+</tbody></table></div>
+<p>低源阻时标称分压比为 0.82397，电阻公差端点为 0.82105–0.82685，相对标称偏差约 −0.354% 至 +0.350%。若输入断开后持续有 0.30 µA 流入 ADC 节点，22 kΩ 上产生 6.6 mV，AVcc 为 5 V 时约 1.35 计数，理想 ADC 取 1。这是假设漏电，不能替代实际测量。</p>
+<h3>响应要等多久</h3>
+<p>低源阻时单极点频率 <code>1 / (2π × τ)</code> 约 <strong>8.74 Hz</strong>，按表中公差约 7.87–9.81 Hz。若初始误差为 ADC 满量程，余差降到半个最低有效位约需 <code>ln(2048) × τ</code>。低源阻时标称约 <strong>139 ms</strong>，公差端点约 124–154 ms。信号线断开、只经下拉放电时标称约 <strong>788 ms</strong>，公差端点约 702–876 ms。</p>
+<p><a href="testing/analog/result.json">ngspice 模拟结果</a>以低阻端子源直接驱动。50 Hz 和 60 Hz 正弦在 ADC 节点的幅度约为端子输入的 14.19% 和 11.88%，尚未计固件平均。0 到 2.30 V 阶跃的余差进入 2.44 mV 范围约需 121 ms。断开已稳定的 2.30 V 端子信号后，连续理想计数约 431 ms 后低于 6。上述响应和满量程计算的起点、终点不同。X7R 的有效容量还随偏压、温度和老化变化，实际应核对所购料号曲线并实测。</p>
+<h2>4　水样线改变了输入电压</h2>
+<p>按<a href="electronics/harness.svg">水样线图</a>，在每块转接板旁将 SIG 经 HS 4.7 kΩ 接到偏置结点，本路 V+ 经 HB 100 kΩ 接同一结点，结点沿信号线回主板 IN。板上的串联电阻和下拉保持原值。只考虑标称阻值、理想 SIG 和实测本路 V+，忽略漏电，设 <code>Zin = 26.7 kΩ</code>，可用电流守恒估计。</p>
+<pre><code class="language-text">IN 电压 = (SIG / HS + V+ / HB) / (1/HS + 1/HB + 1/Zin)
+ADC 电压 = IN 电压 × 22 / 26.7
+</code></pre>
+<p><a href="#harness">偏置线仿真</a>对供电 4.5 V 和 5 V、PPTC 冷阻、3–6 mA 模块负载、电阻 ±1%、漏电 ±0.30 µA 等假设取端点。下表计数已按理想 ADC 量化。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>结点及输出影响</th>
+<th align="right">稳态计数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模块 SIG 为 0 V</td>
+<td>HB 上拉，模块吸收约 35.58–41.43 µA</td>
+<td align="right">30–33</td>
+</tr>
+<tr>
+<td>模块 SIG 为 2.30 V</td>
+<td>信号线约 2.044–2.079 V，模块输出约 47.38–54.12 µA</td>
+<td align="right">346–387</td>
+</tr>
+<tr>
+<td>结点到 IN 的回板线断开</td>
+<td>只剩板上下拉、电容和漏电</td>
+<td align="right">0–1</td>
+</tr>
+<tr>
+<td>模块 SIG 到 HS 之间断开，HB 有电</td>
+<td>偏置保留，低值逻辑会漏报</td>
+<td align="right">171–181</td>
+</tr>
+<tr>
+<td>HB 开路且 SIG 为 0 V</td>
+<td>偏置丢失，可能误报</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<p><strong>驱动能力待验证。</strong> 模型中 SIG 瞬间吸收可达约 205 µA，重新接到 2.3 V 时初始输出可达约 232 µA。模块总耗流不能证明输出具备双向驱动能力。先核实输出规格与实际负载表现，不可带电拔插来复现模型。</p>
+<p><a href="#firmware">固件</a>目标每 100 ms 一组，每组 16 对，覆盖约 94 ms。黄灯按任一保留值触及范围门限或采样异常逐组更新。<a href="#display">观察台</a>独立检查每路连续 3 组全低与连续 3 组全高于低门限。以下时间从事件起点到第三组末个理想 A0 样本，假定传输连续，未计转换时延、A1 时差、串口和界面延迟。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>持续事件</th>
+<th align="right">SIG 为 0 V</th>
+<th align="right">SIG 为 2.30 V</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>回板信号线断开，连续 3 组各自最大值 ≤5</td>
+<td align="right">428.75–618.75 ms</td>
+<td align="right">649.75–904.75 ms</td>
+</tr>
+<tr>
+<td>断开达到稳态后重接，连续 3 组各自最小值 &gt;5</td>
+<td align="right">298.75–401.75 ms</td>
+<td align="right">294.75–393.75 ms</td>
+</tr>
+</tbody></table></div>
+<p>持续流入的漏电达到约 1.187–1.345 µA 时，断线稳态读数也可达到 6。假设 +1.5 µA 时为 6–7，低值判断可能始终不成立。短时断开、模块掉电、地线异常和探头侧故障均不能可靠识别。以上时间用于区分模型，不能作为检出时限。</p>
+<h2>5　离线复核</h2>
+<p>在项目根目录运行 <code>python3 -B electronics/analog.py</code>。脚本仅使用 Python 标准库，按电流守恒建立节点方程，用独立串并联公式交叉核算，并与<a href="electronics/pins.csv">逐脚表</a>及<a href="electronics/analog.json">数值报告</a>比对。修改模型并确认假设后，可用 <code>python3 -B electronics/analog.py --write</code> 更新报告。通过检查只表示这些模型和记录彼此一致，实物仍须按装配指南逐项验证。</p>
+<p>在项目根目录运行 <code>python3 -B testing/analog/harness.py</code> 核对<a href="testing/analog/harness.json">偏置线计算记录</a>。另有本地 ngspice 时可加 <code>--spice</code> 交叉核对 512 组直流端点。瞬态三组时刻来自解析模型。</p>
+</section><section id="harness"><h1>Rev D 远端偏置线的电气边界</h1>
+<p><strong>只适用于清水、食盐水教学台架。全部结果为模型计算，未接模块或实物。</strong> 本模型用于估算远端偏置能否把正常零输出与回板信号线断开区分开。它要求模块能输出和吸收电流，实际所选模块能否驱动该负载仍待确认。不得据此接入人体、医疗设备或生物材料。实物改线先拔下 USB，禁止带电短接。</p>
+<h2>先区分两处断开</h2>
+<ul>
+<li><strong>偏置结点到板上 IN 之间的信号线断开。</strong> 板上只剩下拉、电容和漏电。假设漏电在 ±0.30 µA 内，稳态 ADC 为 0–1。同一模型中正常 SIG = 0 V 时为 30–33。仅对这段线路，两者在假设范围内有明显间隔。</li>
+<li><strong>模块 SIG 到 HS 之间断开，HB 仍带电。</strong> HB 继续向 IN 供电，模型读数为 171–181。此时低值规则会漏报。如果 HB 自身断开而 SIG 处于正常零输出，模型读数为 0，又可能误报。探头侧中断、模块不匹配、正线或地线断开、接触不良和回流路径异常均不能由该算法可靠识别。</li>
+</ul>
+<h2>电路与假设</h2>
+<p>对任一路，SIG 经远端 HS（4.7 kΩ）到偏置结点，同一路模块 V+ 经远端 HB（100 kΩ）到同一结点。该结点沿信号线回板上 IN，再经 4.7 kΩ 到 ADC 节点，ADC 节点有 22 kΩ 下拉和 4.7 µF 对地电容。远端两只电阻放在模块侧。V+ 取本通道 PPTC 后的电源。这里按一次只分析一条信号线、共地和供电正常计算。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>端点假设</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V5 与 AVcc</td>
+<td>同一理想源，4.5 V、5 V</td>
+</tr>
+<tr>
+<td>本路 PPTC 冷阻与模块负载</td>
+<td>7.3 Ω、11.1 Ω，独立恒流负载 3 mA、6 mA，另计 HB 支路电流</td>
+</tr>
+<tr>
+<td>模块模拟输出 SIG</td>
+<td>0 V 或 2.3 V，假设双向、零源阻。2.3 V 为给定模块上端值</td>
+</tr>
+<tr>
+<td>四只电阻</td>
+<td>各取 ±1%，独立组合</td>
+</tr>
+<tr>
+<td>电容</td>
+<td>4.7 µF 的 ±10%，未含直流偏压、温度或老化引起的额外变化</td>
+</tr>
+<tr>
+<td>ADC 节点漏电</td>
+<td>正号表示流入节点，连接与断开状态各自独立取 ±0.30 µA</td>
+</tr>
+<tr>
+<td>转换</td>
+<td><code>floor(1024 × Vadc / AVcc)</code> 后限至 0–1023。未计 ADC 非线性、失调、量化以外的误差、串扰及噪声</td>
+</tr>
+</tbody></table></div>
+<p>模型把本路 PPTC 和恒流负载折算成电压 <code>V5 − Rp × Iload</code> 与串联电阻 Rp，再通过 HB 和 HS 求偏置结点的戴维南等效源。加入板上的串联电阻、下拉和漏电后计算 ADC 节点。脚本逐点验证供电、信号结点及 ADC 三处的电流平衡。PPTC 仅按冷态计算，不模拟自热、动作及恢复。端点组合不构成实际硬件的保证范围。</p>
+<h2>模块驱动余量</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>512 组直流端点统计</th>
+<th align="right">SIG = 0 V</th>
+<th align="right">SIG = 2.3 V</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模块 V+</td>
+<td align="right">4.433–4.978 V</td>
+<td align="right">4.433–4.978 V</td>
+</tr>
+<tr>
+<td>回板信号线电压</td>
+<td align="right">0.166–0.196 V</td>
+<td align="right">2.044–2.079 V</td>
+</tr>
+<tr>
+<td>ADC 节点电压</td>
+<td align="right">0.135–0.163 V</td>
+<td align="right">1.678–1.719 V</td>
+</tr>
+<tr>
+<td>ADC 计数</td>
+<td align="right">30–33</td>
+<td align="right">346–387</td>
+</tr>
+<tr>
+<td>HB 电流</td>
+<td align="right">42.19–48.36 µA</td>
+<td align="right">23.54–29.40 µA</td>
+</tr>
+<tr>
+<td>SIG 稳态电流</td>
+<td align="right">吸收 35.58–41.43 µA</td>
+<td align="right">输出 47.38–54.12 µA</td>
+</tr>
+</tbody></table></div>
+<p><a href="testing/analog/harness.json">结果文件</a>中 SIG 电流正值为模块输出，负值为模块吸收。电容电压无法瞬间变化。若理想模块由 2.3 V 阶跃至 0 V，模型初始吸收电流最高约 205.05 µA。反向阶跃初始输出最高约 217.00 µA。信号线长时间断开后重新接到 2.3 V，初始输出最高约 231.97 µA。以上计算忽略线缆电感、寄生电容及模块的输出限流，不能视为器件额定值。模块标称耗电 3–6 mA 无法证明其模拟输出端具备以上双向驱动能力。</p>
+<h2>三组确认与恢复</h2>
+<p>固件黄灯按任一保留读数达到上下限逐组更新。观察软件对每一路另看连续三组，三组各自满足 <code>max ≤ 5</code> 才提示疑似开路，三组各自满足 <code>min &gt; 5</code> 才解除。以下模型假设记录连续、有效且没有缺组。</p>
+<p>每个方向计算 2,048 组参数组合。每组将事件起点从 0 到 99 ms 按 1 ms 扫描，两方向共 409,600 个相位用例。组周期 100 ms，组内 A0 的理想起点为 0、6.25、…、93.75 ms。输入以一阶指数单调变化，因此整组是否落在目标区间由第一个样本决定。脚本先按电压交点定位符合条件的首组，再用实际模型电压和向下取整核查该组与前一组。后两组在持续条件下也符合，表中确认时刻取第三组末个 A0。未计 A1 的额外时差、转换、串口、界面及人为观察时间。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>独立事件</th>
+<th align="right">节点跨过 6 计数边界</th>
+<th align="right">三整组末个 A0 距事件起点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>稳定零输出后回板信号线持续断开</td>
+<td align="right">134.64–225.48 ms</td>
+<td align="right">428.75–618.75 ms</td>
+</tr>
+<tr>
+<td>稳定 2.3 V 后回板信号线持续断开</td>
+<td align="right">355.59–511.85 ms</td>
+<td align="right">649.75–904.75 ms</td>
+</tr>
+<tr>
+<td>断开已达稳态，重新接到正常零输出</td>
+<td align="right">4.16–8.85 ms</td>
+<td align="right">298.75–401.75 ms</td>
+</tr>
+<tr>
+<td>断开已达稳态，重新接到 2.3 V</td>
+<td align="right">0.32–0.72 ms</td>
+<td align="right">294.75–393.75 ms</td>
+</tr>
+</tbody></table></div>
+<p>连接时模型时间常数为 27.14–33.85 ms，回板信号线开路时为 92.13–114.88 ms。短时接触不良可能在达到三组条件前消失。ADC 参考误差、非单调变化、额外漏电和缺帧都会改变这些结果。</p>
+<h2>漏电和误判边界</h2>
+<p>回板信号线开路稳态为 <code>Vadc = Ileak × Rdown</code>。流入漏电达到 <code>6 × AVcc / (1024 × Rdown)</code> 时，ADC 已至少为 6。各端点对应门限为 1.187–1.345 µA。额外压力场景中，+1.0 µA 对应 4–5 计数，+1.2 µA 对应 5–6，+1.5 µA 对应 6–7。后一种情况下持续断线可能始终无法满足低值条件。负漏电的理想解允许几毫伏负值，计数按零饱和处理，未模拟真实钳位行为。不得对实物施加负电压来复现。</p>
+<h2>本地复算</h2>
+<p>在根目录运行<a href="testing/analog/harness.py">脚本</a>。第一条只用 Python 3 标准库，默认核对已存摘要。第二条另调用本地 ngspice 检查全部 512 组直流端点。第三条在求解和检查成功后更新摘要。</p>
+<pre><code class="language-sh">python3 -B testing/analog/harness.py
+python3 -B testing/analog/harness.py --spice
+python3 -B testing/analog/harness.py --report --spice
+</code></pre>
+<p>ngspice 使用独立的原始拓扑网表逐个求工作点，核对 ADC、回板信号线、模块 V+、SIG 电流及 ADC 计数。此次本地计算电压最大差小于 10⁻¹² V，电流最大差小于 10⁻¹⁵ A。极小差值只表明两种数值算法在相同假设下接近。瞬态时序使用解析模型复核，未用 ngspice 或实物验证这些三组时刻。可用环境变量 <code>NGSPICE</code> 指向本地可执行文件。</p>
+</section><section id="firmware"><h1>清流 W01 Rev D 双通道采集固件</h1>
+<p>经典 Arduino Nano（ATmega328P、5 V、16 MHz）只采集两路共地模拟电压，供干区电位器测试和双杯清水、食盐水教学。程序控制三颗指示灯，通过 USB 串口输出 ADC 计数，无执行器或诊疗功能。<strong>禁止接入人体、动物、血液、体液、医疗管路或临床设备。</strong> 只接电气条件匹配的转接板输出，勿直接接裸电极。主机无防水或电气隔离能力，改线前拔下 USB。电子部件和接头留在干区。</p>
+<p>Rev D 使用 <strong>38400 波特、8N1、十列 CSV</strong>。接收端须选择相同设置，并按新版格式读取。开机后自动采集，无需发送命令。程序不联网、不写 EEPROM、不自动记录到文件。接收软件的日志设置由接收方独立管理。</p>
+<h2>接口与指示灯</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>引脚</th>
+<th>功能</th>
+<th>观察方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A0、A1</td>
+<td>两路模拟输入，以 AVcc 为参考</td>
+<td>各输出 16 个有效读数的均值、最低值与最高值</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>左侧绿灯</td>
+<td>初始化完成后常亮，程序卡住时也可能保持亮起</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>中间蓝灯</td>
+<td>每组完整采集结束后亮约 20 ms，通常延续到下一组初段，发送队列拥塞时仍可闪烁</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>右侧黄灯</td>
+<td>一组内任一有效读数接近上下限，或因采样计时、ADC 返回异常丢组时点亮。下一完整组重新判断</td>
+</tr>
+<tr>
+<td>D0、D1</td>
+<td>Nano 板载 USB 转串口</td>
+<td>38400 波特，8 位数据、无校验、1 位停止</td>
+</tr>
+</tbody></table></div>
+<p>输入经 4.7 kΩ 串联到 ADC 节点，节点有 22 kΩ 下拉和 4.7 µF 对地电容。模块输出须处于 GND 和实际 AVcc 之间，且不超过 5 V。低源阻下，节点直流电压约为输入的 <code>22 / (22 + 4.7) ≈ 0.824</code> 倍。用 <code>1024 × 节点电压 / AVcc</code> 估计理想计数，范围限于 0–1023。端子输入等于 AVcc 时通常约为 844，达不到高端提示门限。电压接近零和信号悬空都可能显示低计数。黄灯无法识别所有断线、短路、过压或探头故障。</p>
+<p>上述直流比值针对端子 IN。清水实验的<a href="#harness">远端偏置线</a>另有 4.7 kΩ 串联和 100 kΩ 上拉，正常零输出也应有约 30–33 个计数。观察软件按通道检查连续三组都满足 <code>max ≤ 5</code> 才提示疑似开路，连续三组都满足 <code>min &gt; 5</code> 才解除。板上黄灯仍按每组的任一有效极值更新。偏置电阻上游的 SIG 断开可能不会给出低值提示。</p>
+<h2>采样与时间戳</h2>
+<p><a href="firmware/W01/W01.ino">主程序</a>每组开始时记录序号和板上毫秒时间。第一组通常在初始化后约 100 ms 开始，第一条记录约在 194 ms 时准备发送。相邻两组起点的板上毫秒数至少相差 100 ms，目标每秒 10 组。主循环若在等待下一组时被延误，恢复后只开始当前一组，从实际起点重新计时，不补采旧时间点。</p>
+<p>经典 Nano 的 Timer0 每隔 1,024 µs 才更新一次 <code>millis()</code>，有些整数毫秒会被跳过。程序先读毫秒数 m，随即读取微秒数 u。将 <code>u − 1000 × m</code> 按无符号 32 位计算，取其除以 1,000 的整数商加到 m 上，得到发起采集时的毫秒时间戳。时间戳计算完成后再读取一次 <code>micros()</code> 作为组内各对转换的时间原点。这样可避免把时间戳计算耗时算进第一对调度。独立的超时检查在两端都使用未经校正的 <code>millis()</code>。假设计时中断正常送达，超过时钟整轮回卷的停顿无法可靠还原。</p>
+<ol>
+<li>一组含 16 对转换，第一对从 0 µs 开始，第 16 对的目标起点为 93,750 µs。其余各对用 <code>micros()</code> 相对组起点的绝对偏移调度，目标间隔 6,250 µs。Nano 的时间分辨率、主循环和中断都会造成小幅偏差。</li>
+<li>每对严格执行 A0 弃一次、取一次，A1 弃一次、取一次。每完整组共 64 次 ADC 转换，保留 32 个读数。两路存在时差。等待各对起点期间主循环持续运行，各次 <code>analogRead()</code> 自身仍需等待转换完成。</li>
+<li>以调度目标为基准，任一对开始晚于 500 µs、四次转换完成晚于 1,500 µs，或当前组已用至少 100 ms 时，放弃整组。保留读数超出 0–1023 也放弃整组。这些软件异常会占用序号、点亮黄灯，不发送本组数据，若上一组蓝灯仍亮则立即熄灭。</li>
+<li><a href="firmware/W01/W01Core.h">计算逻辑</a>逐路累计 16 个保留读数，取整数商 <code>(sum + 8) / 16</code>，正好半个计数时向上进位。最大中间值 <code>16 × 1023 + 8 = 16,376</code>，可放入 16 位无符号整数。极值取自保留读数，不包括弃掉的转换。</li>
+</ol>
+<p>等间隔取样的 16 点均值对理想 50 Hz 和 60 Hz 正弦干扰有抑制作用。频率偏移、时间抖动和混叠会留下误差。第 16 对到下一组第一对的理想间隔为 6,250 µs。均值每 100 ms 更新一次，极值也只代表实际取到的样本。160 Hz 附近仍可能有强混叠，详见<a href="testing/firmware/schedule.md">排布比较</a>。另见<a href="testing/firmware/README.md">固件压力测试</a>和<a href="testing/analog/README.md">输入电路仿真</a>。计数未经温度、参考电压或探头校准，没有浓度或医学单位。</p>
+<h2>串口 CSV</h2>
+<p>初始化发送一次表头，所有行以 CRLF 结束。下面是模拟输出。</p>
+<pre><code class="language-csv">seq,ms,a0,a1,flags,min0,max0,min1,max1,crc16
+0,100,340,701,0,340,341,700,701,1C57
+1,200,5,1018,9,5,5,1018,1018,2838
+2,300,0,0,5,0,0,0,0,BD86
+</code></pre>
+<p>前九列为无前导零的十进制非负整数。末列为恰好四位的大写十六进制，必要时左补零。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>seq</code></td>
+<td>从 0 开始的采样组序号。每次启动一组推进一次，丢组或未发出时也推进</td>
+</tr>
+<tr>
+<td><code>ms</code></td>
+<td>第一对转换开始前按 Timer0 双读校正的板上时间，单位 ms</td>
+</tr>
+<tr>
+<td><code>a0,a1</code></td>
+<td>两路各 16 次有效读数的四舍五入均值</td>
+</tr>
+<tr>
+<td><code>flags</code></td>
+<td>下表位值按位或，取 0–15。0 仅表示本组两路全部保留读数均在 6–1017 内</td>
+</tr>
+<tr>
+<td><code>min0,max0,min1,max1</code></td>
+<td>A0 最低、最高值，随后是 A1 最低、最高值，范围 0–1023</td>
+</tr>
+<tr>
+<td><code>crc16</code></td>
+<td>CRC-16/IBM-3740，亦称 CCITT-FALSE。校验前九列的 ASCII 字节，含其中的八个逗号，排除第九个逗号、校验值和 CRLF</td>
+</tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>位值</th>
+<th>条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>min0 ≤ 5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>max0 ≥ 1018</td>
+</tr>
+<tr>
+<td>4</td>
+<td>min1 ≤ 5</td>
+</tr>
+<tr>
+<td>8</td>
+<td>max1 ≥ 1018</td>
+</tr>
+</tbody></table></div>
+<p>同一路可以同时触发上下限。例如模拟数据 <code>0,1000,512,512,15,0,1023,0,1023,E8ED</code> 两路均值都在中间，但两路各有一次触到下限和上限。</p>
+<p>CRC 多项式为 <code>0x1021</code>，初值 <code>0xFFFF</code>，输入输出均不反转，最终异或值为 0。ASCII 测试串 <code>123456789</code> 得 <code>29B1</code>。CRC 有助于识别传输错误，不提供身份认证，也不能保证发现所有误码或缺行。</p>
+<h2>如何识别缺行</h2>
+<p>经典 Nano 的 Arduino AVR 核心默认发送队列有 64 字节，其中 63 字节可用。最长数据行含 61 字节，计入九个逗号、四个校验字符与 CRLF。按 10 Hz 和 8N1 计算，最长行占标称带宽的约 15.9%。固件是唯一发送方，发送数据前检查 <code>Serial.availableForWrite()</code>。余量不足 61 字节时即使当前行较短也整行跳过，不等待队列清空，不补发。该组的灯光仍由采样结果决定。队列余量无法反映 USB 是否拔出或电脑是否收到数据。复位、掉电可能使传输在行中断开。</p>
+<p><code>seq</code> 与 <code>ms</code> 为无符号 32 位整数。仅在同一次连续运行、时间跨度明确且小于一次毫秒计数周期（约 49.7 天）时，用 32 位无符号差判断间隔。序号从 4,294,967,294 到 1，差为 3，中间缺两组。丢组可能发生在采样、队列、USB 或接收端。序号连续但时间差变大，表示组起点之间的等待时间变长。首次或末尾缺行不能仅凭序号推断。</p>
+<p>打开串口可能触发复位，也可能从半行开始。遇到复位、重新连接或长时间断开，请另开记录。对比两路前，按<a href="#hardware">接线与干测指南</a>检查空载、同源分压与单路断开。先拔 USB 再改线，禁止带电短接。实物仍须核对通道偏差、串扰、时钟、指示灯和长时间传输。</p>
+<h2>离线编译与验证</h2>
+<p>在项目根目录使用本地 POSIX shell 与 C++11 编译器。主机测试直接编译实际 <code>.ino</code>，以模拟时钟、ADC 和串口替代硬件，不接触真实设备。</p>
+<pre><code class="language-sh">sh firmware/test.sh
+sh firmware/test.sh --example
+sh firmware/test.sh --gaps
+python3 -B testing/firmware/check_guards.py
+python3 -B testing/firmware/schedule.py --check
+python3 -B testing/firmware/run.py --check
+</code></pre>
+<ul>
+<li>基础测试覆盖 16,369 个可能的累加值、1,048,576 种双路固定读数组合、全部 16 种提示位组合、0–63 字节的队列余量、64 组越界输入及延迟门限、计时与序号回卷。</li>
+<li><code>--example</code> 输出表头和七行模拟数据，含一次长间隔。<code>--gaps</code> 输出表头和四行可见数据，另有两行因模拟拥塞被跳过，同时跨过时间和序号回卷。</li>
+<li>压力测试以三组固定种子重复模拟，核对记录格式、CRC、时序、丢组和复位。主机测试无法验证实板电气性能或长期可靠性。</li>
+</ul>
+<h2>从源码构建目标板程序</h2>
+<p>本源码包不附带已链接 Arduino AVR 核心的固件、工具链或核心源码。仅检查源文件和运行上述主机测试时无需 HEX。请从项目根目录执行 <code>sh tools/check.sh</code>。若尚未构建，校验会明确跳过 HEX 的校验和与指纹，并检查其余 21 项审阅指纹。</p>
+<p>复现目标板构建时，请准备本地 avr-gcc 7.3.0（Arduino 工具链 7.3.0-atmel3.6.1-arduino7）与 Arduino AVR Boards 1.8.8。将下列示例路径替换为已解压的工具链和 AVR 核心目录。前者应包含 <code>bin/avr-g++</code>，后者应包含 <code>cores/arduino/</code> 和 <code>variants/eightanaloginputs/</code>。</p>
+<pre><code class="language-sh">AVR_TOOLCHAIN=/path/to/avr-toolchain AVR_CORE=/path/to/ArduinoCore-avr sh tools/build-local.sh
+sh tools/check.sh
+</code></pre>
+<p>构建入口也接受两个按上述顺序传入的目录参数，调用 <a href="firmware/build_avr.sh">build_avr.sh</a>。脚本只在本机编译，不联网、不打开串口、不烧录。成功后生成 <code>firmware/build/W01.hex</code> 和<a href="firmware/build/W01.size.txt">资源统计</a>。若构建失败，请勿把旧产物当作本次结果。参考构建不含引导程序，Flash 占 3,876 / 30,720 字节，静态 SRAM 占 223 / 2,048 字节，未计运行时栈与堆。</p>
+<p>已有 HEX 时，<code>sh tools/check.sh</code> 校验全部 22 项指纹，并检查 Intel HEX 各记录长度、校验和、连续地址及结束记录。不同工具链或核心版本可能产生不同字节，即使能编译也无法通过参考指纹校验。完整仿真回归 <code>sh testing/check.sh</code> 需要先构建出与参考指纹一致的 HEX。详见<a href="testing/emulator/README.md">固件仿真说明</a>。</p>
+</section><section id="display"><h1>清流 W01 Rev D 离线观察台</h1>
+<p>直接双击 <code>index.html</code> 即可运行。页面只有一个文件，无需安装依赖、登录、联网或启动本地服务。默认图表为可复现的 <strong>合成演示</strong>。共 6,001 组，间隔 100 ms，首末相差 10 分钟。演示曲线不代表实测结果。</p>
+<p><img src="dashboard/preview.png" alt="观察台演示"></p>
+<h2>使用</h2>
+<ol>
+<li>仅可用于电位器干测或清水、食盐水扩散教学。电子盒、电脑和接头放在干区。禁止连接人体、血液或医疗管路。</li>
+<li>点击“导入 CSV”，或在支持 Web Serial 的桌面浏览器中点击“连接串口”并手动选择本板端口。先关闭占用端口的串口监视器。页面只读，打开串口可能触发 Nano 复位。不支持串口的浏览器仍可用 CSV。</li>
+<li>上方显示末组均值和极值范围、相对首组的变化和首末组时间差。点击图例切换通道，点击“近 60 秒”聚焦末段，悬停或用方向键查看单点。上方时长精确显示到 0.1 s，表格和单点提示显示板上相对毫秒。纵轴自动缩放。表格按最新在前排序，可筛选提示。两路均为原始 ADC 计数，不换算浓度或治疗指标。</li>
+<li>结束时点击“断开串口”并按需导出。打开下载的文件，核对行数、首末序号及数值，再点击“已核对文件”。页面无法知道下载是否取消或写盘是否成功。采集中途导出只包含点击时的有效数据，后续样本需另行导出。若复位前已导出部分接入片段，仍需导出并核对完整片段。</li>
+</ol>
+<h3>来源与本地保存</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>文件名中的标记</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DEMO</td>
+<td>本页内置演示，或所有字段逐组匹配内置演示的 CSV</td>
+</tr>
+<tr>
+<td>IMPORT</td>
+<td>其他导入的 CSV，页面始终提示来源待核</td>
+</tr>
+<tr>
+<td>SERIAL</td>
+<td>当前串口收到的本轮有效样本</td>
+</tr>
+<tr>
+<td>STARTUP</td>
+<td>连接初期可能来自旧缓存、通过本版校验的独立片段</td>
+</tr>
+</tbody></table></div>
+<p>十列 CSV 没有来源字段。文件名、串口输入、读数趋势均无法证明数据来自实物。即使重新导入自己刚导出的 SERIAL 或 STARTUP 文件，只要内容与内置演示不完全相同，页面也会标为“CSV · 来源待核”，再次导出用 IMPORT 标记。请单独保留实验记录，区分合成、模拟串口和台架数据。</p>
+<p>本页不自动上传或写入浏览器存储。浏览器本身可能保留下载记录、浏览历史或设备授权，请选用未同步的本地目录。关闭、刷新或覆盖未确认保存的串口数据前，页面会尝试提醒。浏览器可能抑制弹窗，程序异常退出时也无法恢复未导出的记录。</p>
+<h2>两路连续低值提示</h2>
+<p><strong>仅按 Rev D 远端偏置水样线解释。</strong> 每路在传感器转接板的 SIG 端串 4.7 kΩ，串后节点通过 100 kΩ 接本路正极，该节点沿信号线接主板 IN。板上 R5、R7 各为 22 kΩ。先断电，按<a href="#hardware">接线说明</a>逐路核对。模块零输出标称约 32 计数，<a href="#harness">端点模型</a>为 30–33。回板信号线开路后可能接近 0，但 SIG 至远端串联电阻之间开路时仍可能为 171–181 计数。干测零位、未装偏置、掉电等也可能出现低值。<strong>不能据此确认线缆状态。</strong></p>
+<ul>
+<li>A0、A1 分开判断。一路连续 3 组的最大值均 ≤5，页面显示“疑似断线或对地短路”，该路次数加一。只要提示还在，同一段持续低值不会重复计次。</li>
+<li>连续 3 组的最小值均 &gt;5 才解除。中途又出现 ≤5 的读数，解除计数清零。仅有部分读数 ≤5 时，可能触发范围标记，但不满足整组全低。</li>
+<li>缺样、长间隔、接收端静默、乱序或复位时中断当前判断。中断不等于恢复。前一段的累计次数保留，下一段从第一组重新判断。开串口出现的独立旧片段不并入新一轮。</li>
+<li>连续低值和解除标注在采样表中，按序号定位。只看范围提示时会隐藏没有触发范围标志的解除行。要查看完整过程，请关闭筛选。导出十列不新增字段。重导入时根据板上时间与序号重算，CSV 无法还原接收端静默和未传出的组。请另记原始提示次数及事件。</li>
+<li>旧十列文件与新版格式相同，文件内容无法证明板卡版本。旧数据中约 1 s 的组间隔会被判为长间隔，不能据此推断线束情况。</li>
+</ul>
+<h2>数据规则</h2>
+<p>串口只读，38400 8N1。仅支持 Rev D 十列 CSV。文件可省略表头，开头允许一枚 UTF-8 BOM。每行包括末行均须以 CRLF 结束。单次最多 86,400 组，按 10 Hz 约 2.4 小时，文件最大 6 MiB。旧版五列数据缺少极值和校验值，直接拒绝。请保留原始文件，避免电子表格自动转换格式。</p>
+<pre><code class="language-csv">seq,ms,a0,a1,flags,min0,max0,min1,max1,crc16
+0,100,512,512,15,0,1023,0,1023,748D
+</code></pre>
+<p>上行为合成边界测试。两路均值都是 512，但各自出现过 0 和 1023，四个标记同时置位。图中主线表示均值，浅色竖线表示极值跨度，橙点标出触及阈值的端点。查看长时记录时每个横向像素分别保留同一连续段样本的最低和最高计数。缺样两侧即使落在同一个像素内，也不会画一条穿过缺口的极值竖线，逐点悬停和导出仍用独立数据行。</p>
+<ul>
+<li>固件每 100 ms 启动一组，每组按 6,250 微秒的目标间隔采集 16 对读数。每对按 A0 舍弃一次、A0 保留一次、A1 舍弃一次、A1 保留一次的顺序采集。每组共 64 次转换，每路有 16 个有效样本。均值为有效样本的四舍五入值。详情见<a href="#firmware">固件说明</a>。</li>
+<li>前九列为无前导零的十进制整数。第十列为四位大写十六进制 CRC-16/IBM-3740（CCITT-FALSE）。覆盖前九列原始 ASCII，含它们之间的逗号，不含末逗号和换行。多项式 0x1021，初值 0xFFFF，不反射，输出异或 0。测试向量 <code>123456789</code> 得 <code>29B1</code>。通过校验不能证明传感器准确或数据来源可信。</li>
+<li>接收器核对均值是否可能由给定极值组成。若最小值与最大值为 L 和 H，16 个有效样本的总和须处在 15L + H 与 L + 15H 之间。任一有效样本 ≤ 5 或 ≥ 1018 即触发范围提示。A0 低、A0 高、A1 低、A1 高分别对应 1、2、4、8，可同时出现。同一行只计一组提示。黄灯也可能由板上丢弃异常采样窗口触发，页面只能看到传来的完整有效记录，不能复原未发出的组。每组的 16 对转换覆盖约 94 ms，短时变化仍可能漏掉。</li>
+<li>序号和板上毫秒按 32 位无符号数回卷。只处理两组之间均可无歧义判定的前向增量，各自须在 1 到 2³¹−1 之间。实际时间差不得小于序号差 × 100 毫秒。首条记录可以从任意序号开始。</li>
+<li>序号跳过的数量计入“缺样”。原因可能包括板上采样窗口异常、固件发送拥塞、传输丢失或解析时舍弃异常行。序号连续而时间间隔超过 180 ms 计为一次“长间隔”。两种情况均在趋势图断开连线，按像素抽取显示点时仍保留极值与段号。</li>
+<li>串口错行会计入“丢弃”，并细分 CRC 不匹配、均值与极值不符、标记不匹配、旧版格式、过长、格式或数值错误、断开时末行未收完。该统计和“缺样”可能重叠，不能相加。单行最多 61 字节，含 CRLF。过长的行整行丢弃，直至遇到下一次 LF。驱动报告接收缓冲区溢出时，停止本轮并保留前面通过校验的记录。导入 CSV 格式错误会拒绝整个文件并保留原数据。</li>
+<li>开串口后首组允许 3.5 s 启动等待。超过这段等待，或开始采样后超过 450 ms 没有有效读数时，显示“串口暂无更新”，保留上次有效数据。恢复后撤销当前警告，保留发生次数。起始等待和最后一组之后的静默也计入。同一次持续静默只计一次。接收端静默按电脑时钟统计，与按板上毫秒判断的长间隔分开，浏览器调度和后台暂停也可能造成静默。恢复后曲线从下一有效组重新起段。</li>
+<li>连接时串口可能先发出板卡复位前的旧记录。如初始 3.5 秒内已有 1–3 组无表头数据，随后收到新表头，或序号从非零值明确退回零且时钟也明确倒退，页面将接入片段分开保留，供独立导出核查。这是推测，来源尚未核实。正常回卷优先按连续数据处理。重复的零号记录、其他倒序或时序冲突会停止采集，保留之前的有效记录。若新连接未获得任何有效样本，断开后会恢复先前的导入或串口数据。</li>
+<li>导出的主 CSV 按原顺序保留本轮所有有效行，筛选只影响显示。导出不包含提示统计、接入片段、丢弃行或填补值。</li>
+</ul>
+<h2>离线回归检查</h2>
+<p>从项目根目录运行。需要 Node.js。第二条使用 Python 3 在本机新建临时伪终端，详见<a href="testing/serial/README.md">串口回归说明</a>。带固件样例的命令还依赖固件主机测试工具。最后一项为可选测试，要求本地 Node.js 可加载 Playwright 包并且装有 Chrome。</p>
+<pre><code class="language-sh">node dashboard/test.cjs
+python3 -B testing/serial/streams.py
+sh firmware/test.sh --example | node dashboard/test.cjs --firmware
+sh firmware/test.sh --gaps | node dashboard/test.cjs --gaps
+node dashboard/browser-test.cjs
+</code></pre>
+<p>已检查 404→405 单字符改写拒绝、旧版拒绝、16 次样本的全部 524,800 种有效极值组合、双端同时触发、两份固件主机样例、标记组合、序号和时钟双回卷。浏览器回归另覆盖文件改名及来源、接入片段部分导出、重复零号、接收溢出、断线半行、复位、逐字节分包、静默恢复、两路低值提示、120 组模拟事件和 86,400 组上限。浏览器测试在断网 Chrome 中使用模拟串口流，没有连接真实串口或传感器。</p>
+</section><section id="case"><h1>清流 W01 Rev D · 外壳和杯托</h1>
+<p><strong>Rev D 更改了端子孔和过线台。</strong> J1、J2 六个成品孔改为 Ø1.50，高于候选端子 1729131 推荐的 Ø1.30，需核对孔差、试焊并检验焊点支撑。两座过线台加宽至 17 mm，按端子中脚对正，线束可保持 5.08 mm 间距引出。箱体外廓、螺钉、灯位、杯托及辅助盒不变。</p>
+<p>打开<a href="mechanical/viewer.html">本地三维装配图</a>可拖动旋转、调节拆分程度、隐藏面盖和板卡。点击“合盖看出线”可看两个扎带通道、过线台和接线姿态。示意导线颜色不表示极性。页面只读取内嵌网格，无外部脚本、存储或服务。打开 <a href="mechanical/assembly.svg">A4 校对图</a>可查看主板孔位、开窗、堆叠高度及杯托。按原始尺寸打印，先用直尺确认 50 mm 标尺。图中杯托底部为截短视图。</p>
+<p>用 <a href="mechanical/template.svg">A4 实寸纸模</a> 比对 PCB 外形、四孔、端子与排母方向。纸模直接取自 Rev D 板图。先核对水平和垂直标尺，孔径公差用量具确认。也可打开<a href="mechanical/fit.html">试装测算</a>，按实际焊尾、USB 插头、灯脚、调理板和杯子尺寸逐项试算。演示数据中故意包含一处螺钉干涉。清空后再录入实测尺寸，页面只在内存中计算。</p>
+<p><a href="mechanical/labels.svg">可选面盖标识与接线卡</a>按主盒及调理盒尺寸绘制。可参照纸样手写标记，也可在空盖上试贴，须露出全部螺钉和灯窗，另量实际螺钉头径。</p>
+<p><strong>仅供清水、食盐水教学。</strong> 电子盒无密封或防水能力。过线台和扎带用于整理线束，尚未实测抗拉强度。主机、调理板和电脑分开放在远离盛水区的干燥平面，杯托单独放在接水盘内。定位托仅限位，无法防倾倒或承接溢水。三维视图中整套零件的间距只用于比较尺寸。</p>
+<h2>打印和采购</h2>
+<p>STL 按毫米建立，已按平底朝下摆好。外壳高度不计外露螺钉头。打印前用切片软件确认外廓、首层方向和薄壁。尺寸未经实物试配。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>件名</th>
+<th align="right">数量</th>
+<th>切片外廓 mm</th>
+<th align="right">实体体积 cm³</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="mechanical/parts/case.stl">case.stl</a></td>
+<td align="right">1</td>
+<td>116 × 88 × 40</td>
+<td align="right">63.67</td>
+<td>主盒含四根板柱、四根盖柱和两座过线台</td>
+</tr>
+<tr>
+<td><a href="mechanical/parts/lid.stl">lid.stl</a></td>
+<td align="right">1</td>
+<td>102 × 88 × 16.4</td>
+<td align="right">21.95</td>
+<td>主盖，平面向下打印，三块舌片向上</td>
+</tr>
+<tr>
+<td><a href="mechanical/parts/cup_tray.stl">cup_tray.stl</a></td>
+<td align="right">1</td>
+<td>170 × 88 × 12.4</td>
+<td align="right">47.04</td>
+<td>独立双杯托，仅演示用水时需要</td>
+</tr>
+<tr>
+<td><a href="mechanical/parts/aux_case.stl">aux_case.stl</a></td>
+<td align="right">1</td>
+<td>68 × 88 × 26</td>
+<td align="right">32.19</td>
+<td>可选，调理板双槽盒</td>
+</tr>
+<tr>
+<td><a href="mechanical/parts/aux_lid.stl">aux_lid.stl</a></td>
+<td align="right">1</td>
+<td>68 × 88 × 2.4</td>
+<td align="right">14.19</td>
+<td>可选，双槽盒面盖</td>
+</tr>
+</tbody></table></div>
+<p>主机合盖后含两座过线台 <strong>116 × 88 × 42.4 mm</strong>，不含外露线束、扎带扣和螺钉头。面盖外廓 102 × 88 mm，板厚 2.4 mm，最长舌片下伸 14 mm，嵌入右侧开口。调理板盒合盖后 68 × 88 × 28.4 mm。主机与杯托的实体体积共 132.66 cm³，辅助盒另加 46.38 cm³。按切片结果和本地耗材价核算成本，详见<a href="docs/bom.csv">总物料表</a>。</p>
+<ul>
+<li>主机用 M3 × 8 mm 盘头机螺钉 8 颗，螺纹螺距 0.5 mm，头下长度 8 mm。其中 4 颗锁主板，另 4 颗锁盖。主板螺钉头下各垫 1 片 M3 绝缘垫片，外径不大于 6.5 mm，厚 0.5 mm。</li>
+<li>两条尼龙扎带各宽 2.5 mm、厚不超过 1.2 mm，长约 100 mm。每路用一条。扣头留在通道外，带身穿过过线台。换线时需另备扎带。</li>
+<li>可选调理盒另需同款螺钉 4 颗。两块调理板各用一片约 3 mm 厚的绝缘泡棉贴固定在干区。先测实际焊脚、插头和线束高度，再确定垫片厚度及位置。</li>
+<li>需要卡尺、M3 × 0.5 盲孔用丝锥、限深工具和匹配螺钉的螺丝刀。建议先在同材料试块上检查 Ø2.5 mm 打印底孔、螺纹啮合和 Ø4.0 mm 盖孔。</li>
+</ul>
+<p>可从 0.4 mm 喷嘴、0.2 mm 层高、4 道外壁、5 层顶底和 20% 填充起试。室温干测可用 PLA 或 PETG。打印收缩、首层扩边、孔径偏差和螺纹强度取决于材料与工艺。先试配，再打印其余零件。所有壁厚和底厚名义值均为 2.4 mm，盖舌片厚 1.8 mm，端部各留 0.9 mm 间隙。过线台与底面一体打印，穿带孔顶部两侧各有 45° 斜面，切片时确认孔内无残留支撑。</p>
+<h2>选件前先核对的尺寸</h2>
+<p><a href="electronics/pins.csv">逐脚数据</a>和模型都按 PCB 左上角为原点。这里的元件框是设计预留投影，不能替代实际料号的公差图。下列余量均未扣除打印误差、装配倾斜与受力变形。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>部位</th>
+<th>本版复核结果</th>
+<th>采购或装配时要量什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nano 和座子</td>
+<td>2 × 15 孔，行距 15.24，脚距 2.54，首末孔中心距 35.56。USB 朝左时，左上 D12、左下 D13，右上 TX、右下 VIN</td>
+<td>预留矩形 44.3 × 19.1，实际兼容板尾部可能超出。量左端孔轴到板端的长度及 PCB 总长，确认右端与 F2 左侧 X 46.44 仍有间隙</td>
+</tr>
+<tr>
+<td>Nano 堆叠</td>
+<td>预览以排母 8.5、露出增高 1.5、模块板厚 1.6 示意，三项合计 11.6</td>
+<td>测实际完全插合后的最高点、模块背面器件与主板间隙、插头包胶穿过 28 × 27 窗所需空间。留出插拔深度，不能让插头顶壳</td>
+</tr>
+<tr>
+<td>直插尾脚</td>
+<td>U1 排母焊孔 Ø1.05，D1–D3 Ø1.00，J1/J2 Ø1.50，R、C、F 均为 Ø0.90</td>
+<td>比对最小成品孔径与最大尾脚截面。圆脚量直径，方脚或扁脚取对角线。假设 0.64 方脚，对角线约 0.905，放入 Ø1.05 孔单边仅剩约 0.072，偏心或孔径下偏差会再减少余量</td>
+</tr>
+<tr>
+<td>C1、C2</td>
+<td>本版为 4.7 µF。TDK FG14X7R1E475KRT00 的 4.5 × 3.0 × 5.5 最大占位已纳入预览。2.50 脚距配 2.54 孔距，居中每脚错位 0.02</td>
+<td>丝印框沿厚度方向单边只余 0.10，检查脚形及本体偏移。C3、C4 仍为 100 nF</td>
+</tr>
+<tr>
+<td>F1、F2</td>
+<td>各预留 8.2 × 3.3。F1 至 C3 框约 1.11，F1 至 R3 右焊盘铜边约 0.62，F2 至 Nano 框约 1.44</td>
+<td>示意体 8 × 3.1 × 8.3，下留 1。量实际脚距、引脚成形、壳体偏移和板上高度。竖直安装，避免压到相邻焊点。投影间距未验证热影响</td>
+</tr>
+<tr>
+<td>J1、J2</td>
+<td>侧进线端子，孔距 5.08，预留 9.6 × 15.24。右侧窗最小横向余量约 2.80。右上垫片至 J1 边约 1.21</td>
+<td>量中脚到两侧塑壳的最大值，以 7.62 为本版参考。量实际螺钉头、线径、进线高度与工具空间。开盖接线，检查两个通道均未夹线</td>
+</tr>
+<tr>
+<td>四孔与柱</td>
+<td>板孔 Ø3.6 配 M3，单边名义余量 0.30。Ø7.6 柱外沿至最近焊盘约 2.316</td>
+<td>先让四颗螺钉同时自由穿入，再轻拧。孔位不合时复查打印比例和柱轴位置，修正或重打底壳，不要强拉主板或扩大焊孔</td>
+</tr>
+</tbody></table></div>
+<h3>先试配，再焊接</h3>
+<ul>
+<li><strong>主板和面盖。</strong> 建议先量最窄处。假设板孔实测最小 Ø3.50、螺钉最大 Ø3.00、四孔同时对正后最大偏心 0.20，仍有 0.05 径向余量。若盖孔最小可通过圆径 3.80、同款螺钉最大偏心 0.30，仍有 0.10 余量。螺钉头应压住盖板，不能陷入盖孔。空装检查每处螺纹和舌片。</li>
+<li><strong>J1 和 J2。</strong> 成品孔 Ø1.50 配 Ø3 铜盘，单侧名义铜环 0.75。0.5 × 1.0 矩形尾脚的角点居中余量约 0.191，比 Ø1.30 孔多 0.100。间隙增大会影响焊接条件。先断电试插全部三脚，观察尾脚是否自然穿入、塑壳能否平稳落位。偏转、成品孔收缩及脚距误差都会减小余量。建议用<a href="mechanical/fit.html">试装测算第 9 项</a>量化组合误差，试焊后复核焊锡填充与支撑。</li>
+<li><strong>误差的适用范围。</strong> 以上是有界假设示例。较大偏差仍可能失配。对照<a href="testing/mech/README.md">装配极限测试</a>检查原有干涉场景、端子、F1/F2、盖舌片与通道。最终以实物测量和试装为准。</li>
+</ul>
+<h3>合盖和插接时的易错点</h3>
+<ul>
+<li><strong>端子倾斜。</strong> 端子脚应垂直、三脚一起自然落位。按 1.6 mm 板厚和<a href="testing/mech/README.md">倾斜算例</a>，假设最小成品孔 Ø1.45、插脚 1.02 × 0.52、节距增加 0.01、平面偏转 0.15°、其余偏心 0.02，入口面定位并绕三脚连线倾斜 1.5°，最小余量约 0.078 mm。Ø1.45 是计算假设，未获板厂保证。多项误差叠加时，名义孔径也可能卡阻。请核实实物脚形和落座，避免斜插后强压。候选端子深 8.15 mm，若要完全落进设计框，沿 X 从塑壳背面到脚轴应为 3.05–4.50 mm，此距离待量。</li>
+<li><strong>插头和线束。</strong> USB 插头包胶即使能穿过窗口，向内伸得太远仍可能碰到 Nano 板边。先在盒外插合，测包胶下肩与板边，再合盖试插。右侧窗高 16 mm，其中能水平跨过台面的净高为 12.4 mm。若导线外径 2 mm，水平直出且不碰台面和盖舌的中心高度范围为 Z 大于 14.6、小于 25.0 mm。实际弯线需留余量，允许线束自然落在台面。</li>
+<li><strong>盖舌和螺钉。</strong> 合盖前看三个舌片是否同时落入侧窗。盖孔能穿入螺钉仍须检查舌片两端和螺钉头下覆盖。板柱盲孔为 8 mm，规定的 M3 × 8 配 0.5 mm 垫片时，末端距孔底 2.10 mm。误用 M3 × 10 且漏垫片会超深 0.40 mm。</li>
+</ul>
+<h3>指示灯的两种安装高度</h3>
+<p>三颗灯均为 Ø5，灯窗 Ø9。三维页可切换高低装观察。在中心对正时，灯顶中心的几何半角约等于 <code>atan(4.5 / (30.4 − 灯顶高度))</code>，高度自 PCB 顶面量。该值只描述遮挡，不代表实际亮度、发光角或完整灯面可见范围。</p>
+<ul>
+<li><strong>低装</strong> 的示例灯顶高 10 mm，距面盖外表面 20.4 mm，几何半角约 12.4°。优先从上方直视。</li>
+<li><strong>可选高装</strong> 将灯顶抬到 22–24 mm，并给每根引脚单独套绝缘套管，共 6 段。此时灯顶距盖底为 6–4 mm，几何半角约 28.2–35.1°。套管参考长度等于目标灯顶高度减灯身高度。逐灯量较短引脚，扣除套管、1.6 mm 板厚和焊尾后仍应留有余量。两脚间距 2.54 mm，套管要能并排放置且不挤压灯脚。先定位、试盖，再焊接。引脚过短、支撑不稳或顶盖时改回低装。</li>
+</ul>
+<p>灯窗的 STL 为 48 边形，最小内切半径约 4.490 mm。若主板和盖相对底壳的刚体错位上限合计 0.80 mm，正上方观察灯顶处 Ø5 mm 假想平圆片仍有约 1.19 mm 径向余量。该估算未计灯脚歪斜或透镜形状。</p>
+<h2>装配与复核</h2>
+<ol>
+<li><strong>先加工，后装板。</strong> 清理打印毛刺，量孔。主盒 8 个柱孔和辅助盒 4 个柱孔为 Ø2.5 mm 光底孔，须先攻 M3 × 0.5 内螺纹。主盒 8 处底孔上沿有 0.35 × 45° 导角。板柱孔深 8 mm，螺钉伸入 5.9 mm，扣除入口导角后理论螺纹覆盖长至多 5.55 mm。主盖螺钉伸入 5.6 mm，扣除导角后至多 5.25 mm。辅助盒柱无此导角。实际啮合还受攻丝深度和螺钉末端影响。限深，避免穿底，清除塑屑。空装螺钉确认无顶底、开裂和滑牙。</li>
+<li><strong>主板就位。</strong> 断开 USB 和线束。主板元件面朝上，USB 朝左，端子朝右，绿、蓝、琥珀三灯位于远侧。先让四孔自然对正，再放绝缘垫片，交叉轻拧四颗螺钉。板应平稳，无翘曲和焊脚触底。</li>
+<li><strong>干区试配。</strong> 先检查 USB 插头能完全插入和退出。按<a href="#hardware">电子说明</a>核对引脚，断电时完成接线。J1、J2 线束从对应侧窗走线，避免压到尖角。断电状态下将线束向右引出，按下节安装扎带。外部另留松弛段，拔插时扶住接头。面盖长舌片在右，短舌片在左，确认无夹线后再装盖。上电干测时从正上方核对三个观察孔和实际灯位，斜视亮度待实测。</li>
+<li><strong>调理盒选装。</strong> 两个 42 × 32 mm 矩形为板卡包络示意，隔板仅用于分区。插头位置、线缆弯曲半径与板底焊脚尚未锁定，因此没有固定孔。先在干区无电试放，确认焊脚、两端插头和线缆不顶壳，再选绝缘背胶固定。盒壁每侧两个开口，各 24 × 23 mm。板或线束放不下时，保留外置绝缘固定方案，避免挤压。</li>
+<li><strong>杯托单独摆放。</strong> 一条凸线为 A 位，两条凸线为 B 位。定位环内径 74 mm，高 10 mm，中心距 85 mm。两只同型平底杯在距底 0–10 mm 范围内外径建议 65–70 mm，杯底均为 Ø65 时，两杯相向滑动后的中心距可能缩至约 76 mm。杯身及上沿建议不超过 Ø74，夹具和出线分别朝外。用空杯检查稳定性，再按<a href="#water">双杯实验说明</a>布置。</li>
+</ol>
+<h3>过线台与扎带</h3>
+<ol>
+<li>每座台从主盒右墙向外伸 14 mm，台宽 17 mm。沿线束方向的台面两端采用 R2.4 mm 圆弧过渡。通道从前向后贯穿台体，净矩形 4.4 × 3.0 mm，斜顶不计入净高。先清毛刺，让扎带自由穿过，建议宽、高各比扎带多留至少 0.5 mm 作试配余量。</li>
+<li>将每路三根线在台上并排，端子到扎带间保留少量松弛。若线径为 2 mm 且按 5.08 mm 间距居中平铺，外线到台侧边尚余 2.42 mm。实际进线中心与焊脚可能不重合，按实物走线，避免扎带强行挤拢三根线。不要把单芯线从带孔中穿过。扎带从台下通道穿入，绕过上方整束线，再在通道外锁住。扣头避开盖板和另一组线。线束应能自然弯曲，绝缘外皮不应出现压痕。</li>
+<li>先开盖轻拉每束外侧线缆，确认端子和裸露线头不移动，端子前不受持续拉力。盖好后检查无夹线。若线径或弯曲半径不合适，调整外部导向，不要靠收紧扎带强行弯折。这个检查只确认走线，无法证明额定抗拉能力。</li>
+</ol>
+<h2>主盒坐标和尺寸</h2>
+<p>顶视，原点为 PCB 左上角，X 向右，Y 向下。Z 从盒体外底向上。尺寸均为 mm。STL 已转为右手打印坐标，面盖已翻面，直接叠放 STL 原点不能得到装配位置。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>位置或尺寸</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主盒外界</td>
+<td>箱体 X 为 −6 到 96，Y 为 −14 到 74，外角 R6。右侧过线台延伸至 X 110</td>
+</tr>
+<tr>
+<td>主板</td>
+<td>90 × 60 × 1.6，板底 Z 10.4，板面 Z 12，盖内面 Z 40。板下 8，板上 28</td>
+</tr>
+<tr>
+<td>板柱</td>
+<td>中心为 (5, 5)、(85, 5)、(5, 55)、(85, 55)，承板面外径 7.6。柱根外径 9.2，在 1.2 高度内收至 7.6。对应板孔 Ø3.6</td>
+</tr>
+<tr>
+<td>盖柱</td>
+<td>X 为 10、80，Y 为 −6、66，四处组合。外径 8.4，盖孔 Ø4.0</td>
+</tr>
+<tr>
+<td>观察窗</td>
+<td>3 × Ø9，中心为 (22, 10)、(40, 10)、(58, 10)</td>
+</tr>
+<tr>
+<td>USB 左窗</td>
+<td>Y 为 16 到 44，Z 为 11 到 38，宽 28 高 27</td>
+</tr>
+<tr>
+<td>J1、J2 右窗</td>
+<td>Y 为 6.5 到 27.5、31.5 到 52.5，Z 均为 10 到 26，每窗宽 21 高 16</td>
+</tr>
+<tr>
+<td>两座过线台</td>
+<td>X 为 96 到 110，Y 为 8.58 到 25.58、33.58 到 50.58。台面 Z 13.6，带孔 X 为 103.2 到 107.6，矩形净高范围 Z 6.4 到 9.4</td>
+</tr>
+</tbody></table></div>
+<h2>本地重建与验证</h2>
+<p>从项目根目录运行。Python 3.9 或更高版本即可，不需要 pip 包。第一条只校验现有文件，第二条重写派生文件。第三条需本机已有 Node.js，可选。第四条在完整项目中运行几何边界测试。</p>
+<pre><code class="language-sh">python3 -B mechanical/check.py
+python3 -B mechanical/build.py
+node mechanical/test_viewer.cjs
+python3 -B testing/mech/run.py
+</code></pre>
+<ul>
+<li><a href="mechanical/build.py">build.py</a> 为主参数源，生成实体、三角面和 STL，并调用 <a href="mechanical/scad.py">scad.py</a>、<a href="mechanical/views.py">views.py</a>、<a href="mechanical/drawing.py">drawing.py</a> 与 <a href="mechanical/template.py">template.py</a>。<a href="mechanical/viewer.tpl">viewer.tpl</a> 仅为模板，直接预览请打开 <a href="mechanical/viewer.html">viewer.html</a>。</li>
+<li><a href="mechanical/W01.scad">W01.scad</a> 可在本地 OpenSCAD 中改参数预览。将 <code>part</code> 设为 <code>main</code>、<code>auxiliary</code> 或 <code>overview</code> 查看装配，设为 <code>case</code>、<code>lid</code>、<code>cup_tray</code>、<code>aux_case</code>、<code>aux_lid</code> 查看单件。预览参数 <code>led_tip</code> 可选 10 或 23。当前 STL 来自 Python 路径，未通过 OpenSCAD 重新编译。修改尺寸后需同步检查图纸文字、元件示意、实物接口及配合。</li>
+<li><a href="mechanical/check.py">check.py</a> 从二进制 STL 回读，检查每边恰好配对、顶点环、单连通分量、欧拉示性数、法向、正体积及三角面相交。将打印姿态还原至装配坐标后，复核 52 处圆环截面、7 个过线窗底角、2 处扎带通道及 3 处盖舌片。</li>
+<li><a href="mechanical/fit.py">fit.py</a> 从嘉立创标准版 PCB JSON 读取 19 个封装及 68 个焊盘，与引脚表逐项核对，再检查 171 对投影包络。它写出的 <a href="mechanical/layout.json">layout.json</a> 用于生成三维元件示意和纸模。单独复制机械目录时会跳过 PCB 比对。<a href="mechanical/validation.json">验证记录</a> 载有本版结果。</li>
+<li><a href="mechanical/test_viewer.cjs">test_viewer.cjs</a> 在本地模拟画布，测试四种模型在合盖和拆分状态下有可见图像，检查高低灯位、六个端子孔、六条平行导线、十组尺寸计算、异常输入和干涉示例。它不验证真实浏览器交互或实体公差。</li>
+</ul>
+<p>当前只完成数字样机和几何检查。没有进行打印、实物装配、载荷、线缆寿命、防护或电气测试。不得用于人体、血液或医疗设备。</p>
+</section><section id="qa"><h1>清流 W01 Rev D · 首件验收记录</h1>
+<p><strong>模板交付时未实测。</strong> 每份记录只对应一台清水教学样机，本轮状态见第 7 节。不能用于人体、动物、血液、体液、医疗管路或临床设备。软件测试、仿真和图纸检查不能代替下列实物记录。</p>
+<p>在本地工程手册中填写，或打印后手写。从目录点击“首件验收”后再打印，支持 <code>:has</code> 选择器的浏览器只会打印本章。每台板、每轮返修分别记录。表单没有提交和自动保存功能。刷新或关闭前请打印或另存到未开启云同步的本地目录，并在打印预览中核对内容是否完整。长备注可填写本地附件编号。</p>
+<p><strong>先断电再换线或换测点。严禁带电短路、用导线跨接 VA 和 VB、绕过保险丝或给端子反向供电。</strong> 发现异常发热、异味、进水、反复复位或供电异常时，立即从干燥安全的 USB 供电端断电，停止该轮检查。前序问题未查明前不进入下一阶段。</p>
+<h2>1　标识与条件</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>记录项</th>
+<th>填写</th>
+<th>记录项</th>
+<th>填写</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>板号和批次</td>
+<td><input size="14" aria-label="板号和批次" autocomplete="off"></td>
+<td>日期和测试编号</td>
+<td><input size="14" aria-label="日期和测试编号" autocomplete="off"></td>
+</tr>
+<tr>
+<td>操作人代号</td>
+<td><input size="14" aria-label="操作人代号" autocomplete="off"></td>
+<td>复核人代号</td>
+<td><input size="14" aria-label="复核人代号" autocomplete="off"></td>
+</tr>
+<tr>
+<td>Nano 型号</td>
+<td><input size="14" aria-label="Nano 型号" autocomplete="off"></td>
+<td>固件构建标识</td>
+<td><input size="14" aria-label="固件构建标识" autocomplete="off"></td>
+</tr>
+<tr>
+<td>万用表编号</td>
+<td><input size="14" aria-label="万用表编号" autocomplete="off"></td>
+<td>环境温度 °C</td>
+<td><input size="14" aria-label="环境温度 °C" autocomplete="off"></td>
+</tr>
+<tr>
+<td>USB 电源和线缆</td>
+<td><input size="14" aria-label="USB 电源和线缆" autocomplete="off"></td>
+<td>串口设备标识</td>
+<td><input size="14" aria-label="串口设备标识" autocomplete="off"></td>
+</tr>
+<tr>
+<td>F1、F2 料号与批次</td>
+<td><input size="14" aria-label="F1、F2 料号与批次" autocomplete="off"></td>
+<td>端子实际料号</td>
+<td><input size="14" aria-label="端子实际料号" autocomplete="off"></td>
+</tr>
+<tr>
+<td>外壳材料与批次</td>
+<td><input size="14" aria-label="外壳材料与批次" autocomplete="off"></td>
+<td>原始记录目录编号</td>
+<td><input size="14" aria-label="原始记录目录编号" autocomplete="off"></td>
+</tr>
+</tbody></table></div>
+<p>每项记录实际数值或简短观察。根据<a href="#hardware">接线指南</a>、器件实物规格和本次测试目标选择结论。“符合”只表示本次检查现象与设计预期一致。读数例值均来自<a href="#analog">电气模型</a>，不能单独作为实板合格限值。未测项目保留“未测”，选配件未装可选“不适用”并记录原因。</p>
+<h2>2　来料与空装</h2>
+<p>先断电试排。检查<a href="mechanical/template.svg">实寸纸模</a>、<a href="electronics/assembly.svg">装配图</a>与实物。记录关键尺寸时使用毫米。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>操作与参考</th>
+<th>实测或记录</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A1 主板</td>
+<td>Rev D，90 × 60 × 1.6，四个 Ø3.60 非金属化孔可同时自由穿入 M3 螺钉</td>
+<td><input size="14" aria-label="A1 主板" autocomplete="off"></td>
+<td><select aria-label="A1结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>A2 排母与方向</td>
+<td>两条 1×15，排距 15.24。USB 左，四角为左上 D12、左下 D13、右上 TX、右下 VIN</td>
+<td><input size="14" aria-label="A2 排母与方向" autocomplete="off"></td>
+<td><select aria-label="A2结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>A3 端子试配</td>
+<td>3 位，脚距 5.08，朝右。镀后成品孔 Ø1.50，偏离 1729131 推荐 Ø1.30。量最小孔径和脚截面，三脚垂直试插</td>
+<td><input size="14" aria-label="A3 端子试配" autocomplete="off"></td>
+<td><select aria-label="A3结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>A4 PPTC</td>
+<td>F1 和 F2 各一只，均未被旁路。记录与 R3、C3、Nano 板尾的最小实物间隙</td>
+<td><input size="14" aria-label="A4 PPTC" autocomplete="off"></td>
+<td><select aria-label="A4结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>A5 三灯</td>
+<td>从左至右绿、蓝、琥珀，阳极在右。记录三只灯顶高度。高装参考 22–24，每脚独立绝缘</td>
+<td><input size="14" aria-label="A5 三灯" autocomplete="off"></td>
+<td><select aria-label="A5结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>A6 机壳</td>
+<td>板下 8、板上 28。两座 17 宽过线台，R2.4 圆角，穿带净空 4.4 × 3.0。检查焊尾、USB 插拔、工具和盖舌，合盖不压线或碰灯</td>
+<td><input size="14" aria-label="A6 机壳" autocomplete="off"></td>
+<td><select aria-label="A6结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>A7 紧固</td>
+<td>主板 4 颗、主盖 4 颗 M3 × 8。板上绝缘垫片 4 片，厚 0.5，外径 ≤6.5。无顶穿、翘板或滑牙</td>
+<td><input size="14" aria-label="A7 紧固" autocomplete="off"></td>
+<td><select aria-label="A7结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>A8 焊接</td>
+<td>R4、R6 各 4.7 kΩ，R5、R7 各 22 kΩ。C1、C2 为 4.7 µF，C3、C4 为 100 nF，均 X7R、±10%。无焊桥、虚焊、散丝、金属屑或过长焊尾</td>
+<td><input size="14" aria-label="A8 焊接" autocomplete="off"></td>
+<td><select aria-label="A8结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>A9 端子试焊</td>
+<td>按板厂成品孔差、实际脚形和样板焊接工艺，记录六处孔壁填充、铜盘、塑壳落座及机械支撑。Ø1.45 仅为计算低限假设</td>
+<td><input size="14" aria-label="A9 端子试焊" autocomplete="off"></td>
+<td><select aria-label="A9结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+</tbody></table></div>
+<h2>3　断电电阻检查</h2>
+<p>拔下 USB，取下 Nano，拆掉所有外部信号线和模块。先确认电容已放电再用电阻挡。输入对地有 4.7 µF，读数可能缓慢变化，稳定后再记。低阻项目扣除表笔电阻。初始 PPTC 电阻受温度、焊接和恢复历史影响。测量记录优先于蜂鸣提示。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>记录项</th>
+<th>填写</th>
+<th>记录项</th>
+<th>填写</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>表笔电阻 Ω</td>
+<td><input size="14" aria-label="表笔电阻 Ω" autocomplete="off"></td>
+<td>PPTC 冷却时间或历史</td>
+<td><input size="14" aria-label="PPTC 冷却时间或历史" autocomplete="off"></td>
+</tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>操作与参考</th>
+<th>实测或记录</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B1 公共地</td>
+<td>J1.1、J2.1 与 U1.4、U1.29 互通，记最大电阻 Ω</td>
+<td><input size="14" aria-label="B1 公共地" autocomplete="off"></td>
+<td><select aria-label="B1结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>B2 电源对地</td>
+<td>V5、VA、VB 分别对 GND，无持续低阻短路，记录三项或附件号</td>
+<td><input size="14" aria-label="B2 电源对地" autocomplete="off"></td>
+<td><select aria-label="B2结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>B3 F1</td>
+<td>U1.27 到 J1.2，初始约 7.3–11.1 Ω</td>
+<td><input size="14" aria-label="B3 F1" autocomplete="off"></td>
+<td><select aria-label="B3结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>B4 F2</td>
+<td>U1.27 到 J2.2，初始约 7.3–11.1 Ω</td>
+<td><input size="14" aria-label="B4 F2" autocomplete="off"></td>
+<td><select aria-label="B4结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>B5 两正极间</td>
+<td>仅用断电电阻挡测 J1.2 到 J2.2，约等于 B3 与 B4 之和，记录 Ω</td>
+<td><input size="14" aria-label="B5 两正极间" autocomplete="off"></td>
+<td><select aria-label="B5结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>B6 输入串联</td>
+<td>J1.3 到 U1.19 和 J2.3 到 U1.20，各约 4.7 kΩ，依次记 A、B</td>
+<td><input size="14" aria-label="B6 输入串联" autocomplete="off"></td>
+<td><select aria-label="B6结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>B7 节点下拉</td>
+<td>U1.19、U1.20 各自对地约 22 kΩ，依次记 A、B</td>
+<td><input size="14" aria-label="B7 节点下拉" autocomplete="off"></td>
+<td><select aria-label="B7结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>B8 输入总阻</td>
+<td>J1.3、J2.3 各自对地约 26.7 kΩ，依次记 A、B</td>
+<td><input size="14" aria-label="B8 输入总阻" autocomplete="off"></td>
+<td><select aria-label="B8结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+</tbody></table></div>
+<h2>4　首次上电与无液体自检</h2>
+<p>给 Nano 写入<a href="#firmware">采集固件</a>，断电核对方向后插入排母。每个电压测点均在断电状态预夹绝缘测试线，确认表笔在 COM 和电压插孔，选择直流电压挡，再通 USB。禁止把电流挡跨接在电源两端。记录相对 GND 的电压。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>记录项</th>
+<th>填写</th>
+<th>记录项</th>
+<th>填写</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>空载 V5 / V</td>
+<td><input size="14" aria-label="空载 V5 / V" autocomplete="off"></td>
+<td>空载 VA、VB / V</td>
+<td><input size="14" aria-label="空载 VA、VB / V" autocomplete="off"></td>
+</tr>
+<tr>
+<td>同源上、下臂实测 Ω</td>
+<td><input size="14" aria-label="同源上、下臂实测 Ω" autocomplete="off"></td>
+<td>双路、单路中点电压 V</td>
+<td><input size="14" aria-label="双路、单路中点电压 V" autocomplete="off"></td>
+</tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>操作与参考</th>
+<th>实测或记录</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C1 空载供电</td>
+<td>VA、VB 均应接近 V5。记录偏差及温升观察</td>
+<td><input size="14" aria-label="C1 空载供电" autocomplete="off"></td>
+<td><select aria-label="C1结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>C2 启动状态</td>
+<td>绿灯常亮，完整组蓝灯亮约 20 ms，目标每秒 10 次。避免近距离直视。空载稳定后若任一路最低读数 ≤5，黄灯亮</td>
+<td><input size="14" aria-label="C2 启动状态" autocomplete="off"></td>
+<td><select aria-label="C2结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>C3 串口来源</td>
+<td>只开一个 38400 8N1 接收程序，核对十列和 CRC。确认来自本板，排除演示、模拟串口及接入片段</td>
+<td><input size="14" aria-label="C3 串口来源" autocomplete="off"></td>
+<td><select aria-label="C3结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+</tbody></table></div>
+<p>每次换线先拔 USB。D1 全空载，不接分压器。D2–D4 用两只额外的 1 kΩ、±1% 电阻串接于 J1.2 和 J1.1 之间。J2.2 留空。只按表将相应 IN 接到分压中点，不接传感器或电位器。每次上电后建议先留 5 s，确认连续新数据稳定，再记典型值、flags 与灯光。板上电容经 22 kΩ 下拉放电，标称时间常数 103.4 ms。漏电可能使空载计数高于 5。以下示例用模拟 ADC 每次向下取整。不同接法分别保存。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>接法与预计 A0 / A1</th>
+<th>实测 A0</th>
+<th>实测 A1</th>
+<th>flags / 黄灯</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D1 全空载，近 0 / 近 0，常见 5</td>
+<td><input size="6" aria-label="D1 A0" autocomplete="off"></td>
+<td><input size="6" aria-label="D1 A1" autocomplete="off"></td>
+<td><input size="8" aria-label="D1 flags 与黄灯" autocomplete="off"></td>
+<td><select aria-label="D1结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>D2 两 IN 接中点，404 / 404，常见 0</td>
+<td><input size="6" aria-label="D2 A0" autocomplete="off"></td>
+<td><input size="6" aria-label="D2 A1" autocomplete="off"></td>
+<td><input size="8" aria-label="D2 flags 与黄灯" autocomplete="off"></td>
+<td><select aria-label="D2结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>D3 仅 J2.3 接中点，近 0 / 412，常见 1</td>
+<td><input size="6" aria-label="D3 A0" autocomplete="off"></td>
+<td><input size="6" aria-label="D3 A1" autocomplete="off"></td>
+<td><input size="8" aria-label="D3 flags 与黄灯" autocomplete="off"></td>
+<td><select aria-label="D3结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>D4 仅 J1.3 接中点，412 / 近 0，常见 4</td>
+<td><input size="6" aria-label="D4 A0" autocomplete="off"></td>
+<td><input size="6" aria-label="D4 A1" autocomplete="off"></td>
+<td><input size="8" aria-label="D4 flags 与黄灯" autocomplete="off"></td>
+<td><select aria-label="D4结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+</tbody></table></div>
+<p>断电拆掉分压器，再给两路各接一个 B10k 电位器。两固定端接本路 + 和 G，滑端接本路 IN。仅调绝缘旋钮。各记录低端、电气中点和高端的计数，参考约 0、385、842。另一通道保持不动，记录它的实际变化。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>调节通道</th>
+<th>低 / 中 / 高</th>
+<th>另一通道变化</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>D5 只调 A</td>
+<td><input size="15" aria-label="D5 只调 A 三点读数" autocomplete="off"></td>
+<td><input size="12" aria-label="D5 只调 A 另一通道变化" autocomplete="off"></td>
+<td><select aria-label="D5 只调 A结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>D6 只调 B</td>
+<td><input size="15" aria-label="D6 只调 B 三点读数" autocomplete="off"></td>
+<td><input size="12" aria-label="D6 只调 B 另一通道变化" autocomplete="off"></td>
+<td><select aria-label="D6 只调 B结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+</tbody></table></div>
+<h2>5　连续采样与本地文件</h2>
+<p>固定两个输入，记下计划记录时长，启动连续采集。接收格式为 <code>seq,ms,a0,a1,flags,min0,max0,min1,max1,crc16</code>，每行含 CRLF。用<a href="dashboard/index.html">观察台</a>核对校验、均值、极值和标记，确认串口确有新数据。蓝灯只表示采完一组，不能证明电脑收到。</p>
+<ul>
+<li>组起点目标间隔 100 ms，每组 16 对，目标间隔 6.25 ms，共约 94 ms。两个通道各保留 16 个读数。A0 低、A0 高、A1 低、A1 高分别计 1、2、4、8。最低值 ≤5 计低，最高值 ≥1018 计高，同一路可同时计入两项。均值处于中间也可能亮黄灯。不要主动施加异常电压。</li>
+<li>采样计时或 ADC 返回值异常会丢组，亮黄灯、不闪蓝灯。发送缓冲余量不足时也会跳过整行，灯仍按完整组更新。仅凭缺样不能确定原因。若需记录灯态与串口差异，使用第 7 节附件号。</li>
+<li>序号连续但板上组起点相隔超过 180 ms 时观察页计为长间隔。缺样和丢弃可能重合，分别记录。开串口首组等待超过 3.5 s 或采集中超过 450 ms 无有效更新时，另记静默次数及恢复情况。每组仅覆盖约 94 ms，范围提示不能用于证明信号持续正常。导出文件不含提示与异常统计，接入片段需另存。</li>
+<li>逐路记录连续低值。3 组各自最大值均 ≤5 触发，3 组各自最小值均 &gt;5 解除。缺样、长间隔、静默、乱序或复位会中断判断。干测空载或旋钮零位触发不证明断线。详见<a href="#display">观察台说明</a>。</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>记录项</th>
+<th>填写</th>
+<th>记录项</th>
+<th>填写</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>计划时长 / s</td>
+<td><input size="14" aria-label="计划时长 / s" autocomplete="off"></td>
+<td>实录时长 / s</td>
+<td><input size="14" aria-label="实录时长 / s" autocomplete="off"></td>
+</tr>
+<tr>
+<td>首序号 / 末序号</td>
+<td><input size="14" aria-label="首序号 / 末序号" autocomplete="off"></td>
+<td>首 ms / 末 ms</td>
+<td><input size="14" aria-label="首 ms / 末 ms" autocomplete="off"></td>
+</tr>
+<tr>
+<td>有效样本数</td>
+<td><input size="14" aria-label="有效样本数" autocomplete="off"></td>
+<td>缺样数</td>
+<td><input size="14" aria-label="缺样数" autocomplete="off"></td>
+</tr>
+<tr>
+<td>长间隔次数</td>
+<td><input size="14" aria-label="长间隔次数" autocomplete="off"></td>
+<td>丢弃行数</td>
+<td><input size="14" aria-label="丢弃行数" autocomplete="off"></td>
+</tr>
+<tr>
+<td>范围提示组数</td>
+<td><input size="14" aria-label="范围提示组数" autocomplete="off"></td>
+<td>接入片段行数</td>
+<td><input size="14" aria-label="接入片段行数" autocomplete="off"></td>
+</tr>
+<tr>
+<td>A0 连续低值段数</td>
+<td><input size="14" aria-label="A0 连续低值段数" autocomplete="off"></td>
+<td>A1 连续低值段数</td>
+<td><input size="14" aria-label="A1 连续低值段数" autocomplete="off"></td>
+</tr>
+<tr>
+<td>静默次数</td>
+<td><input size="14" aria-label="静默次数" autocomplete="off"></td>
+<td>恢复或中断记录号</td>
+<td><input size="14" aria-label="恢复或中断记录号" autocomplete="off"></td>
+</tr>
+<tr>
+<td>接入片段文件号</td>
+<td><input size="14" aria-label="接入片段文件号" autocomplete="off"></td>
+<td>串口来源佐证编号</td>
+<td><input size="14" aria-label="串口来源佐证编号" autocomplete="off"></td>
+</tr>
+<tr>
+<td>CSV 文件编号</td>
+<td><input size="14" aria-label="CSV 文件编号" autocomplete="off"></td>
+<td>复测文件编号</td>
+<td><input size="14" aria-label="复测文件编号" autocomplete="off"></td>
+</tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>操作与参考</th>
+<th>实测或记录</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>E1 连续性</td>
+<td>检查序号和板上时间，记录缺样、长间隔、错行或复位现象。原因不明时注明待查，不得填零补行</td>
+<td><input size="14" aria-label="E1 连续性" autocomplete="off"></td>
+<td><select aria-label="E1结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>E2 文件回读</td>
+<td>断开串口并手动导出至未同步目录。核对表头、行数、首末序号和抽样数值，核对后再点“已核对文件”。重新导入核对 CRC，来源通常变成“CSV · 来源待核”</td>
+<td><input size="14" aria-label="E2 文件回读" autocomplete="off"></td>
+<td><select aria-label="E2结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>E3 重连</td>
+<td>重开串口另建记录，核对复位和启动片段处理，前后两轮数据不混合</td>
+<td><input size="14" aria-label="E3 重连" autocomplete="off"></td>
+<td><select aria-label="E3结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>E4 低值判断</td>
+<td>核对 A0、A1 全低段的起止序号、解除或中断情况。保留原始记录，关闭范围筛选查看解除行。未观察到事件时如实记录</td>
+<td><input size="14" aria-label="E4 低值判断" autocomplete="off"></td>
+<td><select aria-label="E4结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+</tbody></table></div>
+<h2>6　可选模块及双杯准备</h2>
+<p>只有前面的供电、接线和采集异常全部排除后才进行本阶段。断电移除干测附件，按<a href="#water">双杯实验</a>检查两套 SEN0244。先核对<a href="electronics/harness.svg">偏置线图</a>和<a href="#harness">模块双向驱动要求</a>。模块输出负载未确认前不接入。下表 F1–F8 为验收项目编号。先完成 F5–F8 的断电与资料核对，再在无液体环境验证模块供电，再断电移除测试线并合盖。PPTC 压降算例不能替代实际电压测量。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>记录项</th>
+<th>填写</th>
+<th>记录项</th>
+<th>填写</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模块及探头 A 编号</td>
+<td><input size="14" aria-label="模块及探头 A 编号" autocomplete="off"></td>
+<td>模块及探头 B 编号</td>
+<td><input size="14" aria-label="模块及探头 B 编号" autocomplete="off"></td>
+</tr>
+<tr>
+<td>带载 V5 / V</td>
+<td><input size="14" aria-label="带载 V5 / V" autocomplete="off"></td>
+<td>环境温度复测 °C</td>
+<td><input size="14" aria-label="环境温度复测 °C" autocomplete="off"></td>
+</tr>
+<tr>
+<td>带载 VA / V</td>
+<td><input size="14" aria-label="带载 VA / V" autocomplete="off"></td>
+<td>带载 VB / V</td>
+<td><input size="14" aria-label="带载 VB / V" autocomplete="off"></td>
+</tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>操作与参考</th>
+<th>实测或记录</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F1 模块极性</td>
+<td>1 负接 G，2 正接本路 +，3 模拟经 HS 到偏置结点，结点回 IN。探头仅接匹配转接板</td>
+<td><input size="14" aria-label="F1 模块极性" autocomplete="off"></td>
+<td><select aria-label="F1结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>F2 模块供电</td>
+<td>分别核对两路带载电压。SEN0244 标称供电 3.3–5.5 V。检查接头松动、异常压降和发热</td>
+<td><input size="14" aria-label="F2 模块供电" autocomplete="off"></td>
+<td><select aria-label="F2结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>F3 线束与合盖</td>
+<td>干区绝缘固定，每路三线平铺，一条 2.5 宽扎带，扣头留在通道外，无压痕或夹线。线缆下弯，辅助盒另用 4 颗 M3 × 8</td>
+<td><input size="14" aria-label="F3 线束与合盖" autocomplete="off"></td>
+<td><select aria-label="F3结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>F4 干湿分区</td>
+<td>杯托另置接水盘，A 一条凸线接 J1，B 两条凸线接 J2。仅允许探头指定部分浸液，两杯不连通</td>
+<td><input size="14" aria-label="F4 干湿分区" autocomplete="off"></td>
+<td><select aria-label="F4结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>F5 线束绝缘</td>
+<td>模块侧 HS、HB 逐路独立固定。检查两端针序、正负线端到端连通、无短接和无裸露。测阻前线束两端均脱离板卡</td>
+<td><input size="14" aria-label="F5 线束绝缘" autocomplete="off"></td>
+<td><select aria-label="F5结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>F6 线端 HS</td>
+<td>独立水样线的 SIG 至回板 IN 线端各约 4.7 kΩ，依次记录 A、B，不得直接短接</td>
+<td><input size="14" aria-label="F6 线端 HS" autocomplete="off"></td>
+<td><select aria-label="F6结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>F7 线端 HB</td>
+<td>独立水样线的本路 V+ 至回板 IN 线端各约 100 kΩ，SIG 到 V+ 各约 104.7 kΩ。依次记录 A、B 或附件号</td>
+<td><input size="14" aria-label="F7 线端 HB" autocomplete="off"></td>
+<td><select aria-label="F7结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+<tr>
+<td>F8 输出驱动</td>
+<td>记录两路模块能吸收及提供所需电流的证据和适配结论。3–6 mA 整机耗流不能作证明，未确认则停止双杯准备</td>
+<td><input size="14" aria-label="F8 输出驱动" autocomplete="off"></td>
+<td><select aria-label="F8结论" autocomplete="off"><option>未测</option><option>符合</option><option>复查</option><option>不适用</option></select></td>
+</tr>
+</tbody></table></div>
+<p>模型下，模块 SIG 为 0 V 通常为 30–33 计数。偏置结点回主板 IN 的信号线断开，且节点漏电在 ±0.30 µA 内时约为 0–1。若 SIG 在 HS 前断开且 HB 仍有电，可能保留 171–181 而漏报。若 HB 断开且 SIG 为 0 V，则可能误报。不得带电断线或短接来重现模型。</p>
+<h2>7　问题闭环与结论</h2>
+<p>有未查明问题时保持断电。返修后另开记录，重复受影响步骤。若仅做干测，注明未装模块和未进行的项目。样机记录只适用于所列配置，不能作为医疗、安全认证或性能标定文件。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>记录项</th>
+<th>填写</th>
+<th>记录项</th>
+<th>填写</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>异常步骤与附件号</td>
+<td><input size="14" aria-label="异常步骤与附件号" autocomplete="off"></td>
+<td>原因及处置编号</td>
+<td><input size="14" aria-label="原因及处置编号" autocomplete="off"></td>
+</tr>
+<tr>
+<td>返修或复测编号</td>
+<td><input size="14" aria-label="返修或复测编号" autocomplete="off"></td>
+<td>未测项目及原因</td>
+<td><input size="14" aria-label="未测项目及原因" autocomplete="off"></td>
+</tr>
+<tr>
+<td>操作人确认及日期</td>
+<td><input size="14" aria-label="操作人确认及日期" autocomplete="off"></td>
+<td>复核人确认及日期</td>
+<td><input size="14" aria-label="复核人确认及日期" autocomplete="off"></td>
+</tr>
+</tbody></table></div>
+<p>本轮记录状态　<select aria-label="本轮记录结论" autocomplete="off"><option>未实测</option><option>部分完成，待补测</option><option>异常停用，待复查</option><option>已完成所列干测</option><option>已完成干测和双杯准备</option></select></p>
+</section><section id="water"><h1>清流 W01 Rev D · 双杯扩散教学实验</h1>
+<p>把一只装食盐水的教学膜袋放入清水，另一只装清水的同规格膜袋放入另一杯清水。<strong>两支探头分别浸在两只杯子的袋外水中。</strong> 比较两个杯子随时间的变化，观察试验杯外液的信号是否比空白杯上升得更明显。</p>
+<p>这是一项开放杯、无泵、常压的物理教学实验。只用清水、食盐和教学耗材，不使用任何生物样本。禁止接入人体、动物、血液、体液、医疗管路或临床设备。W01 只记录原始 ADC 计数。它不能测量临床清除率、超滤量或治疗效果。</p>
+<h2>1　先选实验方式</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>手头的材料</th>
+<th>可以做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>只有电脑</td>
+<td>打开<a href="dashboard/index.html">本地观察页</a>查看“合成演示”。6,001 组合成数据每隔 100 ms 一组，首末相隔 10 分钟</td>
+</tr>
+<tr>
+<td>已装好采集板</td>
+<td>按<a href="#hardware">接线指南</a>做无液体自检，用同一电压观察两路偏差，或用两个电位器独立改变信号</td>
+</tr>
+<tr>
+<td>采集板和两套模拟测量模块</td>
+<td>完成干测，核实模块输出驱动、偏置线和干湿分区后，再按下文比较两杯外液</td>
+</tr>
+</tbody></table></div>
+<h3>量杯子和夹具</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>材料</th>
+<th>选型和试装要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>两只同型透明敞口平底杯</td>
+<td>在杯底以上 0–10 mm 的定位段量外径，建议 65–70 mm。杯身最宽处及上沿外径建议不超过 74 mm。两只杯都要容得下水、探头和膜袋，并留出防溢空间</td>
+</tr>
+<tr>
+<td>两支探头与配套模块</td>
+<td>每杯一套 DFRobot SEN0244 模拟转接板与配套探头。各配一只绝缘探头夹，夹口能夹住杯沿并稳固线缆，避免压伤引线。夹柄、探头出线朝两杯外侧</td>
+</tr>
+<tr>
+<td>两根远端偏置水样线</td>
+<td>每路在转接板侧装一只 HS 4.7 kΩ 和一只 HB 100 kΩ，分别绝缘、固定。两路各自使用本路供电，避免把板上 22 kΩ 下拉装到线端</td>
+</tr>
+<tr>
+<td>两只教学用半透膜袋</td>
+<td>选同批次、允许小离子透过的教学袋。按产品说明核对预处理、装液量和封口方式。每个开放袋口配一只宽度匹配的封袋夹。夹具不要挤占探头位置或跨接两杯</td>
+</tr>
+<tr>
+<td>独立接水盘</td>
+<td>平整内底大于 170 × 88 mm，弧形转角也要让<a href="mechanical/viewer.html">定位托</a>放平。下方示例的两杯和两袋共含 320 mL 液体，放入托具后仍要有足够的接水空间并留出余量</td>
+</tr>
+<tr>
+<td>其他</td>
+<td>另备量具、配液容器、清水、普通食盐、分开的冲洗用水和擦拭用品。用量及可选件见<a href="docs/bom.csv">物料表</a></td>
+</tr>
+</tbody></table></div>
+<p><strong>先用空杯试装。</strong> 定位环内径 74 mm，杯位中心距 85 mm。若两杯定位段外径均为 65 mm，向内滑动时每杯最多可移动约 4.5 mm，两杯中心距可缩至约 76 mm。两只外径 74 mm 的杯子此时只剩约 2 mm 间隔。请在断电状态下放入空杯和夹具，检查杯底是否坐稳、杯沿是否相碰、线束会不会拉翻杯子。若有干涉，先更换杯子或夹具。可用<a href="mechanical/template.svg">实寸纸模</a>核对方向，用<a href="mechanical/fit.html">试装测算</a>第 6 项估算余量。</p>
+<h2>2　干湿分区与断电接线</h2>
+<p><strong>先完成无液体自检。拔下 USB，拆除电位器或测试分压线，再接两套测量模块。</strong> 任何换线、移动杯子或调整探头的操作都要先断电。仅通过 Nano 的 USB 口供电。先在干燥工作台完成接线和端子检查，盛水容器留在另一处。</p>
+<p><strong>水样线先在干区核验。</strong> 参考<a href="electronics/harness.svg">偏置线图</a>及<a href="#hardware">断电检查</a>，核对转接板针号、线束两端和电阻。偏置会改变输出负载，先确认模块 SIG 既能吸收也能输出所需电流。仅凭模块整机耗流无法判断，未确认时继续无模块干测。先在无液体环境完成<a href="#qa">首件记录</a>里模块供电、绝缘和装配检查，再拔 USB、移除测试线和合盖。</p>
+<ol>
+<li><strong>确认端子方向。</strong> 从主板元件面看，USB 朝左，右上为 J1，右下为 J2。两组端子从上到下均为 <code>G</code>、<code>+</code>、<code>IN</code>，前两根接本路转接板的 1 负、2 正。模块的 3 脚 SIG 经 HS 接偏置结点，本路模块侧 V+ 经 HB 接同一结点，再从结点引一根线到 IN。两只电阻必须在转接板一端，不能用跳线直连 SIG 和 IN。J1 的 <code>+</code> 是 VA，J2 的 <code>+</code> 是 VB。两路各接自己的模块，禁止并接正极、并接信号输出或向端子反向供电。按实物编号辨认线序，不能只看线色。</li>
+<li><strong>确认探头配对。</strong> 每支探头插入本路转接板的专用接口，不能直接接主板。对照<a href="mechanical/labels.svg">接线卡</a>和<a href="#hardware">电气说明</a>逐根检查。分别固定两块转接板。主机右侧每座 17 mm 宽的过线台用一条扎带整理一束三芯线，带身穿过 4.4 × 3.0 mm 通道，扣头留在通道外，端子前留少许松弛。轻拉确认无松脱、压痕或散丝，合盖时不夹线。</li>
+<li><strong>固定干区。</strong> 电脑、主机、转接板、USB 和全部电缆接头放在不会被液体溅到或线束拖动的干燥平面。两路共用上游电源和地。支路自恢复保险丝没有电气隔离功能。盒体和泡棉贴均不防水。不要将电子部件放在杯上方、杯托内或接水盘内。</li>
+<li><strong>布置湿区。</strong> 两杯与定位托放在单独的接水盘里。定位托只能限位，不能接住溢水。探头线在进入干区前向下留一段弯，让可能的滴水落回接水盘。仅让探头允许浸水的部分接触液体。两杯之间不要有液桥或跨杯金属物件。每杯只放一支探头，两支探头保持同样深度，避开杯壁、杯底、膜袋和气泡。</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>杯位</th>
+<th>主板通道</th>
+<th>袋外</th>
+<th>袋内</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一条凸线，A 试验杯</td>
+<td>J1 → A0 → <code>a0</code></td>
+<td>清水，探头 A</td>
+<td>食盐水</td>
+</tr>
+<tr>
+<td>两条凸线，B 空白杯</td>
+<td>J2 → A1 → <code>a1</code></td>
+<td>同批同量清水，探头 B</td>
+<td>同批清水</td>
+</tr>
+</tbody></table></div>
+<h2>3　进行一次对照观察</h2>
+<p>下面的体积与时间是课堂演示示例，可按杯子、膜袋和探头的实际尺寸成对调整。两杯的外液量、两袋的内液量、膜面积、温度、浸入深度及观察时长都应尽量一致。</p>
+<ol>
+<li><strong>先备清水。</strong> 在两杯中各量入 150 mL 同批、同温的清水。若探头不能按说明浸入或杯口余量不足，先换合适的杯子或等量调整。用另外的清水预处理膜袋，避免预处理液进入实验杯。</li>
+<li><strong>分开装袋。</strong> 先给 B 袋装入 10 mL 清水并封好。另取容器，把 0.5 g 普通食盐溶于清水并加水至总量 100 mL，取 10 mL 装入 A 袋并封好。不要把食盐直接加入试验杯。两袋均留出松弛空间，封口不能有可见渗漏。用各自独立的新鲜清水快速冲洗袋外表，避免携带盐滴。两袋、夹具和冲洗用水不要互换。</li>
+<li><strong>记下放袋前的基线。</strong> 断电状态下把两支探头固定在各自杯中，膜袋暂不入杯。确认线缆有余量、干区无水、双手干燥后接入 USB。关闭占用串口的其他程序，在支持 Web Serial 的桌面浏览器打开<a href="dashboard/index.html">观察页</a>，点“连接串口”并确认来源显示“串口采集中”。核对确实选中了本次实物。上电或复位后先留数秒，再等两路稳定，按板上毫秒保留至少 30 s 连续有效的放袋前数据。正常每秒约 10 组，若严格每 100 ms 一组，首末相隔 30 s 共 301 组。若两路本来就有较大差异，先在干区断电，再排查污染、探头位置、气泡及通道偏差。</li>
+<li><strong>放入膜袋。</strong> 用绝缘夹具将两袋尽量同时放入对应杯中，记录放袋时的 <code>seq</code> 或相对时间。不要用手接触液体或带水碰触电子设备。保证两袋有效浸入面积相近，袋体与探头保持间隔，不挤压、不晃动。若需要调整接线或探头，请先断电。已放袋的杯水不能作为下一次基线，换新水和同规格膜袋重新开始。</li>
+<li><strong>保持条件不变。</strong> 两杯一起静置观察，例如先记录 15 分钟，正常约 9,000 个采样间隔。避免只搅动其中一杯，记录碰撞、移动、升温、溢出等事件。发现袋口滴漏、破袋或两杯混液时终止这一轮，换新水和同规格袋重新开始。</li>
+<li><strong>结束和清理。</strong> 点击“断开串口”，然后在干区拔下 USB。按需点击“导出 CSV”，保存至未开启云同步的本地目录。打开下载文件，核对行数、首末序号和抽样数值，有接入片段时点“导出接入片段”，另行核对。确认后再点“已核对文件”。关闭页面会丢失未导出的记录。最后取出两支探头，按模块说明分别冲洗、晾干。实验水和耗材不供饮食使用。</li>
+</ol>
+<p><strong>如发生洒水、设备进液、异常发热或反复复位，立即停止实验。</strong> 仅在干燥、可安全操作的电源端断电，避免触碰潮湿的插头或电路。未确认干燥和电路状态前不要重新上电。</p>
+<h2>4　如何读图</h2>
+<p>先核对数据来源。页面默认的“合成演示”只能用于熟悉操作。Rev D 串口为 <strong>38400 8N1</strong>，十列表头为 <code>seq,ms,a0,a1,flags,min0,max0,min1,max1,crc16</code>。CRC 校验能发现部分传输或文件错误，不能证明数据来自实物。若开串口引发复位、序号重启或中途断开，分段记录，不要把断点两侧当成同一轮。单独导出的接入片段不用于基线。主文件只保留有效数据，另记放袋序号、探头编号、缺样、丢弃、静默和低值事件。留存原始 SERIAL 与独立的 STARTUP 文件。重新导入通常显示“CSV · 来源待核”，旧十列文件也无法证明板卡版本。详见<a href="#display">观察台说明</a>。</p>
+<p><strong>先看均值，再看极值。</strong> 主线 <code>a0</code>、<code>a1</code> 为每组各 16 个有效读数的舍入均值，浅色竖线显示各组的最小值和最大值。目标组间隔 100 ms，每组按 6.25 ms 间隔采 16 对，覆盖约 94 ms。蓝灯每完成一组亮约 20 ms，避免近距离直视。任一有效读数 ≤5 或 ≥1018 即置位 <code>flags</code>，即使均值居中也会有提示。黄灯还可能表示采样窗口异常，该组没有串口记录。输入滤波和采样间隔都会延迟显示，不能用单点时间确定扩散开始的瞬间。详见<a href="#firmware">固件说明</a>及<a href="#analog">响应计算</a>。</p>
+<p><strong>连续低值另看观察台。</strong> A0、A1 分开判断。连续 3 组各自最大值均 ≤5，显示“疑似断线或对地短路”，持续低值段只计一次。连续 3 组各自最小值均 &gt;5 才解除。关闭范围提示筛选可查看解除行。缺样、长间隔、静默、乱序或复位会中断判断，中断不等于恢复。出现提示时暂停解释该段数据，先在干区断电检查。严禁带电拔插和短接模拟故障。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th><a href="#harness">偏置线模型</a>中的情况</th>
+<th>可能的观察</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模块 SIG 正常为 0 V</td>
+<td>正常连接时约 30–33 计数，低离子水不能简单等同于回板线断开</td>
+</tr>
+<tr>
+<td>偏置结点至 IN 持续断开</td>
+<td>假设漏电在 ±0.30 µA 内，稳态约 0–1。事件到第三组末个理想 A0 的时间约 0.429–0.905 s，取决于原输出和电路条件，未计串口与浏览器延迟</td>
+</tr>
+<tr>
+<td>SIG 到 HS 之间断开，HB 仍有电</td>
+<td>约 171–181，可能漏报，不能把上跳直接解释为扩散</td>
+</tr>
+<tr>
+<td>HB 自身开路且 SIG 为 0 V</td>
+<td>可降到 0，可能误报。模块掉电、未装偏置或接地异常也会使判断失效</td>
+</tr>
+</tbody></table></div>
+<p>这些数值仅涵盖模型条件。短时接触不良、额外漏电、探头侧故障可能没有低值提示。即使页面没有警告，也要核对信号、器件和实验条件。</p>
+<p><strong>比较相同时间窗。</strong> 页面变化量以各自第一组为起点。做对照时，在导出文件中分别取放袋前最后 30 s 和本轮结束前最后 30 s 的稳定数据。用板上 <code>ms</code> 对齐两路，两个窗口取相同长度和一致的边界规则。序号连续但相隔超过 180 ms 属于长间隔。连接首组等待超过 3.5 s，或采集中超过 450 ms 无有效新组，页面会提示“串口暂无更新”。另记这些现象，CSV 重导入无法还原电脑端静默。若比较窗口内缺样、长间隔、复位或静默，标出中断，必要时重做，不能补零。先查清范围提示，再对各自窗口内的 <code>a0</code>、<code>a1</code> 分别求平均。</p>
+<pre><code class="language-text">试验杯变化 ΔA = A0 终点均值 − A0 基线均值
+空白杯变化 ΔB = A1 终点均值 − A1 基线均值
+两杯变化之差  = ΔA − ΔB
+</code></pre>
+<ul>
+<li><strong>A 持续上升，B 较稳定。</strong> 若变化明显大于放袋前的自然波动，且重复实验也出现相同趋势，观察结果与食盐向袋外扩散相符。仍须排除袋外残盐和封口漏液。</li>
+<li><strong>两杯都上升或其中一杯突然跳变。</strong> 检查混液、膜袋预处理残留、温度变化、探头碰撞、封口和供电。不能单凭曲线形状区分扩散与漏液。</li>
+<li><strong>变化很小或黄灯亮。</strong> 检查接线与偏置、探头浸入情况、量程、供电和观察时长。先检查干测结果和器件状态，再判断这轮数据能否使用。没有观察到差异也不能证明膜不透盐。</li>
+</ul>
+<p>重复时可以断电后对调两套完整的模块与探头，用新水和新膜袋重做，仍让 A0 测试验杯、A1 测空白杯。记录模块编号和杯位，看变化是否跟着试验条件走。</p>
+<p><strong>解释限度</strong>　模块信号受各种溶解离子、温度、混合程度、探头差异和供电影响。W01 没有做温度补偿或浓度标定。上述差值单位都是 ADC 计数，不能换算成盐浓度、TDS、扩散系数或跨膜物质量，也不能用于人体或临床推断。</p>
+</section><section id="study"><h1>从教学台架到降本研究</h1>
+<p><strong>真正要验证的是服务能否更可负担。</strong> W01 的预算只覆盖演示装置。它能说明双路数据如何采集、原始记录能否复核、部件如何分拆计价。它无法给出医疗设备造价、治疗效果、单次治疗成本或患者自付额。</p>
+<h2>先做两个成本判断</h2>
+<ol>
+<li><strong>教学预算。</strong> 先用电脑上的合成演示熟悉软件。要核对接线、通道差异和采集连续性，可按 <a href="docs/bom.csv">Rev D 物料表</a>备主机和干测附件，假设合计 68.04 元。两套水质模块按每套 80 元估算，合计 160 元，约占含辅助盒双杯配置 260.16 元的 61.5%。这个配置不含干测附件。若都要配齐，<a href="docs/cost.html">完整预算</a>为 265.26 元。同期比较双杯曲线需要两路。验证替代模块前，不把低报价计为已经节约的费用。</li>
+<li><strong>长期成本。</strong> 另开<a href="docs/lifecycle.html">机构成本比较页</a>，对相同服务范围的方案分别核算购置部署分摊、固定运维、耗材、人工和水电。输入真实的年度完成量，避免用名义开机能力代替实际利用率。费用还需结合支付规则与补助核实，机构节省不能直接视作患者少付。</li>
+</ol>
+<h2>分阶段记录证据</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>需要记录</th>
+<th>进入下一阶段之前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0 数字样机</td>
+<td>版次、工程、程序、测试日志、材料预算</td>
+<td>已完成离线计算与设计检查。可以查阅并评审</td>
+</tr>
+<tr>
+<td>1 干台验证</td>
+<td>尺寸实测、焊接照片、静态阻值、两路同源计数、掉线与复位现象</td>
+<td>保留原始 CSV，发现异常先断电排查，不给未测项填合格</td>
+</tr>
+<tr>
+<td>2 开口杯演示</td>
+<td>水样批次、温度、膜袋、空白漂移、换位复测、实际开销</td>
+<td>报告曲线和不确定性。重复性不足时记录负结果</td>
+</tr>
+<tr>
+<td>3 独立的需求研究</td>
+<td>机构汇总报价、维修工时、耗材供应、停机原因、有效服务次数、费用承担方</td>
+<td>和肾内科、临床工程、感染控制、质量及法规人员核实口径。只收集脱敏汇总，不需要任何患者数据</td>
+</tr>
+</tbody></table></div>
+<p>第 3 阶段可以独立开展。优先比较维修响应、备件供应、维护培训、采购与物流对总成本的影响。每项假设记录来源、适用日期、无法确认的范围及最坏情形。不要将减少检测、削弱保护、延后必要维护或复用一次性耗材作为降本手段。</p>
+<h2>医疗设备需要独立立项</h2>
+<p>血液透析涉及血液净化、水分移除、电解质平衡和受训人员支持。可参考美国 NIDDK 的<a href="https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/hemodialysis">血液透析介绍</a>。W01 不含血路、患者接口、透析液系统、治疗执行器或医疗保护链，任何阶段都不得接入人体、动物、血液或临床设备。水实验达标不会改变这一边界。</p>
+<p>若与有资质的团队建立正式医疗器械项目，应另行确定预期用途和适用法规，建立风险管理、独立安全评审、使用可用性、软件质量、制造与验证计划。以下为公开范围索引，不能用来声明合规。</p>
+<ul>
+<li><a href="https://webstore.iec.ch/en/publication/68379">IEC 60601-2-16:2025</a> 涉及血液透析等设备的基本安全和基本性能。需另外考虑单一故障、电气风险、错误使用和报警失效等情形。</li>
+<li><a href="https://www.iso.org/standard/84368.html">ISO 23500-1:2024</a> 关注相关液体的制备与质量管理，<a href="https://www.iso.org/standard/84370.html">ISO 23500-3:2024</a> 针对相关用水。CDC 也提供了<a href="https://www.cdc.gov/dialysis-safety/hcp/recommendations-resources/water-use-in-dialysis.html">透析用水风险说明</a>。本台架只看低压传感器的相对信号，不能证明水或液体满足任何医疗要求。</li>
+</ul>
+</section></main></body></html>

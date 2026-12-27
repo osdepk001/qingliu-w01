@@ -1,0 +1,289 @@
+{
+  "revision": "W01 Rev D",
+  "scope": "Ideal DC and first-order RC model only",
+  "assumptions": {
+    "Rseries_ohm": 4700.0,
+    "Rdown_ohm": 22000.0,
+    "C_nF": 4700.0,
+    "tolerance_R_pct": 1,
+    "tolerance_C_pct": 10,
+    "PPTC_initial_ohm": [
+      7.3,
+      11.1
+    ],
+    "example_ohm": 9.2,
+    "R1max_sensitivity_ohm": 22.0,
+    "V5_or_AVcc_V": [
+      4.5,
+      4.75,
+      5.0
+    ],
+    "open_circuit_signal_V": 2.3
+  },
+  "low_Z_gain": 0.82397004,
+  "low_Z_gain_corners": [
+    0.82105025,
+    0.82685223
+  ],
+  "low_Z_gain_relative_error_pct": [
+    -0.35435594,
+    0.34979347
+  ],
+  "source_cases": [
+    {
+      "source_ohm": 0.0,
+      "adc_V": 1.89513109,
+      "count_by_AVcc": [
+        431.24760716,
+        408.55036468,
+        388.12284644
+      ],
+      "tau_ms": 18.20149813,
+      "pole_Hz": 8.74405733,
+      "full_step_to_half_LSB_ms": 138.7794882,
+      "at_corners": {
+        "tau_ms": [
+          16.21753483,
+          20.22186442
+        ],
+        "pole_Hz": [
+          7.87043864,
+          9.81375682
+        ],
+        "full_step_to_half_LSB_ms": [
+          123.65252398,
+          154.18401139
+        ]
+      }
+    },
+    {
+      "source_ohm": 1000.0,
+      "adc_V": 1.8267148,
+      "count_by_AVcc": [
+        415.67910148,
+        393.80125404,
+        374.11119134
+      ],
+      "tau_ms": 21.27725632,
+      "pole_Hz": 7.48005009,
+      "full_step_to_half_LSB_ms": 162.23097249,
+      "at_corners": {
+        "tau_ms": [
+          18.98470813,
+          23.60640819
+        ],
+        "pole_Hz": [
+          6.74202284,
+          8.38332315
+        ],
+        "full_step_to_half_LSB_ms": [
+          144.75116607,
+          179.98986807
+        ]
+      }
+    },
+    {
+      "source_ohm": 10000.0,
+      "adc_V": 1.37874659,
+      "count_by_AVcc": [
+        313.74144717,
+        297.22873942,
+        282.36730245
+      ],
+      "tau_ms": 41.41634877,
+      "pole_Hz": 3.84280478,
+      "full_step_to_half_LSB_ms": 315.7838792,
+      "at_corners": {
+        "tau_ms": [
+          37.05355305,
+          45.82727886
+        ],
+        "pole_Hz": [
+          3.47293025,
+          4.29526806
+        ],
+        "full_step_to_half_LSB_ms": [
+          282.51922407,
+          349.41554052
+        ]
+      }
+    },
+    {
+      "source_ohm": "open",
+      "adc_V": 0.0,
+      "count_by_AVcc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tau_ms": 103.4,
+      "pole_Hz": 1.53921608,
+      "full_step_to_half_LSB_ms": 788.38560317,
+      "at_corners": {
+        "tau_ms": [
+          92.1294,
+          114.8774
+        ],
+        "pole_Hz": [
+          1.38543302,
+          1.72751525
+        ],
+        "full_step_to_half_LSB_ms": [
+          702.45157242,
+          875.89640512
+        ]
+      }
+    }
+  ],
+  "open_input_hypothesis": {
+    "injected_uA": 0.3,
+    "adc_V": 0.0066,
+    "count_at_AVcc_5V": 1.35168
+  },
+  "common_1k_dual": {
+    "example": {
+      "signal_V": 2.39831676,
+      "count": [
+        404.71370745,
+        404.71370745
+      ],
+      "branch_mA": 2.57796595
+    },
+    "corner_cases": 128,
+    "count_at_corners": [
+      398.73882224,
+      410.71484015
+    ],
+    "R1max_example_count": 402.06027335,
+    "max_pair_difference_at_corners": 2.88110791
+  },
+  "common_1k_single": {
+    "example": {
+      "signal_V": 2.44260161,
+      "count": [
+        412.18673406
+      ],
+      "branch_mA": 2.53408481
+    },
+    "corner_cases": 32,
+    "count_at_corners": [
+      406.1803055,
+      418.21737096
+    ],
+    "R1max_example_count": 409.5300076
+  },
+  "ideal_B10k": [
+    {
+      "tap_fraction": 0.0,
+      "signal_V": 0.0,
+      "count": 0.0,
+      "branch_mA": 0.49954042,
+      "count_at_corners": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "tap_fraction": 0.25,
+      "signal_V": 1.16688199,
+      "count": 196.91024333,
+      "branch_mA": 0.51045624,
+      "count_at_corners": [
+        196.09048554,
+        197.72089923
+      ]
+    },
+    {
+      "tap_fraction": 0.5,
+      "signal_V": 2.28367804,
+      "count": 385.36853124,
+      "branch_mA": 0.54226662,
+      "count_at_corners": [
+        383.70937754,
+        387.0096801
+      ]
+    },
+    {
+      "tap_fraction": 0.75,
+      "signal_V": 3.50008306,
+      "count": 590.63573883,
+      "branch_mA": 0.59776699,
+      "count_at_corners": [
+        588.1566559,
+        593.08745226
+      ]
+    },
+    {
+      "tap_fraction": 1.0,
+      "signal_V": 4.99368514,
+      "count": 842.67969149,
+      "branch_mA": 0.68639792,
+      "count_at_corners": [
+        839.47237222,
+        845.8494409
+      ]
+    }
+  ],
+  "initial_PPTC": [
+    {
+      "PPTC_ohm": 7.3,
+      "load_mA": 3,
+      "drop_mV": 21.9,
+      "loss_mW": 0.0657,
+      "load_V_by_V5": [
+        4.4781,
+        4.7281,
+        4.9781
+      ],
+      "module_mW_at_V5_5V": 14.9343
+    },
+    {
+      "PPTC_ohm": 7.3,
+      "load_mA": 6,
+      "drop_mV": 43.8,
+      "loss_mW": 0.2628,
+      "load_V_by_V5": [
+        4.4562,
+        4.7062,
+        4.9562
+      ],
+      "module_mW_at_V5_5V": 29.7372
+    },
+    {
+      "PPTC_ohm": 11.1,
+      "load_mA": 3,
+      "drop_mV": 33.3,
+      "loss_mW": 0.0999,
+      "load_V_by_V5": [
+        4.4667,
+        4.7167,
+        4.9667
+      ],
+      "module_mW_at_V5_5V": 14.9001
+    },
+    {
+      "PPTC_ohm": 11.1,
+      "load_mA": 6,
+      "drop_mV": 66.6,
+      "loss_mW": 0.3996,
+      "load_V_by_V5": [
+        4.4334,
+        4.6834,
+        4.9334
+      ],
+      "module_mW_at_V5_5V": 29.6004
+    }
+  ],
+  "R1max_sensitivity": {
+    "PPTC_ohm": 22.0,
+    "load_mA": 6,
+    "drop_mV": 132.0,
+    "loss_mW": 0.792,
+    "load_V_by_V5": [
+      4.368,
+      4.618,
+      4.868
+    ],
+    "module_mW_at_V5_5V": 29.208
+  }
+}

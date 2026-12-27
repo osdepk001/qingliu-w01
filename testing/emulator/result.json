@@ -1,0 +1,470 @@
+{
+  "schedule": "Rev D 16 pairs @ 6250 us, two conversions per channel",
+  "mode": "AVR8js 0.21.2 / simulated ATmega328P / no physical hardware",
+  "sha256": "3d8c2d4cf061d66bf952bae0d892dc91d291590bf1de3c13460ac8b9ea46b36a",
+  "bytes": 3876,
+  "cpuHz": 16000000,
+  "cycles": 22752001,
+  "executedInstructions": 16337430,
+  "tailConversions": 16,
+  "adcConversions": 832,
+  "poisonedDiscardReads": 416,
+  "serial": {
+    "requested": 38400,
+    "ubrr": 51,
+    "doubleSpeed": true,
+    "modelBaud": 38461.538462,
+    "differencePercent": 0.160256,
+    "framing": "8N1",
+    "dashboardRoundTrip": true
+  },
+  "samples": [
+    {
+      "id": "open",
+      "startMs": 100.176625,
+      "source": "ngspice",
+      "startBMs": 100.484938,
+      "ms": 100,
+      "seq": 0,
+      "a": 0,
+      "b": 0,
+      "flags": 5,
+      "min0": 0,
+      "max0": 0,
+      "min1": 0,
+      "max1": 0,
+      "jitterUs": 101.5625,
+      "centerSkewMs": 0.212328,
+      "blueMs": 19.7655,
+      "scanMs": 94.192,
+      "skewMs": 0.308312
+    },
+    {
+      "id": "shared_mid",
+      "startMs": 200.187813,
+      "source": "ngspice",
+      "startBMs": 200.400062,
+      "ms": 200,
+      "seq": 1,
+      "a": 404,
+      "b": 404,
+      "flags": 0,
+      "min0": 404,
+      "max0": 404,
+      "min1": 404,
+      "max1": 404,
+      "jitterUs": 9.375,
+      "centerSkewMs": 0.212324,
+      "blueMs": 19.0815,
+      "scanMs": 94.1905,
+      "skewMs": 0.21225
+    },
+    {
+      "id": "only_A",
+      "startMs": 300.21025,
+      "source": "ngspice",
+      "startBMs": 300.4225,
+      "ms": 300,
+      "seq": 2,
+      "a": 412,
+      "b": 0,
+      "flags": 4,
+      "min0": 412,
+      "max0": 412,
+      "min1": 0,
+      "max1": 0,
+      "jitterUs": 14.4375,
+      "centerSkewMs": 0.212672,
+      "blueMs": 20.433938,
+      "scanMs": 94.194375,
+      "skewMs": 0.21225
+    },
+    {
+      "id": "only_B",
+      "startMs": 400.19375,
+      "source": "ngspice",
+      "startBMs": 400.406,
+      "ms": 400,
+      "seq": 3,
+      "a": 0,
+      "b": 412,
+      "flags": 1,
+      "min0": 0,
+      "max0": 0,
+      "min1": 412,
+      "max1": 412,
+      "jitterUs": 7.6875,
+      "centerSkewMs": 0.212324,
+      "blueMs": 18.751312,
+      "scanMs": 94.193875,
+      "skewMs": 0.21225
+    },
+    {
+      "id": "pots",
+      "startMs": 500.189313,
+      "source": "ngspice",
+      "startBMs": 500.401563,
+      "ms": 500,
+      "seq": 4,
+      "a": 385,
+      "b": 842,
+      "flags": 0,
+      "min0": 385,
+      "max0": 385,
+      "min1": 842,
+      "max1": 842,
+      "jitterUs": 9.0625,
+      "centerSkewMs": 0.212324,
+      "blueMs": 19.114375,
+      "scanMs": 94.190875,
+      "skewMs": 0.21225
+    },
+    {
+      "id": "module_5V",
+      "startMs": 600.211188,
+      "source": "ngspice",
+      "startBMs": 600.423437,
+      "ms": 600,
+      "seq": 5,
+      "a": 388,
+      "b": 168,
+      "flags": 0,
+      "min0": 388,
+      "max0": 388,
+      "min1": 168,
+      "max1": 168,
+      "jitterUs": 9.6875,
+      "centerSkewMs": 0.212316,
+      "blueMs": 20.472812,
+      "scanMs": 94.191375,
+      "skewMs": 0.21225
+    },
+    {
+      "id": "module_4V5",
+      "startMs": 700.176438,
+      "source": "ngspice",
+      "startBMs": 700.38875,
+      "ms": 700,
+      "seq": 6,
+      "a": 431,
+      "b": 187,
+      "flags": 0,
+      "min0": 431,
+      "max0": 431,
+      "min1": 187,
+      "max1": 187,
+      "jitterUs": 8.0625,
+      "centerSkewMs": 0.212441,
+      "blueMs": 18.806687,
+      "scanMs": 94.192437,
+      "skewMs": 0.212312
+    },
+    {
+      "id": "open_leakage",
+      "startMs": 800.204062,
+      "source": "ngspice",
+      "startBMs": 800.416313,
+      "ms": 800,
+      "seq": 7,
+      "a": 1,
+      "b": 168,
+      "flags": 1,
+      "min0": 1,
+      "max0": 1,
+      "min1": 168,
+      "max1": 168,
+      "jitterUs": 9.375,
+      "centerSkewMs": 0.212617,
+      "blueMs": 19.130063,
+      "scanMs": 94.196937,
+      "skewMs": 0.21225
+    },
+    {
+      "id": "input_at_supply",
+      "startMs": 900.187437,
+      "source": "ngspice",
+      "startBMs": 900.39975,
+      "ms": 900,
+      "seq": 8,
+      "a": 843,
+      "b": 168,
+      "flags": 0,
+      "min0": 843,
+      "max0": 843,
+      "min1": 168,
+      "max1": 168,
+      "jitterUs": 9.6875,
+      "centerSkewMs": 0.212316,
+      "blueMs": 19.493125,
+      "scanMs": 94.195,
+      "skewMs": 0.212313
+    },
+    {
+      "id": "near_low_high",
+      "startMs": 1000.20975,
+      "source": "ADC fixture",
+      "startBMs": 1000.422,
+      "ms": 1000,
+      "seq": 9,
+      "a": 5,
+      "b": 1018,
+      "flags": 9,
+      "min0": 5,
+      "max0": 5,
+      "min1": 1018,
+      "max1": 1018,
+      "jitterUs": 5.375,
+      "centerSkewMs": 0.212559,
+      "blueMs": 18.804,
+      "scanMs": 94.191562,
+      "skewMs": 0.21225
+    },
+    {
+      "id": "just_inside",
+      "startMs": 1100.172875,
+      "source": "ADC fixture",
+      "startBMs": 1100.385125,
+      "ms": 1100,
+      "seq": 10,
+      "a": 6,
+      "b": 1017,
+      "flags": 0,
+      "min0": 6,
+      "max0": 6,
+      "min1": 1017,
+      "max1": 1017,
+      "jitterUs": 9.0625,
+      "centerSkewMs": 0.212539,
+      "blueMs": 19.192563,
+      "scanMs": 94.193875,
+      "skewMs": 0.21225
+    },
+    {
+      "id": "extremes",
+      "startMs": 1200.177375,
+      "source": "ADC fixture",
+      "startBMs": 1200.389688,
+      "ms": 1200,
+      "seq": 11,
+      "a": 1023,
+      "b": 0,
+      "flags": 6,
+      "min0": 1023,
+      "max0": 1023,
+      "min1": 0,
+      "max1": 0,
+      "jitterUs": 7.75,
+      "centerSkewMs": 0.212316,
+      "blueMs": 19.545,
+      "scanMs": 94.187938,
+      "skewMs": 0.212313
+    },
+    {
+      "id": "both_middle",
+      "startMs": 1300.187437,
+      "source": "ADC fixture",
+      "startBMs": 1300.399688,
+      "ms": 1300,
+      "seq": 12,
+      "a": 512,
+      "b": 512,
+      "flags": 0,
+      "min0": 512,
+      "max0": 512,
+      "min1": 512,
+      "max1": 512,
+      "jitterUs": 7.1875,
+      "centerSkewMs": 0.212324,
+      "blueMs": 18.854563,
+      "scanMs": 94.197375,
+      "skewMs": 0.21225
+    }
+  ],
+  "edges": [
+    {
+      "pin": 4,
+      "level": 1,
+      "ms": 0.466875
+    },
+    {
+      "pin": 2,
+      "level": 1,
+      "ms": 194.363937
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 194.368625
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 214.134125
+    },
+    {
+      "pin": 2,
+      "level": 0,
+      "ms": 294.373625
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 294.378312
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 313.459812
+    },
+    {
+      "pin": 2,
+      "level": 1,
+      "ms": 394.399938
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 394.404625
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 414.838563
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 494.387625
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 513.138937
+    },
+    {
+      "pin": 2,
+      "level": 0,
+      "ms": 594.3755
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 594.380188
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 613.494563
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 694.402563
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 714.875375
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 794.368875
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 813.175562
+    },
+    {
+      "pin": 2,
+      "level": 1,
+      "ms": 894.396313
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 894.401
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 913.531062
+    },
+    {
+      "pin": 2,
+      "level": 0,
+      "ms": 994.37775
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 994.382438
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 1013.875563
+    },
+    {
+      "pin": 2,
+      "level": 1,
+      "ms": 1094.396625
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 1094.401312
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 1113.205312
+    },
+    {
+      "pin": 2,
+      "level": 0,
+      "ms": 1194.362063
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 1194.36675
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 1213.559313
+    },
+    {
+      "pin": 2,
+      "level": 1,
+      "ms": 1294.360625
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 1294.365313
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 1313.910312
+    },
+    {
+      "pin": 2,
+      "level": 0,
+      "ms": 1394.380125
+    },
+    {
+      "pin": 3,
+      "level": 1,
+      "ms": 1394.384812
+    },
+    {
+      "pin": 3,
+      "level": 0,
+      "ms": 1413.239375
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="764" viewBox="0 0 1240 764" role="img" aria-labelledby="title desc">
+<title id="title">清流 W01 Rev D 水样线远端偏置接线图</title>
+<desc id="desc">每路独立。模块模拟输出经 4.7 千欧串联电阻 HS，本路电源经 100 千欧偏置电阻 HB，合并后沿信号线至 IN。两只电阻留在模块端。只用于清水教学。</desc>
+<style>
+text{font:18px 'PingFang SC','Microsoft YaHei',sans-serif;fill:#143943}
+.label{font-size:15px;letter-spacing:1px;font-weight:600}
+.h{font-weight:650;font-size:22px}
+.r{font:bold 18px ui-monospace,monospace}
+.large{font:bold 31px 'PingFang SC',sans-serif}
+.small{font-size:16px}
+.muted{fill:#47707b}
+.teal{fill:#007669}
+.rust{fill:#a24517}
+.wire{fill:none;stroke:#156c66;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.gnd{stroke:#516579}
+.supply{stroke:#bd5b29}
+.node{fill:#fff;stroke-width:3}
+</style>
+<rect width="1240" height="764" fill="#f4f8f8"/>
+<text x="50" y="47" class="label teal">清流　/　W01　　REV D　　·　　水样线</text>
+<text x="50" y="95" class="large">把偏置电阻留在模块这一端</text>
+<text x="1190" y="51" text-anchor="end" class="label muted">仅供清水和食盐水教学　·　接线前断开 USB</text>
+<text x="1190" y="95" text-anchor="end" class="muted">A、B 各一套　/　不得跨接两路正极</text>
+<rect x="44" y="125" width="1152" height="408" rx="19" fill="#fff" stroke="#d8e6e5"/>
+<rect x="69" y="149" width="445" height="348" rx="13" fill="#eef8f4"/>
+<rect x="744" y="149" width="428" height="348" rx="13" fill="#eef4fa"/>
+<text x="92" y="185" class="h">模块端 · 干区</text>
+<text x="625" y="184" text-anchor="middle" class="h muted">三芯线</text>
+<text x="769" y="185" class="h">主板 · J1 或 J2</text>
+<text x="92" y="230" class="r">GND</text><text x="92" y="282" class="r rust">V+</text><text x="92" y="390" class="r teal">SIG</text>
+<g class="wire gnd">
+ <path d="M162 224H780"/><circle class="node" cx="162" cy="224" r="6"/><circle class="node" cx="780" cy="224" r="6"/>
+</g>
+<g class="wire supply">
+ <path d="M162 276H780M357 276V309M357 352V384"/><circle cx="357" cy="276" r="5" fill="#bd5b29"/>
+ <circle class="node" cx="162" cy="276" r="6"/><circle class="node" cx="780" cy="276" r="6"/>
+ <rect x="348" y="309" width="18" height="43" fill="#fff"/>
+</g>
+<g class="wire">
+ <path d="M162 384H228M293 384H896M959 384H1130M991 384V408M991 449V467H1095V436M1095 384V420M1080 420H1110M1080 436H1110"/>
+ <rect x="228" y="375" width="65" height="18" fill="#fff"/><rect x="896" y="375" width="63" height="18" fill="#fff"/><rect x="982" y="408" width="18" height="41" fill="#fff"/>
+ <circle class="node" cx="162" cy="384" r="6"/><circle class="node" cx="780" cy="384" r="6"/>
+ <circle cx="357" cy="384" fill="#156c66" r="6"/><circle cx="991" cy="384" fill="#156c66" r="4"/><circle cx="1095" cy="384" fill="#156c66" r="4"/>
+ <path d="M1045 467V479H1030H1060M1036 485H1054M1041 491H1049" class="gnd"/>
+</g>
+<text x="804" y="230" class="r">1　GND</text><text x="804" y="282" class="r rust">2　VA / VB</text>
+<text x="1145" y="282" text-anchor="end" class="small muted">本路 PPTC 后</text>
+<text x="804" y="364" class="r teal">3　IN</text>
+<text x="927" y="335" class="small" text-anchor="middle">R4 / R6</text>
+<text x="927" y="359" class="small" text-anchor="middle">4.7 kΩ</text>
+<text x="1093" y="359" class="r teal" text-anchor="middle">A0 / A1</text>
+<text x="965" y="424" text-anchor="end" class="small">R5 / R7</text>
+<text x="965" y="447" text-anchor="end" class="small">22 kΩ</text>
+<text x="1119" y="425" class="small">C1/2</text>
+<text x="1119" y="447" class="small">4.7 µF</text>
+<text x="382" y="325" class="r rust">HB</text>
+<text x="382" y="349" class="rust">100 kΩ</text>
+<text x="259" y="327" class="r teal" text-anchor="middle">HS</text>
+<text x="259" y="352" class="teal" text-anchor="middle">4.7 kΩ</text>
+<text x="357" y="423" text-anchor="middle" class="label teal">偏置结点</text>
+<text x="92" y="467" class="small muted">HS、HB 分别绝缘并固定，避免引线受拉。</text>
+<path d="M522 405V414H731V405" class="wire" style="stroke-width:1.6"/>
+<text x="626" y="443" class="small teal" text-anchor="middle">低值判读覆盖这段</text>
+<text x="626" y="468" class="small muted" text-anchor="middle">偏置结点至 IN</text>
+<text x="50" y="581" class="h">模型读数</text><text x="176" y="581" class="muted">ADC 计数　·　4.5–5 V，漏电 ±0.30 µA，正常共地及供电</text>
+<g>
+<rect x="44" y="605" width="355" height="100" rx="12" fill="#dcefe9"/>
+<text x="66" y="639" class="teal">连接正常，SIG 为 0 V</text><text x="66" y="683" class="large teal">30–33</text>
+<rect x="417" y="605" width="365" height="100" rx="12" fill="#e5eef7"/>
+<text x="439" y="639">回板信号线断开，稳态</text><text x="439" y="683" class="large">0–1</text>
+<rect x="800" y="605" width="396" height="100" rx="12" fill="#fbeada"/>
+<text x="822" y="639" class="rust">SIG 至 HS 断开，HB 仍带电</text><text x="822" y="683" class="large rust">171–181</text><text x="994" y="681" class="rust">可能漏报</text>
+</g>
+<text x="50" y="740" class="small muted">连续 3 组最大值 ≤ 5 才提示疑似断线或对地短路。电路为模拟设计，需验证模块双向驱动能力。干测分压器不接 HS 和 HB。</text>
+</svg>

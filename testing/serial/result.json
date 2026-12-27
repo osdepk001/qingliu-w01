@@ -1,0 +1,475 @@
+{
+  "mode": "self_test",
+  "source": "synthetic Rev D bytes via newly allocated PTYs",
+  "physical_device_tested": false,
+  "actual_uart_timing_tested": false,
+  "profile": "38400 8N1",
+  "clock": "time.monotonic",
+  "crc_check": "29B1",
+  "tests": [
+    {
+      "name": "real_clock_wrap_and_disconnect",
+      "passed": true,
+      "checks": {
+        "valid": 4,
+        "headers": 1,
+        "missing": 2,
+        "long_intervals": 1,
+        "seq_wraps": 1,
+        "ms_wraps": 1,
+        "silences": 0,
+        "format_errors": 3,
+        "flag_errors": 1,
+        "crc_errors": 0,
+        "stats_errors": 0,
+        "too_long": 1,
+        "incomplete": 1,
+        "flagged": 0,
+        "stop": "disconnect"
+      },
+      "observed": {
+        "valid": 4,
+        "headers": 1,
+        "flagged": 0,
+        "format_errors": 3,
+        "flag_errors": 1,
+        "crc_errors": 0,
+        "stats_errors": 0,
+        "legacy_errors": 0,
+        "too_long": 1,
+        "incomplete": 1,
+        "missing": 2,
+        "long_intervals": 1,
+        "silences": 0,
+        "seq_wraps": 1,
+        "ms_wraps": 1,
+        "reads": 93,
+        "bytes": 599,
+        "stop": "disconnect",
+        "wires": [
+          {
+            "active": false,
+            "count": 0,
+            "low": 0,
+            "recovery": 0
+          },
+          {
+            "active": false,
+            "count": 0,
+            "low": 0,
+            "recovery": 0
+          }
+        ],
+        "elapsed_s": 0.9053
+      },
+      "arrivals_s": [
+        0.0993,
+        0.1987,
+        0.4963,
+        0.7442
+      ],
+      "errors": []
+    },
+    {
+      "name": "reset_after_data",
+      "passed": true,
+      "checks": {
+        "valid": 2,
+        "headers": 2,
+        "flagged": 2,
+        "stop": "reset_header"
+      },
+      "observed": {
+        "valid": 2,
+        "headers": 2,
+        "flagged": 2,
+        "format_errors": 0,
+        "flag_errors": 0,
+        "crc_errors": 0,
+        "stats_errors": 0,
+        "legacy_errors": 0,
+        "too_long": 0,
+        "incomplete": 0,
+        "missing": 0,
+        "long_intervals": 0,
+        "silences": 0,
+        "seq_wraps": 0,
+        "ms_wraps": 0,
+        "reads": 25,
+        "bytes": 169,
+        "stop": "reset_header",
+        "wires": [
+          {
+            "active": false,
+            "count": 0,
+            "low": 0,
+            "recovery": 0
+          },
+          {
+            "active": false,
+            "count": 0,
+            "low": 0,
+            "recovery": 0
+          }
+        ],
+        "elapsed_s": 0.0323
+      },
+      "arrivals_s": [
+        0.0004,
+        0.0005
+      ],
+      "errors": []
+    },
+    {
+      "name": "headerless_reset",
+      "passed": true,
+      "checks": {
+        "valid": 1,
+        "headers": 0,
+        "missing": 0,
+        "stop": "order_or_reset"
+      },
+      "observed": {
+        "valid": 1,
+        "headers": 0,
+        "flagged": 1,
+        "format_errors": 0,
+        "flag_errors": 0,
+        "crc_errors": 0,
+        "stats_errors": 0,
+        "legacy_errors": 0,
+        "too_long": 0,
+        "incomplete": 0,
+        "missing": 0,
+        "long_intervals": 0,
+        "silences": 0,
+        "seq_wraps": 0,
+        "ms_wraps": 0,
+        "reads": 9,
+        "bytes": 63,
+        "stop": "order_or_reset",
+        "wires": [
+          {
+            "active": false,
+            "count": 0,
+            "low": 0,
+            "recovery": 0
+          },
+          {
+            "active": false,
+            "count": 0,
+            "low": 0,
+            "recovery": 0
+          }
+        ],
+        "elapsed_s": 0.0001
+      },
+      "arrivals_s": [
+        0.0002
+      ],
+      "errors": []
+    },
+    {
+      "name": "impossible_jump",
+      "passed": true,
+      "checks": {
+        "valid": 1,
+        "missing": 0,
+        "stop": "order_or_reset"
+      },
+      "observed": {
+        "valid": 1,
+        "headers": 0,
+        "flagged": 1,
+        "format_errors": 0,
+        "flag_errors": 0,
+        "crc_errors": 0,
+        "stats_errors": 0,
+        "legacy_errors": 0,
+        "too_long": 0,
+        "incomplete": 0,
+        "missing": 0,
+        "long_intervals": 0,
+        "silences": 0,
+        "seq_wraps": 0,
+        "ms_wraps": 0,
+        "reads": 11,
+        "bytes": 71,
+        "stop": "order_or_reset",
+        "wires": [
+          {
+            "active": false,
+            "count": 0,
+            "low": 0,
+            "recovery": 0
+          },
+          {
+            "active": false,
+            "count": 0,
+            "low": 0,
+            "recovery": 0
+          }
+        ],
+        "elapsed_s": 0.0001
+      },
+      "arrivals_s": [
+        0.0002
+      ],
+      "errors": []
+    },
+    {
+      "name": "silent_timeout",
+      "passed": true,
+      "checks": {
+        "valid": 0,
+        "reads": 0,
+        "stop": "timeout"
+      },
+      "observed": {
+        "valid": 0,
+        "headers": 0,
+        "flagged": 0,
+        "format_errors": 0,
+        "flag_errors": 0,
+        "crc_errors": 0,
+        "stats_errors": 0,
+        "legacy_errors": 0,
+        "too_long": 0,
+        "incomplete": 0,
+        "missing": 0,
+        "long_intervals": 0,
+        "silences": 0,
+        "seq_wraps": 0,
+        "ms_wraps": 0,
+        "reads": 0,
+        "bytes": 0,
+        "stop": "timeout",
+        "wires": [
+          {
+            "active": false,
+            "count": 0,
+            "low": 0,
+            "recovery": 0
+          },
+          {
+            "active": false,
+            "count": 0,
+            "low": 0,
+            "recovery": 0
+          }
+        ],
+        "elapsed_s": 0.1547
+      },
+      "arrivals_s": [],
+      "errors": []
+    },
+    {
+      "name": "join_mid_stream",
+      "passed": true,
+      "checks": {
+        "valid": 2,
+        "headers": 0,
+        "format_errors": 1,
+        "flagged": 2,
+        "missing": 0,
+        "stop": "disconnect"
+      },
+      "observed": {
+        "valid": 2,
+        "headers": 0,
+        "flagged": 2,
+        "format_errors": 1,
+        "flag_errors": 0,
+        "crc_errors": 0,
+        "stats_errors": 0,
+        "legacy_errors": 0,
+        "too_long": 0,
+        "incomplete": 0,
+        "missing": 0,
+        "long_intervals": 0,
+        "silences": 0,
+        "seq_wraps": 0,
+        "ms_wraps": 0,
+        "reads": 12,
+        "bytes": 79,
+        "stop": "disconnect",
+        "wires": [
+          {
+            "active": false,
+            "count": 0,
+            "low": 0,
+            "recovery": 0
+          },
+          {
+            "active": false,
+            "count": 0,
+            "low": 1,
+            "recovery": 0
+          }
+        ],
+        "elapsed_s": 0.1028
+      },
+      "arrivals_s": [
+        0.0002,
+        0.0002
+      ],
+      "errors": []
+    },
+    {
+      "name": "damaged_and_malformed_frames",
+      "passed": true,
+      "checks": {
+        "valid": 1,
+        "headers": 1,
+        "crc_errors": 1,
+        "stats_errors": 2,
+        "flag_errors": 1,
+        "format_errors": 3,
+        "legacy_errors": 2,
+        "missing": 0,
+        "stop": "disconnect"
+      },
+      "observed": {
+        "valid": 1,
+        "headers": 1,
+        "flagged": 0,
+        "format_errors": 3,
+        "flag_errors": 1,
+        "crc_errors": 1,
+        "stats_errors": 2,
+        "legacy_errors": 2,
+        "too_long": 0,
+        "incomplete": 0,
+        "missing": 0,
+        "long_intervals": 0,
+        "silences": 0,
+        "seq_wraps": 0,
+        "ms_wraps": 0,
+        "reads": 55,
+        "bytes": 385,
+        "stop": "disconnect",
+        "wires": [
+          {
+            "active": false,
+            "count": 0,
+            "low": 0,
+            "recovery": 0
+          },
+          {
+            "active": false,
+            "count": 0,
+            "low": 0,
+            "recovery": 0
+          }
+        ],
+        "elapsed_s": 0.2028
+      },
+      "arrivals_s": [
+        0.0004
+      ],
+      "errors": []
+    },
+    {
+      "name": "simultaneous_low_high_flags",
+      "passed": true,
+      "checks": {
+        "valid": 1,
+        "flagged": 1,
+        "crc_errors": 0,
+        "flag_errors": 0,
+        "stop": "disconnect"
+      },
+      "observed": {
+        "valid": 1,
+        "headers": 0,
+        "flagged": 1,
+        "format_errors": 0,
+        "flag_errors": 0,
+        "crc_errors": 0,
+        "stats_errors": 0,
+        "legacy_errors": 0,
+        "too_long": 0,
+        "incomplete": 0,
+        "missing": 0,
+        "long_intervals": 0,
+        "silences": 0,
+        "seq_wraps": 0,
+        "ms_wraps": 0,
+        "reads": 6,
+        "bytes": 37,
+        "stop": "disconnect",
+        "wires": [
+          {
+            "active": false,
+            "count": 0,
+            "low": 0,
+            "recovery": 0
+          },
+          {
+            "active": false,
+            "count": 0,
+            "low": 0,
+            "recovery": 0
+          }
+        ],
+        "elapsed_s": 0.1043
+      },
+      "arrivals_s": [
+        0.0002
+      ],
+      "errors": []
+    },
+    {
+      "name": "isolated_endpoint_samples",
+      "passed": true,
+      "checks": {
+        "valid": 1,
+        "flagged": 1,
+        "crc_errors": 0,
+        "flag_errors": 0,
+        "stop": "disconnect"
+      },
+      "observed": {
+        "valid": 1,
+        "headers": 0,
+        "flagged": 1,
+        "format_errors": 0,
+        "flag_errors": 0,
+        "crc_errors": 0,
+        "stats_errors": 0,
+        "legacy_errors": 0,
+        "too_long": 0,
+        "incomplete": 0,
+        "missing": 0,
+        "long_intervals": 0,
+        "silences": 0,
+        "seq_wraps": 0,
+        "ms_wraps": 0,
+        "reads": 6,
+        "bytes": 37,
+        "stop": "disconnect",
+        "wires": [
+          {
+            "active": false,
+            "count": 0,
+            "low": 0,
+            "recovery": 0
+          },
+          {
+            "active": false,
+            "count": 0,
+            "low": 0,
+            "recovery": 0
+          }
+        ],
+        "elapsed_s": 0.1044
+      },
+      "arrivals_s": [
+        0.0002
+      ],
+      "errors": []
+    }
+  ],
+  "elapsed_s": 1.6253,
+  "passed": true
+}

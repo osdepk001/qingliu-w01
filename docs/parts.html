@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; form-action 'none'; base-uri 'none'">
+<title>选件与备料 · 清流 W01 Rev D</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#133841;--grey:#526d72;--mint:#00776b;--line:#d8e5e4;--paper:#f2f7f6}
+body{max-width:1480px;margin:auto;padding:0 3.6vw 58px;color:var(--ink);background:var(--paper);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,38px);letter-spacing:-.04em;line-height:1.35;margin:10px 0}
+h2{font-size:17px;margin-bottom:8px}
+a{color:var(--mint);text-underline-offset:4px}nav a{text-decoration:none}
+nav,.links,.bar,.line,.hero,.mhead,.smallnav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{border-bottom:1px solid var(--line);min-height:72px;padding:12px 0;flex-wrap:wrap}
+.links,.bar,.smallnav{flex-wrap:wrap;justify-content:flex-start}
+.links{gap:12px 20px}.home{font-weight:700;color:var(--ink);font-size:17px}
+.hero{margin:26px 0 24px;gap:14px;align-items:flex-end}.hero p,.muted,small{color:var(--grey)}.eyebrow{font:700 12px ui-monospace,monospace;color:var(--mint);letter-spacing:.09em}
+.mark{min-width:150px;font-size:14px;display:grid;gap:7px;color:var(--grey)}progress{accent-color:var(--mint);width:100%;height:9px}
+main{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.22fr);gap:clamp(16px,2vw,36px);align-items:start}
+aside{position:sticky;top:18px;display:grid;gap:14px}.box,section{background:white;border-radius:18px;border:1px solid var(--line);padding:20px;min-width:0}
+button,input{font:inherit;color:inherit}button{background:none;padding:0;border:none;cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e49330;outline-offset:2px}
+.mhead{font-size:13px;color:var(--grey)}.mhead b{color:var(--ink);font-size:16px}
+.pcb{position:relative;aspect-ratio:3/2;overflow:hidden;background:#0b4145;border-radius:5px;margin:15px 0}
+.pcb img{display:block;position:absolute;width:111.111111%;height:125%;left:-5.555556%;top:-13.055556%}
+.pad{position:absolute;border-radius:4px}
+.pad:focus-visible,.pad:hover,.pad.current{background:#ffc15e3d;box-shadow:0 0 0 2px #ffce47,0 0 0 4px #12313480;outline:none}
+#picked{font-weight:650;font-size:15px;color:var(--mint);min-height:25px}
+.smallnav{margin-top:10px;gap:12px;font-size:14px}
+.alert{background:#fff7e7;border-color:#eeddbc;color:#70450e;font-size:14px}
+.alert p+p{margin-top:8px}
+.filters{background:white;position:sticky;top:0;padding:6px 0 12px;z-index:1;border-bottom:1px solid var(--line)}
+.search{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+input[type=search]{min-width:0;flex:1;border:1px solid #c5d7d6;background:#f9fbfb;border-radius:10px;padding:10px 13px;font-size:16px}
+.search button,.bar button{color:#3d5e64;font-size:14px;border:1px solid var(--line);border-radius:9px;padding:7px 10px}.bar{gap:6px}
+.bar button[aria-pressed=true]{color:#fff;background:var(--mint);border-color:var(--mint)}
+#status{color:var(--grey);font-size:13px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}
+article{border-bottom:1px solid var(--line);scroll-margin-top:180px}
+article.active{background:#eef8f5;border-radius:10px}article:hover{background:#f6faf9}
+article.done .ref:before{content:'✓ ';color:var(--mint)}
+label{width:25px;display:grid;place-items:center;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--mint);cursor:pointer}
+.item{flex:1;min-width:0;display:grid;align-items:center;grid-template-columns:22% minmax(0,1fr) auto 20px;gap:10px;padding:13px 4px;text-align:left}
+.ref{font-weight:600;color:#09665d;overflow-wrap:anywhere;font-size:14px}
+.desc{display:grid;gap:3px;overflow-wrap:anywhere}.qty{white-space:nowrap;font-size:14px}.car{color:#47716f}.active .car{transform:rotate(45deg)}
+small{font-size:13px}.detail{padding:0 18px 17px 38px;color:#314f55;font-size:14px;overflow-wrap:anywhere}.detail span{color:var(--mint);font-size:13px}
+.detail p{margin:6px 0}.detail b{color:var(--ink)}
+.js article:not(.active) .detail{display:none}
+footer{padding:16px 0;color:var(--grey);font-size:13px}
+@media(max-width:950px){main{grid-template-columns:1fr}aside{position:static;grid-template-columns:1.3fr 1fr}.hero{align-items:start}.filters{position:static}article{scroll-margin-top:10px}.mark{min-width:120px}}
+@media(max-width:660px){body{padding:0 12px 40px;font-size:14px}nav{gap:6px}.links{gap:6px 14px;font-size:13px}.hero,aside{display:grid;grid-template-columns:1fr}.hero{margin:17px 0}.box,section{padding:14px}.mark{display:flex;align-items:center;white-space:nowrap}.mark progress{max-width:140px}.item{grid-template-columns:1fr auto 17px;gap:4px 8px}.ref{grid-column:1/4}.detail{padding:0 9px 16px 30px}.line{gap:4px}.bar button{padding:6px 8px;font-size:13px}.mhead{font-size:12px}.mhead b{font-size:15px}.search button{padding:9px 8px}.alert{font-size:13px}}
+@media print{body{background:white;padding:0;font-size:10pt}main,aside,.hero{display:block}aside{position:static}.box,section{border:none;padding:0}.pcb{max-width:105mm}nav,.smallnav,.filters,.web,.car,progress{display:none}.js article:not(.active) .detail{display:block}article,.box{break-inside:avoid}.item,.detail,small,.ref,.qty,.detail span{font-size:9pt}.item{padding:6px 0}.detail{padding-bottom:6px}.hero{margin:8px 0}article[hidden]{display:none}}
+</style></head>
+<body>
+<nav><a class="home" href="../index.html">← 清流 W01　·　Rev D</a>
+<div class="links"><a href="bom.csv" download>物料表 CSV</a><a href="placement.csv" download>19 位手装表</a><a href="cost.html">调整预算</a><a href="../guide.html#qa">首件验收</a></div></nav>
+<header class="hero"><div><span class="eyebrow">W01　/　02　·　ASSEMBLY</span><h1>选件与备料</h1><p>点板上元件看规格，点清单查位置。只用于清水与食盐水教学，禁止用于人体或血液。</p></div>
+<div class="mark"><span id="count">本次核对 0 / 46 行</span><progress id="meter" max="46" value="0"></progress></div></header>
+<main><aside>
+<div class="box"><div class="mhead"><b>主板顶视图</b><span>USB 朝左　·　90 × 60 mm</span></div>
+<div class="pcb"><img src="../electronics/assembly.svg" alt="主板装配示意，右上 J1，右下 J2，灯排在上"><button class="pad" data-index="1" data-ref="U1" title="U1 · Nano Classic 5V" aria-label="定位 U1" style="left:0.7778%;top:34.0833%;width:49.2222%;height:31.8333%"></button><button class="pad" data-index="3" data-ref="R1" title="R1 · 1k" aria-label="定位 R1" style="left:14.1000%;top:25.2500%;width:12.2222%;height:4.5000%"></button><button class="pad" data-index="3" data-ref="R2" title="R2 · 1k" aria-label="定位 R2" style="left:34.1000%;top:25.2500%;width:12.2222%;height:4.5000%"></button><button class="pad" data-index="3" data-ref="R3" title="R3 · 1k" aria-label="定位 R3" style="left:54.1000%;top:25.2500%;width:12.2222%;height:4.5000%"></button><button class="pad" data-index="4" data-ref="R4" title="R4 · 4.7k" aria-label="定位 R4" style="left:52.8667%;top:79.4167%;width:12.2222%;height:4.5000%"></button><button class="pad" data-index="4" data-ref="R6" title="R6 · 4.7k" aria-label="定位 R6" style="left:52.8667%;top:89.4167%;width:12.2222%;height:4.5000%"></button><button class="pad" data-index="5" data-ref="R5" title="R5 · 22k" aria-label="定位 R5" style="left:29.5333%;top:89.4167%;width:12.2222%;height:4.5000%"></button><button class="pad" data-index="5" data-ref="R7" title="R7 · 22k" aria-label="定位 R7" style="left:29.5333%;top:79.4167%;width:12.2222%;height:4.5000%"></button><button class="pad" data-index="6" data-ref="C1" title="C1 · 4.7u" aria-label="定位 C1" style="left:9.6778%;top:71.5000%;width:6.0444%;height:5.3333%"></button><button class="pad" data-index="6" data-ref="C2" title="C2 · 4.7u" aria-label="定位 C2" style="left:22.2778%;top:71.5000%;width:6.0444%;height:5.3333%"></button><button class="pad" data-index="7" data-ref="C3" title="C3 · 100n" aria-label="定位 C3" style="left:77.8889%;top:21.8167%;width:3.5556%;height:9.0667%"></button><button class="pad" data-index="7" data-ref="C4" title="C4 · 100n" aria-label="定位 C4" style="left:77.8889%;top:63.4833%;width:3.5556%;height:9.0667%"></button><button class="pad" data-index="8" data-ref="F1" title="F1 · PPTC 50mA" aria-label="定位 F1" style="left:67.5444%;top:25.7167%;width:9.1111%;height:5.5000%"></button><button class="pad" data-index="8" data-ref="F2" title="F2 · PPTC 50mA" aria-label="定位 F2" style="left:51.6000%;top:56.0833%;width:9.1111%;height:5.5000%"></button><button class="pad" data-index="9" data-ref="D1" title="D1 · GREEN" aria-label="定位 D1" style="left:21.0556%;top:11.5833%;width:6.7778%;height:10.1667%"></button><button class="pad" data-index="10" data-ref="D2" title="D2 · BLUE" aria-label="定位 D2" style="left:41.0556%;top:11.5833%;width:6.7778%;height:10.1667%"></button><button class="pad" data-index="11" data-ref="D3" title="D3 · AMBER" aria-label="定位 D3" style="left:61.0556%;top:11.5833%;width:6.7778%;height:10.1667%"></button><button class="pad" data-index="13" data-ref="J1" title="J1 · INPUT A" aria-label="定位 J1" style="left:86.1111%;top:15.7667%;width:10.6667%;height:25.4000%"></button><button class="pad" data-index="13" data-ref="J2" title="J2 · INPUT B" aria-label="定位 J2" style="left:86.1111%;top:57.4333%;width:10.6667%;height:25.4000%"></button></div>
+<div id="picked" aria-live="polite">19 个位号　·　68 个焊盘</div>
+<div class="smallnav"><a href="../mechanical/template.svg">实寸纸模</a><a href="../mechanical/fit.html">试装测算</a><a href="../electronics/pins.csv">逐脚表</a><a href="../guide.html#sourcing">选型依据</a></div></div>
+<div class="box alert"><h2>下单前先核对</h2>
+<p><b>J1 / J2 暂缓定型。</b> 候选推荐孔径 1.30 mm，板孔 1.50 mm。核实样件与焊点支撑。水样线远端需另装两种电阻。</p>
+<p><b>合并同料。</b> 1 kΩ 电阻板上 3 只，干测另用 2 只。C1/C2 用 4.7 µF，C3/C4 用 100 nF，各 2 只。兼容板需另核对 USB、排母与针序。</p>
+<p>所有型号只供选型。未询价或试装。编号不代表库存。资料链接点开才联网，勾选只在本页有效。</p></div>
+</aside>
+<section aria-label="物料清单"><div class="filters">
+<div class="search"><input type="search" id="query" aria-label="搜索物料" placeholder="搜位号、型号、立创编号或名称"><button id="reset">清除筛选</button></div>
+<div class="bar" id="filters"><button aria-pressed="true">全部</button><button aria-pressed="false">板上位号</button><button aria-pressed="false">共用主机</button><button aria-pressed="false">干测附件</button><button aria-pressed="false">水实验</button><button aria-pressed="false">辅助盒</button><button aria-pressed="false">未核对</button></div>
+<div id="status"><span id="hits" role="status">46 行物料</span><span>印刷时展开筛选结果　·　勾选不代表通过实测</span></div></div>
+<noscript>页面已展开全部资料。启用本地 JavaScript 可按位号查找。</noscript>
+<div id="entries"><article data-group="共用主机" data-index="0" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 PCB"></label>
+<button class="item" aria-expanded="false" aria-controls="d0"><span class="ref">PCB</span><span class="desc"><b>双层裸板</b><small>W01 Rev D</small></span><span class="qty">× 1 片</span><span class="car">＋</span></button></div>
+<div class="detail" id="d0"><span>共用主机　/　W01 Rev D</span><p>FR-4，90 × 60 × 1.6 mm，双面铜，4 个 Ø3.6 mm 安装孔。按单片分摊，未含打样起订量和运费</p><b>到货核对</b>　查 REV D、4 个 Ø3.60 mm 安装孔和 J1/J2 共 6 个镀后 Ø1.50 mm 成品孔，按实测查公差。 </div></article>
+<article data-group="共用主机" data-index="1" data-board="1">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 U1"></label>
+<button class="item" aria-expanded="false" aria-controls="d1"><span class="ref">U1</span><span class="desc"><b>Nano 经典版兼容板</b><small>Arduino · A000005 · C19189484</small></span><span class="qty">× 1 块</span><span class="car">＋</span></button></div>
+<div class="detail" id="d1"><span>共用主机　/　NANO-2X15-P2.54-W15.24</span><p>ATmega328P，5 V / 16 MHz，含 USB 串口及两排已焊公针。USB 朝左，按兼容板估价，核对引脚及排距</p><b>到货核对</b>　原型参考。预算按兼容板，另核对 5 V、16 MHz、USB 朝左、两排针序及接口尺寸，勿买 Nano Every 或 3.3 V 版。 <a href="https://store.arduino.cc/products/arduino-nano" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
+<article data-group="共用主机" data-index="2" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 U1 插座"></label>
+<button class="item" aria-expanded="false" aria-controls="d2"><span class="ref">U1 插座</span><span class="desc"><b>单排直排母</b><small>Samtec · SSW-115-01-F-S · C6236582</small></span><span class="qty">× 2 条</span><span class="car">＋</span></button></div>
+<div class="detail" id="d2"><span>共用主机　/　1×15，P2.54</span><p>两排中心距 15.24 mm，建议高度约 8.5 mm，引脚适配 Ø1.05 mm 成品孔。安装在主板上，公针随 U1</p><b>到货核对</b>　核对尾脚最大对角与 Ø1.05 成品孔、插合深度、插座高度及 USB 口。只算两条母座。 <a href="https://www.samtec.com/products/ssw-115-01-f-s" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
+<article data-group="共用主机" data-index="3" data-board="1">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 R1 R2 R3"></label>
+<button class="item" aria-expanded="false" aria-controls="d3"><span class="ref">R1 R2 R3</span><span class="desc"><b>LED 限流电阻</b><small>YAGEO · MFR-25FBF52-1K · C1364484</small></span><span class="qty">× 3 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d3"><span>共用主机　/　AXIAL-P10.16</span><p>1 kΩ，±1%，1/4 W，轴向直插，卧装。用于绿、蓝、黄灯</p><b>到货核对</b>　装前测阻。板上 3 只与干测 2 只共需 5 只，板上孔距 10.16 mm。 <a href="https://www.lcsc.com/product-detail/C1364484.html" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
+<article data-group="共用主机" data-index="4" data-board="1">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 R4 R6"></label>
+<button class="item" aria-expanded="false" aria-controls="d4"><span class="ref">R4 R6</span><span class="desc"><b>输入串联电阻</b><small>YAGEO · MFR-25FBF52-4K7 · C1371435</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d4"><span>共用主机　/　AXIAL-P10.16</span><p>4.7 kΩ，±1%，1/4 W，轴向直插，卧装。各输入一路</p><b>到货核对</b>　板上两只，另有水样线两只。分清 4.7 kΩ、22 kΩ 和线端 100 kΩ，板上孔距 10.16 mm。 <a href="https://www.lcsc.com/product-detail/C1371435.html" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
+<article data-group="共用主机" data-index="5" data-board="1">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 R5 R7"></label>
+<button class="item" aria-expanded="false" aria-controls="d5"><span class="ref">R5 R7</span><span class="desc"><b>输入下拉电阻</b><small>AXIAL-P10.16</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d5"><span>共用主机　/　AXIAL-P10.16</span><p>22 kΩ，±1%，1/4 W，轴向直插，卧装。各输入一路。替代旧版 100 kΩ</p><b>到货核对</b>　未锁定厂家与料号。测阻、查脚距 10.16 mm、尾脚配合 Ø0.90 mm、卧装本体不大于 7 × 2.7 mm。 </div></article>
+<article data-group="共用主机" data-index="6" data-board="1">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 C1 C2"></label>
+<button class="item" aria-expanded="false" aria-controls="d6"><span class="ref">C1 C2</span><span class="desc"><b>采样滤波电容</b><small>TDK · FG14X7R1E475KRT00</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d6"><span>共用主机　/　MLCC-P2.54</span><p>4.7 µF，25 V，X7R，±10%，直插无极性，标称脚距 2.50 mm。A0、A1 各一只。估价，未核实立创编号</p><b>到货核对</b>　两只均须核对容量、偏压下有效电容、引脚成形和板上孔距 2.54 mm，外形上限按宽 4.5、厚 3.0、高 5.5 mm 校核。 <a href="https://product.tdk.com/en/search/capacitor/ceramic/lead-mlcc/info?part_no=FG14X7R1E475KRT00" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
+<article data-group="共用主机" data-index="7" data-board="1">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 C3 C4"></label>
+<button class="item" aria-expanded="false" aria-controls="d7"><span class="ref">C3 C4</span><span class="desc"><b>端子电源去耦电容</b><small>KEMET · C320C104K5R5TA · C600221</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d7"><span>共用主机　/　MLCC-P2.54</span><p>100 nF，X7R，≥16 V，±10%，直插无极性。F1、F2 后，VA 或 VB 各至 GND</p><b>到货核对</b>　100 nF，参考件 50 V，脚距 2.54 mm，厚度上限 3.18 mm，按实际偏心核对 C3 与 F1。板上合计 2 只，勿与 C1/C2 混装。 <a href="https://search.kemet.com/download/specsheet/C320C104K5R5TA" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
+<article data-group="共用主机" data-index="8" data-board="1">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 F1 F2"></label>
+<button class="item" aria-expanded="false" aria-controls="d8"><span class="ref">F1 F2</span><span class="desc"><b>支路自恢复保险丝</b><small>Bourns · MF-R005-2 · C913267</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d8"><span>共用主机　/　PPTC-RADIAL-P5.08</span><p>23 °C 保持 50 mA、动作 100 mA，初始 7.3–11.1 Ω，径向直插。每路独立串入正极。热动作有延迟，不提供隔离或反接保护</p><b>到货核对</b>　核对 5.1 mm 标称脚距、厚度 ≤3.1 mm、宽度 ≤8 mm、焊脚成形和本体偏心。不可短接试验。 <a href="https://www.bourns.com/docs/product-datasheets/mf-r.pdf" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
+<article data-group="共用主机" data-index="9" data-board="1">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 D1"></label>
+<button class="item" aria-expanded="false" aria-controls="d9"><span class="ref">D1</span><span class="desc"><b>绿色指示灯</b><small>Kingbright · WP7113LGD · C6751669</small></span><span class="qty">× 1 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d9"><span>共用主机　/　LED-D5-P2.54-A1</span><p>Ø5 mm 低电流直插 LED，1 脚阳极。左，U1 的 D4，启动</p><b>到货核对</b>　绿光漫射。立创编号仅检索线索，按原厂型号再核实。本板右侧 1 脚为阳极，装前用二极管挡复核。 <a href="https://www.kingbrightusa.com/images/catalog/SPEC/WP7113LGD.pdf" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
+<article data-group="共用主机" data-index="10" data-board="1">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 D2"></label>
+<button class="item" aria-expanded="false" aria-controls="d10"><span class="ref">D2</span><span class="desc"><b>蓝色指示灯</b><small>Kingbright · WP7113LVBC/D · C6350219</small></span><span class="qty">× 1 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d10"><span>共用主机　/　LED-D5-P2.54-A1</span><p>Ø5 mm 低电流直插 LED，1 脚阳极。中，U1 的 D3，采样闪烁</p><b>到货核对</b>　蓝光透明高亮，先与两只漫射灯比较亮度及眩光。本板右侧 1 脚为阳极，装前用二极管挡复核。每组完成约亮 20 ms，约 10 Hz，避免近距离直视。 <a href="https://www.kingbrightusa.com/images/catalog/SPEC/WP7113LVBC-D.pdf" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
+<article data-group="共用主机" data-index="11" data-board="1">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 D3"></label>
+<button class="item" aria-expanded="false" aria-controls="d11"><span class="ref">D3</span><span class="desc"><b>黄色指示灯（图注 AMBER）</b><small>Kingbright · WP7113LYD · C7117619</small></span><span class="qty">× 1 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d11"><span>共用主机　/　LED-D5-P2.54-A1</span><p>Ø5 mm 低电流直插 LED，1 脚阳极。右，D2 引脚驱动，逐组范围或丢组提示。断线判读看观察台</p><b>到货核对</b>　黄光漫射，对应图注 AMBER。本板右侧 1 脚为阳极，装前用二极管挡复核。 <a href="https://www.kingbrightusa.com/images/catalog/SPEC/WP7113LYD.pdf" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
+<article data-group="共用主机" data-index="12" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 LED 隔套"></label>
+<button class="item" aria-expanded="false" aria-controls="d12"><span class="ref">LED 隔套</span><span class="desc"><b>单脚绝缘支撑套管</b><small>耐焊接温度，建议外径 ≤2 mm</small></span><span class="qty">× 6 段</span><span class="car">＋</span></button></div>
+<div class="detail" id="d12"><span>共用主机　/　耐焊接温度，建议外径 ≤2 mm</span><p>每脚一段，按灯身实测裁长，备约 0.12 m。默认低装可减去 0.30 元。高装选配，预算含此项</p><b>到货核对</b>　高装灯顶距板面 22–24 mm。核对短脚、支撑和盖下间隙，软热缩管不作支柱。 </div></article>
+<article data-group="共用主机" data-index="13" data-board="1">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 J1 J2"></label>
+<button class="item" aria-expanded="false" aria-controls="d13"><span class="ref">J1 J2</span><span class="desc"><b>侧进线螺钉端子</b><small>Phoenix Contact · 1729131 · C91154</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d13"><span>共用主机　/　TERM-3P-P5.08-R</span><p>3 位，间距 5.08 mm，通孔 Ø1.50 mm，朝右侧进线。顶视自上至下 G、+、IN。J1 为 GND、VA、IN_A，J2 为 GND、VB、IN_B</p><b>到货核对</b>　候选推荐 Ø1.30，板孔改到 Ø1.50。需重新确认成品孔径、三脚倾斜、焊锡填充、机械支撑和右进线，尚未定型。 <a href="https://www.phoenixcontact.com/en-us/products/printed-circuit-board-terminal-mkdsn-15-3-508-1729131" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
+<article data-group="共用主机" data-index="14" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 USB"></label>
+<button class="item" aria-expanded="false" aria-controls="d14"><span class="ref">USB</span><span class="desc"><b>USB 数据线</b><small>与 U1 及电脑匹配</small></span><span class="qty">× 1 根</span><span class="car">＋</span></button></div>
+<div class="detail" id="d14"><span>共用主机　/　与 U1 及电脑匹配</span><p>供电及串口数据，常见 Mini-B，按实物核对。不可只支持充电。已有可改为 0 元</p><b>到货核对</b>　供电及串口数据，常见 Mini-B，按实物核对。 </div></article>
+<article data-group="共用主机" data-index="15" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 耗材"></label>
+<button class="item" aria-expanded="false" aria-controls="d15"><span class="ref">耗材</span><span class="desc"><b>焊锡及助焊剂</b><small>按台分摊</small></span><span class="qty">× 1 份</span><span class="car">＋</span></button></div>
+<div class="detail" id="d15"><span>共用主机　/　按台分摊</span><p>焊接主板用，焊锡、助焊剂和清洁耗材。不要给螺钉端子夹持段挂锡。不含工具费</p><b>到货核对</b>　焊接主板用，焊锡、助焊剂和清洁耗材。不要给螺钉端子夹持段挂锡。 </div></article>
+<article data-group="共用主机" data-index="16" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 case"></label>
+<button class="item" aria-expanded="false" aria-controls="d16"><span class="ref">case</span><span class="desc"><b>主盒体</b><small>case.stl</small></span><span class="qty">× 1 件</span><span class="car">＋</span></button></div>
+<div class="detail" id="d16"><span>共用主机　/　case.stl</span><p>116 × 88 × 40 mm，实体 63.67 cm³。两处 17 mm 宽过线台，端部 R2.4，扎带净孔 4.4 × 3.0 mm。仅置干区</p><b>到货核对</b>　116 × 88 × 40 mm，实体 63.67 cm³。 </div></article>
+<article data-group="共用主机" data-index="17" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 lid"></label>
+<button class="item" aria-expanded="false" aria-controls="d17"><span class="ref">lid</span><span class="desc"><b>主盒上盖</b><small>lid.stl</small></span><span class="qty">× 1 件</span><span class="car">＋</span></button></div>
+<div class="detail" id="d17"><span>共用主机　/　lid.stl</span><p>102 × 88 × 16.4 mm，实体 21.95 cm³。含侧面舌片及 3 个观察窗</p><b>到货核对</b>　102 × 88 × 16.4 mm，实体 21.95 cm³。 </div></article>
+<article data-group="共用主机" data-index="18" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 扎带"></label>
+<button class="item" aria-expanded="false" aria-controls="d18"><span class="ref">扎带</span><span class="desc"><b>尼龙扎带</b><small>自锁式</small></span><span class="qty">× 2 条</span><span class="car">＋</span></button></div>
+<div class="detail" id="d18"><span>共用主机　/　自锁式</span><p>宽 2.5 mm，厚 ≤1.2 mm，长约 100 mm。每路一条，按一套装配估算，更换线束需另备</p><b>到货核对</b>　核对穿带孔，压在绝缘外皮，避免压伤导线或挤占盖舌空间。 </div></article>
+<article data-group="共用主机" data-index="19" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 主盒紧固"></label>
+<button class="item" aria-expanded="false" aria-controls="d19"><span class="ref">主盒紧固</span><span class="desc"><b>盘头螺钉</b><small>M3 × 8 mm</small></span><span class="qty">× 8 颗</span><span class="car">＋</span></button></div>
+<div class="detail" id="d19"><span>共用主机　/　M3 × 8 mm</span><p>下杆长度 8 mm，配合打印件 Ø2.5 mm 底孔试配。PCB 与主盖各 4 颗</p><b>到货核对</b>　下杆长度 8 mm，配合打印件 Ø2.5 mm 底孔试配。 </div></article>
+<article data-group="共用主机" data-index="20" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 主板垫片"></label>
+<button class="item" aria-expanded="false" aria-controls="d20"><span class="ref">主板垫片</span><span class="desc"><b>绝缘垫片</b><small>M3 尼龙</small></span><span class="qty">× 4 片</span><span class="car">＋</span></button></div>
+<div class="detail" id="d20"><span>共用主机　/　M3 尼龙</span><p>外径 ≤6.5 mm，厚 0.5 mm。置于螺钉头与 PCB 之间</p><b>到货核对</b>　外径 ≤6.5 mm，厚 0.5 mm。 </div></article>
+<article data-group="共用主机" data-index="21" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 检测"></label>
+<button class="item" aria-expanded="false" aria-controls="d21"><span class="ref">检测</span><span class="desc"><b>数字万用表和绝缘夹线</b><small>自备</small></span><span class="qty">× 1 套</span><span class="car">＋</span></button></div>
+<div class="detail" id="d21"><span>共用主机　/　自备</span><p>直流电压、低阻、电阻和二极管挡。已有按零元计，需补购时在预算页改价</p><b>到货核对</b>　先查量程、表笔插座和引线电阻。 </div></article>
+<article data-group="共用主机" data-index="22" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 加工"></label>
+<button class="item" aria-expanded="false" aria-controls="d22"><span class="ref">加工</span><span class="desc"><b>焊接、剥线与防护工具</b><small>自备</small></span><span class="qty">× 1 套</span><span class="car">＋</span></button></div>
+<div class="detail" id="d22"><span>共用主机　/　自备</span><p>控温烙铁、支架、斜口钳、剥线钳、镊子、护目镜、排烟装置。已有按零元计，需补购时在预算页改价</p><b>到货核对</b>　按线端形式准备配套压接工具及端头，核实实际夹持范围。 </div></article>
+<article data-group="共用主机" data-index="23" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 机装"></label>
+<button class="item" aria-expanded="false" aria-controls="d23"><span class="ref">机装</span><span class="desc"><b>紧固、试配和量具</b><small>自备</small></span><span class="qty">× 1 套</span><span class="car">＋</span></button></div>
+<div class="detail" id="d23"><span>共用主机　/　自备</span><p>卡尺、钢尺、螺丝刀、M3×0.5 盲孔丝锥、限深工具、试块。已有按零元计，需补购时在预算页改价</p><b>到货核对</b>　试配底孔和螺钉啮合，避免贯穿。打印件按单件计价。 </div></article>
+<article data-group="共用主机" data-index="24" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 电脑"></label>
+<button class="item" aria-expanded="false" aria-controls="d24"><span class="ref">电脑</span><span class="desc"><b>本机与 USB 接口</b><small>自备</small></span><span class="qty">× 1 套</span><span class="car">＋</span></button></div>
+<div class="detail" id="d24"><span>共用主机　/　自备</span><p>带上游过流保护的 USB 数据口及串口环境，必要时配合适的数据转接器。已有按零元计，需补购时在预算页改价</p><b>到货核对</b>　仅从 Nano USB 口供电，检查线缆压降与识别。勿从端子反向供电。 </div></article>
+<article data-group="干测附件" data-index="25" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 RV-A / B"></label>
+<button class="item" aria-expanded="false" aria-controls="d25"><span class="ref">RV-A / B</span><span class="desc"><b>线性电位器</b><small>B10k</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d25"><span>干测附件　/　B10k</span><p>10 kΩ，三端，手调型，板外使用。中间滑端接 IN，另两端接本路 + 与 G，配绝缘旋钮</p><b>到货核对</b>　10 kΩ，三端，手调型，板外使用。 </div></article>
+<article data-group="干测附件" data-index="26" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 干测线"></label>
+<button class="item" aria-expanded="false" aria-controls="d26"><span class="ref">干测线</span><span class="desc"><b>绝缘三芯引线</b><small>电位器转端子</small></span><span class="qty">× 2 组</span><span class="car">＋</span></button></div>
+<div class="detail" id="d26"><span>干测附件　/　电位器转端子</span><p>每路 1 组，约 20 cm，带热缩绝缘套管。仅用于干区电位器测试</p><b>到货核对</b>　用与端子匹配的绝缘线，检查端头夹紧、无散丝，逐根测通断。 </div></article>
+<article data-group="干测附件" data-index="27" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 工具箱备件"></label>
+<button class="item" aria-expanded="false" aria-controls="d27"><span class="ref">工具箱备件</span><span class="desc"><b>同源分压试验电阻</b><small>YAGEO · MFR-25FBF52-1K · C1364484</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d27"><span>干测附件　/　1 kΩ ±1%</span><p>1/4 W 轴向直插，用于板外同源分压试验。不含主板 R1 R2 R3。绝缘测试板及 4 根跳线按自备工具计</p><b>到货核对</b>　装前测阻。板上 3 只与干测 2 只共需 5 只，板上孔距 10.16 mm。 <a href="https://www.lcsc.com/product-detail/C1364484.html" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
+<article data-group="干测附件" data-index="28" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 测试板"></label>
+<button class="item" aria-expanded="false" aria-controls="d28"><span class="ref">测试板</span><span class="desc"><b>绝缘测试板与 4 根跳线</b><small>自备</small></span><span class="qty">× 1 套</span><span class="car">＋</span></button></div>
+<div class="detail" id="d28"><span>干测附件　/　自备</span><p>同源分压器配线，含绝缘端头。已有按零元计</p><b>到货核对</b>　通断与线径匹配，J2 正端不接分压器。 </div></article>
+<article data-group="水实验" data-index="29" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 S-A / B"></label>
+<button class="item" aria-expanded="false" aria-controls="d29"><span class="ref">S-A / B</span><span class="desc"><b>模拟测量模块与探头</b><small>DFRobot · SEN0244</small></span><span class="qty">× 2 套</span><span class="car">＋</span></button></div>
+<div class="detail" id="d29"><span>水实验　/　DFRobot SEN0244</span><p>每套含 1 块模拟转接板和 1 支匹配探头，5 V 供电。按 SEN0244 每套 80 元假设。只读 ADC，两个杯相互独立</p><b>到货核对</b>　每套查 1 块转接板、1 支配套探头及随附线。转接板在干区，勿直接接裸探头。 <a href="https://wiki.dfrobot.com/sen0244" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
+<article data-group="水实验" data-index="30" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 水样线"></label>
+<button class="item" aria-expanded="false" aria-controls="d30"><span class="ref">水样线</span><span class="desc"><b>三芯转接线</b><small>PH2.0 3P 转散线</small></span><span class="qty">× 2 根</span><span class="car">＋</span></button></div>
+<div class="detail" id="d30"><span>水实验　/　PH2.0 3P 转散线</span><p>每路 1 根，按模块实物核对插头及极性。在模块端增加下列两种电阻和绝缘材料。另核实模块输出灌拉电流能力和插头顺序</p><b>到货核对</b>　确认 1 负、2 正、3 模拟输出。核对端子允许的导线截面，若过细换线或选用合适的压接转接。 </div></article>
+<article data-group="水实验" data-index="31" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 HS-A / B"></label>
+<button class="item" aria-expanded="false" aria-controls="d31"><span class="ref">HS-A / B</span><span class="desc"><b>线端串联电阻</b><small>YAGEO · MFR-25FBF52-4K7 · C1371435</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d31"><span>水实验　/　轴向直插</span><p>4.7 kΩ ±1%，1/4 W。每路一只，模块 OUT 经此电阻到偏置结点，位于模块端</p><b>到货核对</b>　测阻，勿用跳线替代。连同板上两只共四只。 <a href="https://www.lcsc.com/product-detail/C1371435.html" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
+<article data-group="水实验" data-index="32" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 HB-A / B"></label>
+<button class="item" aria-expanded="false" aria-controls="d32"><span class="ref">HB-A / B</span><span class="desc"><b>线端偏置电阻</b><small>YAGEO · MFR-25FBF52-100K · C1364475</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d32"><span>水实验　/　轴向直插</span><p>100 kΩ ±1%，1/4 W。每路一只，自本路正极到同一偏置结点。结点接回主板 IN</p><b>到货核对</b>　测阻。必须装在信号线模块一端，不得装到主板端，不得跨接两路正极。 <a href="https://www.lcsc.com/product-detail/C1364475.html" target="_blank" rel="noopener noreferrer" class="web">联网查资料 ↗</a></div></article>
+<article data-group="水实验" data-index="33" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 绝缘支撑"></label>
+<button class="item" aria-expanded="false" aria-controls="d33"><span class="ref">绝缘支撑</span><span class="desc"><b>偏置接头绝缘与固定材料</b><small>每路一组</small></span><span class="qty">× 2 套</span><span class="car">＋</span></button></div>
+<div class="detail" id="d33"><span>水实验　/　每路一组</span><p>小型绝缘支撑片、分层绝缘套管和线缆固定件。两路独立，固定在干区盒外的模块线端，按用量估价</p><b>到货核对</b>　核对引线受力、绝缘与弯曲余量，偏置接头不塞进辅助盒。 </div></article>
+<article data-group="水实验" data-index="34" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 杯 A / B"></label>
+<button class="item" aria-expanded="false" aria-controls="d34"><span class="ref">杯 A / B</span><span class="desc"><b>透明敞口杯</b><small>同型平底杯</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d34"><span>水实验　/　同型平底杯</span><p>平底，插入段外径建议 65–70 mm，杯身和上沿 ≤74 mm，放入膜袋与探头后留余量。A 为试验，B 为空白对照，勿作饮具</p><b>到货核对</b>　平底，插入段外径建议 65–70 mm，杯身和上沿 ≤74 mm，放入膜袋与探头后留余量。 </div></article>
+<article data-group="水实验" data-index="35" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 cup_tray"></label>
+<button class="item" aria-expanded="false" aria-controls="d35"><span class="ref">cup_tray</span><span class="desc"><b>双杯定位托</b><small>cup_tray.stl</small></span><span class="qty">× 1 件</span><span class="car">＋</span></button></div>
+<div class="detail" id="d35"><span>水实验　/　cup_tray.stl</span><p>170 × 88 × 12.4 mm，实体 47.04 cm³。仅定位，不提供防漏功能</p><b>到货核对</b>　170 × 88 × 12.4 mm，实体 47.04 cm³。 </div></article>
+<article data-group="水实验" data-index="36" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 实验用液"></label>
+<button class="item" aria-expanded="false" aria-controls="d36"><span class="ref">实验用液</span><span class="desc"><b>清水、食盐和食盐水</b><small>按次分摊</small></span><span class="qty">× 1 份</span><span class="car">＋</span></button></div>
+<div class="detail" id="d36"><span>水实验　/　按次分摊</span><p>教学用清水、普通食盐及擦拭耗材。仅计一次实验，不可饮用</p><b>到货核对</b>　教学用清水、普通食盐及擦拭耗材。 </div></article>
+<article data-group="水实验" data-index="37" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 量具"></label>
+<button class="item" aria-expanded="false" aria-controls="d37"><span class="ref">量具</span><span class="desc"><b>配液和测量工具</b><small>自备</small></span><span class="qty">× 1 组</span><span class="car">＋</span></button></div>
+<div class="detail" id="d37"><span>水实验　/　自备</span><p>能量取 10 至 150 mL 的量具、能称取 0.5 g 的秤、独立配液容器。按已有工具计。若需添购可在预算页改价</p><b>到货核对</b>　能量取 10 至 150 mL 的量具、能称取 0.5 g 的秤、独立配液容器。 </div></article>
+<article data-group="水实验" data-index="38" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 接水盘"></label>
+<button class="item" aria-expanded="false" aria-controls="d38"><span class="ref">接水盘</span><span class="desc"><b>独立接水盘</b><small>自备</small></span><span class="qty">× 1 个</span><span class="car">＋</span></button></div>
+<div class="detail" id="d38"><span>水实验　/　自备</span><p>内底大于 170 × 88 mm，可放下双杯定位托并承接溢水。按已有工具计。定位托不承担接水功能</p><b>到货核对</b>　放入杯托后能承接示例 320 mL 总液量并留余量，确认无渗漏。 </div></article>
+<article data-group="水实验" data-index="39" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 教学膜袋"></label>
+<button class="item" aria-expanded="false" aria-controls="d39"><span class="ref">教学膜袋</span><span class="desc"><b>教学用半透膜袋</b><small>非医疗教学耗材</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d39"><span>水实验　/　非医疗教学耗材</span><p>同批次允许小离子透过的袋，适配演示杯。仅用于盐水扩散教学，按一次用量估算</p><b>到货核对</b>　同批次允许小离子透过的袋，适配演示杯。 </div></article>
+<article data-group="水实验" data-index="40" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 夹具"></label>
+<button class="item" aria-expanded="false" aria-controls="d40"><span class="ref">夹具</span><span class="desc"><b>封袋夹</b><small>适配教学膜袋</small></span><span class="qty">× 4 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d40"><span>水实验　/　适配教学膜袋</span><p>每袋按两个袋口计，宽度匹配袋宽。单端已封的膜袋按实际用量改价</p><b>到货核对</b>　每袋按两个袋口计，宽度匹配袋宽。 </div></article>
+<article data-group="水实验" data-index="41" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 固定夹"></label>
+<button class="item" aria-expanded="false" aria-controls="d41"><span class="ref">固定夹</span><span class="desc"><b>探头定位夹</b><small>非导电材质</small></span><span class="qty">× 2 只</span><span class="car">＋</span></button></div>
+<div class="detail" id="d41"><span>水实验　/　非导电材质</span><p>每杯一只，用于固定各自探头和引线。与膜袋保持间隔</p><b>到货核对</b>　两夹向外，确认探头与袋、壁、杯底互不挤压。 </div></article>
+<article data-group="水实验" data-index="42" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 干区垫"></label>
+<button class="item" aria-expanded="false" aria-controls="d42"><span class="ref">干区垫</span><span class="desc"><b>绝缘泡棉贴</b><small>闭孔绝缘背胶</small></span><span class="qty">× 2 片</span><span class="car">＋</span></button></div>
+<div class="detail" id="d42"><span>水实验　/　闭孔绝缘背胶</span><p>约 3 mm 厚，每块转接板单独固定。转接板始终置于干区，泡棉不提供防水保护</p><b>到货核对</b>　约 3 mm 厚，每块转接板单独固定。 </div></article>
+<article data-group="辅助盒" data-index="43" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 aux_case"></label>
+<button class="item" aria-expanded="false" aria-controls="d43"><span class="ref">aux_case</span><span class="desc"><b>转接板辅助盒</b><small>aux_case.stl</small></span><span class="qty">× 1 件</span><span class="car">＋</span></button></div>
+<div class="detail" id="d43"><span>辅助盒　/　aux_case.stl</span><p>68 × 88 × 26 mm，实体 32.19 cm³。可选，两块板共用，先核对转接板及插头尺寸</p><b>到货核对</b>　68 × 88 × 26 mm，实体 32.19 cm³。 </div></article>
+<article data-group="辅助盒" data-index="44" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 aux_lid"></label>
+<button class="item" aria-expanded="false" aria-controls="d44"><span class="ref">aux_lid</span><span class="desc"><b>辅助盒上盖</b><small>aux_lid.stl</small></span><span class="qty">× 1 件</span><span class="car">＋</span></button></div>
+<div class="detail" id="d44"><span>辅助盒　/　aux_lid.stl</span><p>68 × 88 × 2.4 mm，实体 14.19 cm³。可选，须和辅助盒配套</p><b>到货核对</b>　68 × 88 × 2.4 mm，实体 14.19 cm³。 </div></article>
+<article data-group="辅助盒" data-index="45" data-board="0">
+<div class="line"><label title="本次已核对"><input type="checkbox" autocomplete="off" aria-label="核对 辅助盒紧固"></label>
+<button class="item" aria-expanded="false" aria-controls="d45"><span class="ref">辅助盒紧固</span><span class="desc"><b>盘头螺钉</b><small>M3 × 8 mm</small></span><span class="qty">× 4 颗</span><span class="car">＋</span></button></div>
+<div class="detail" id="d45"><span>辅助盒　/　M3 × 8 mm</span><p>下杆长度 8 mm，与主盒紧固件同规格。只用于辅助盒上盖</p><b>到货核对</b>　下杆长度 8 mm，与主盒紧固件同规格。 </div></article></div>
+<footer>型号与数量按一套教学样机列出。LED 隔套和辅助盒可按实际配置选配。价格及自备项请在预算页单独调整。</footer></section></main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),list=s=>Array.from(document.querySelectorAll(s));
+const rows=list('article'),pads=list('.pad'),bar=list('.bar button'),q=$('#query');
+let group='全部',active=null;
+function select(row,clicked=''){
+  active=row;
+  for(const r of rows){r.classList.toggle('active',r===row);r.querySelector('.item').setAttribute('aria-expanded',r===row)}
+  for(const b of pads)b.classList.toggle('current',row!==null&&b.dataset.index===row.dataset.index);
+  $('#picked').textContent=row?(clicked?clicked+'　/　':'')+row.querySelector('.ref').textContent+'　·　'+row.querySelector('b').textContent+(row.dataset.board==='0'?'　·　无独立位号':''):'19 个位号　·　68 个焊盘';
+}
+function filter(){
+  const term=q.value.trim().toUpperCase(),refs=term.split(/[\s、,，]+/),exact=refs.every(t=>/^[UCRDJF]\d{1,2}$/.test(t));
+  let n=0,completed=0;
+  for(const r of rows){
+    const done=r.querySelector('input').checked;
+    completed+=Number(done);r.classList.toggle('done',done);
+    const matches=group==='全部'||group===r.dataset.group||(group==='未核对'&&!done)||(group==='板上位号'&&r.dataset.board==='1');
+    const rs=r.querySelector('.ref').textContent.split(' ');
+    const found=exact?r.dataset.board==='1'&&refs.every(s=>rs.includes(s)):r.textContent.toUpperCase().includes(term);
+    r.hidden=!(matches&&found);if(!r.hidden)n++;
+  }
+  if(active&&active.hidden)select(null);
+  if(term&&n===1)select(rows.find(r=>!r.hidden));
+  $('#hits').textContent=n?'显示 '+n+' / '+rows.length+' 行':'无匹配项，请清除筛选';
+  $('#meter').value=completed;$('#count').textContent='本次核对 '+completed+' / '+rows.length+' 行';
+  for(const b of bar)b.setAttribute('aria-pressed',b.textContent===group);
+}
+function clearFilter(){q.value='';group='全部';filter()}
+for(const b of bar)b.onclick=()=>{group=b.textContent;filter()};
+q.oninput=filter;$('#reset').onclick=()=>{clearFilter();select(null)};
+for(const r of rows){
+  r.querySelector('input').onchange=filter;
+  r.querySelector('.item').onclick=()=>select(active===r?null:r);
+}
+for(const b of pads)b.onclick=()=>{
+  clearFilter();const r=rows[Number(b.dataset.index)];select(r,b.dataset.ref);
+  r.querySelector('.item').focus({preventScroll:true});r.scrollIntoView({block:'center'});
+};
+document.documentElement.classList.add('js');filter();select(rows.find(x=>x.querySelector('.ref').textContent==='J1 J2'));
+</script></body></html>

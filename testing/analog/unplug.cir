@@ -1,0 +1,29 @@
+W01 Rev D / unplug
+* From the pad nets of the Rev D PCB. Only the two analog branches.
+* PPTC represented by fixed cold resistance. No thermal or trip model.
+.options reltol=1e-8 vntol=1e-10 abstol=1e-13
+R4 adc_a in_a 4.7k
+R5 adc_a 0 22k
+R6 adc_b in_b 4.7k
+R7 adc_b 0 22k
+C1 adc_a 0 4.7u
+C2 adc_b 0 4.7u
+C3 va 0 100n
+C4 vb 0 100n
+RF1 v5 va 9.2
+RF2 v5 vb 9.2
+Vusb v5 0 5
+Vbase src 0 2.3
+Vgate ctrl 0 pulse(1 0 1m 1n 1n 3 6)
+Sopen src in_a ctrl 0 wire
+.model wire sw(ron=0.001 roff=1e13 vt=0.5 vh=0.01)
+Vsb in_b 0 1
+.control
+set numdgt=15
+set wr_singlescale
+set noaskquit
+tran 100u 2.5 0 100u
+wrdata values.dat v(adc_a) v(adc_b)
+quit
+.endc
+.end

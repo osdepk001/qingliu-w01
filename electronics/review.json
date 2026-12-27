@@ -1,0 +1,47 @@
+{
+  "revision": "W01 Rev D",
+  "base": "W01 Rev C.1",
+  "editor": "JLCEDA Pro 4.1.140 fully offline",
+  "pcbCheck": {
+    "items": 126,
+    "issues": 0
+  },
+  "schCheck": {
+    "errors": 0,
+    "fatal": 0,
+    "warnings": 0,
+    "info": 0
+  },
+  "scope": "Rev D local EDA rule checks and independent LCEDA Standard readback. No fabrication or physical acceptance.",
+  "sha256": {
+    "electronics/eda/SCH_W01.json": "e66df776bf1353401ea2abfee094ec6e52e1ca145646aa2f3ccaced2ba413145",
+    "electronics/eda/PCB_W01.json": "e5f6ee0f0c7094ddfeecca11173f2442932c373664f22a6d8a9e0ed19266aad6",
+    "electronics/pins.csv": "7e6b8809f084ec802118da3898d869c81303ea12855817d5b3fd586a7d3bdd2f",
+    "electronics/assembly.svg": "bbf49e4b73e4882250eeab890844770f8ad166b1b79461e26dfcbbda0652aa80",
+    "electronics/pcb.svg": "4fbb6ab42130a5d2bd982d7287073b4345d35d1b187389a2dd3a78a3bdef1e32",
+    "electronics/schematic.svg": "bf7fcb418aae967736ca184d8d87127a410a611c5a5996395a3579aea8c07358",
+    "electronics/analog.json": "4cb93eb2f39d767d81914ebeb0720bb929baa079168e021c73d0dbb3c4b77207",
+    "firmware/W01/W01.ino": "487bdd9849a1d4dfe68d85377a58eb2cf96fce9231f0fde5fa4244f75ef9723a",
+    "firmware/W01/W01Core.h": "802e40e08438ee28d8379ab2be26b03461b7c32a03011e799d63455dea9c6ecd",
+    "firmware/build/W01.hex": "3d8c2d4cf061d66bf952bae0d892dc91d291590bf1de3c13460ac8b9ea46b36a",
+    "mechanical/layout.json": "773e2218dcf9f016472bc7bff96fef2282ed66fa94ba8d5a8db3f2d1d7013434",
+    "mechanical/parts/aux_case.stl": "0d0e62f5d8dd15e9100c33f59f25949c762c27a76c4c4a5b61dd1d97b2c3ed60",
+    "mechanical/parts/aux_lid.stl": "b7b343c653a17797c93fa01384ee06608c44e036ee0e81d927269546ae99611d",
+    "mechanical/parts/case.stl": "570b80c8bfceaed1b825a477d791c6025edd0629d755410bec4888420ad0e007",
+    "mechanical/parts/cup_tray.stl": "7ace6a3ac3a2b7c1fc12c04291f6379d984d8a999068cdaa32c02c159be11ac5",
+    "mechanical/parts/lid.stl": "1db4d260b9c5a71aa7516733721595269f754b966a0a46e9c2e198ccd53b78b8",
+    "electronics/W01_LCEDA_Std.zip": "6448e7df5f18dd5a1be09e999caf1075160c7877f39bc357b6cd7dceff67f297",
+    "docs/bom.csv": "c67dd350d20bc970db7df759724ff5e6ad43e60ec22e436c21a69af5d5a3284a",
+    "docs/placement.csv": "c6633826f4b6432afe84121fa746d7db86cd9635899e6ec92cdf3dad58aa267a",
+    "dashboard/index.html": "ec89c70959bb0947d18133b3cb120a32372303a9f9854f5d540c6f10145c9082",
+    "testing/serial/run.py": "05ac25a84f08d6e4ed5cdf0e59fea5997efa964ff19c8e4732bb3994c5b81e34",
+    "electronics/harness.svg": "d42266ab4c5ce3f42c32a20af1c9aad79bbc2aef80c66ebb06304eeebbfb162b"
+  },
+  "importReview": {
+    "channelIdUpdates": 19,
+    "otherChangesApplied": 0,
+    "source": "electronics/W01_LCEDA_Std.zip",
+    "version": "4.1.140",
+    "mode": "fully offline"
+  }
+}

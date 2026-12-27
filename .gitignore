@@ -1,0 +1,23 @@
+.local-tools/
+__pycache__/
+.DS_Store
+*.pyc
+*.eprj2-shm
+*.eprj2-wal
+*.eprj2-journal
+*.zip.tmp
+/W01_*_local.zip
+/firmware/.test.*/
+/firmware/build/.avr.*/
+/local-data/
+.env
+.env.*
+# Local data exported from the observation and budgeting pages
+W01-*.csv
+*.eprj2
+*.eprj2-*
+/testing/firmware/.stress-*/
+/testing/firmware/.guards-*/
+/w01-bundle-*/
+/firmware/build/*.hex
+/SHA256SUMS.txt

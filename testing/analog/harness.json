@@ -1,0 +1,270 @@
+{
+  "scope": "W01 Rev D, one remote-biased water bench channel, endpoint simulation only",
+  "units": "V, ohm, A, F unless field specifies otherwise",
+  "grid": {
+    "AVcc_V5": [
+      4.5,
+      5.0
+    ],
+    "pptc": [
+      7.3,
+      11.1
+    ],
+    "module_load": [
+      0.003,
+      0.006
+    ],
+    "HS": [
+      4653.0,
+      4747.0
+    ],
+    "HB": [
+      99000.0,
+      101000.0
+    ],
+    "Rseries": [
+      4653.0,
+      4747.0
+    ],
+    "Rdown": [
+      21780.0,
+      22220.0
+    ],
+    "closed_leak": [
+      -3e-07,
+      3e-07
+    ],
+    "signal": [
+      0.0,
+      2.3
+    ],
+    "C": [
+      4.23e-06,
+      5.17e-06
+    ],
+    "open_leak": [
+      -3e-07,
+      3e-07
+    ]
+  },
+  "dc_cases": 512,
+  "transitions_per_direction": 2048,
+  "phase_ms": [
+    0,
+    99
+  ],
+  "event_phases_tested": 409600,
+  "scenarios": [
+    {
+      "signal_V": 0.0,
+      "dc": {
+        "adc_V": [
+          0.13533415,
+          0.16310741
+        ],
+        "count": [
+          30,
+          33
+        ],
+        "signal_uA": [
+          -41.43143364,
+          -35.58104714
+        ],
+        "bias_uA": [
+          42.19424181,
+          48.3575439
+        ],
+        "module_V": [
+          4.43292197,
+          4.97775412
+        ],
+        "wire_V": [
+          0.16616644,
+          0.19596235
+        ],
+        "r_adc_ohm": [
+          6416.90652836,
+          6546.54466519
+        ],
+        "missing_sig_count": [
+          171,
+          181
+        ],
+        "missing_hb_count": [
+          0,
+          0
+        ]
+      },
+      "drive_tau_ms": [
+        27.14351461,
+        33.84563592
+      ],
+      "step_signal_uA": [
+        -205.05349852,
+        -194.12267409
+      ],
+      "reconnect_signal_uA": [
+        -25.49552339,
+        -20.53873181
+      ],
+      "sustained_open": {
+        "crossing_ms": [
+          134.63692392,
+          225.47919172
+        ],
+        "third_group_last_A0_ms": [
+          428.75,
+          618.75
+        ]
+      },
+      "restore_after_settling": {
+        "crossing_ms": [
+          4.1602639,
+          8.84607054
+        ],
+        "third_group_last_A0_ms": [
+          298.75,
+          401.75
+        ]
+      }
+    },
+    {
+      "signal_V": 2.3,
+      "dc": {
+        "adc_V": [
+          1.67795952,
+          1.71911446
+        ],
+        "count": [
+          346,
+          387
+        ],
+        "signal_uA": [
+          47.38060216,
+          54.1195483
+        ],
+        "bias_uA": [
+          23.53673891,
+          29.40125695
+        ],
+        "module_V": [
+          4.43313234,
+          4.9778903
+        ],
+        "wire_V": [
+          2.04403425,
+          2.07873629
+        ],
+        "r_adc_ohm": [
+          6416.90652836,
+          6546.54466519
+        ],
+        "missing_sig_count": [
+          171,
+          181
+        ],
+        "missing_hb_count": [
+          327,
+          369
+        ]
+      },
+      "drive_tau_ms": [
+        27.14351461,
+        33.84563592
+      ],
+      "step_signal_uA": [
+        206.64864996,
+        217.0049831
+      ],
+      "reconnect_signal_uA": [
+        222.69277113,
+        231.96579673
+      ],
+      "sustained_open": {
+        "crossing_ms": [
+          355.59268429,
+          511.85441538
+        ],
+        "third_group_last_A0_ms": [
+          649.75,
+          904.75
+        ]
+      },
+      "restore_after_settling": {
+        "crossing_ms": [
+          0.31891391,
+          0.71920804
+        ],
+        "third_group_last_A0_ms": [
+          294.75,
+          393.75
+        ]
+      }
+    }
+  ],
+  "open_tau_ms": [
+    92.1294,
+    114.8774
+  ],
+  "open_min_positive_leak_to_hide_uA": [
+    1.1866421,
+    1.34512741
+  ],
+  "sustained_open_leakage": [
+    {
+      "uA": -0.3,
+      "ideal_V": [
+        -0.006666,
+        -0.006534
+      ],
+      "count": [
+        0,
+        0
+      ]
+    },
+    {
+      "uA": 0.3,
+      "ideal_V": [
+        0.006534,
+        0.006666
+      ],
+      "count": [
+        1,
+        1
+      ]
+    },
+    {
+      "uA": 1.0,
+      "ideal_V": [
+        0.02178,
+        0.02222
+      ],
+      "count": [
+        4,
+        5
+      ]
+    },
+    {
+      "uA": 1.2,
+      "ideal_V": [
+        0.026136,
+        0.026664
+      ],
+      "count": [
+        5,
+        6
+      ]
+    },
+    {
+      "uA": 1.5,
+      "ideal_V": [
+        0.03267,
+        0.03333
+      ],
+      "count": [
+        6,
+        7
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "runs": [
+    {
+      "seed": 85622289,
+      "cycles": 4300000,
+      "blue_overlaps_next_group": 4284632,
+      "complete_windows": 4295272,
+      "raw_reads": 275058812,
+      "sample_time_elapsed_ms": 489484197,
+      "emitted_rows": 4241363,
+      "skipped_tx_full": 53909,
+      "intervals_over_180ms": 12254,
+      "conversions_over_1s": 1607,
+      "invalid_adc_windows": 1577,
+      "late_windows": 1544,
+      "restart_count": 0,
+      "millis_wraps": 1,
+      "range_flagged_pairs": 2394826,
+      "windows_with_rail_sample": 2607110,
+      "rail_detected_despite_normal_mean": 2111765
+    },
+    {
+      "seed": 305419896,
+      "cycles": 250000,
+      "blue_overlaps_next_group": 249061,
+      "complete_windows": 249723,
+      "raw_reads": 15991076,
+      "sample_time_elapsed_ms": 28439939,
+      "emitted_rows": 246951,
+      "skipped_tx_full": 2772,
+      "intervals_over_180ms": 721,
+      "conversions_over_1s": 106,
+      "invalid_adc_windows": 77,
+      "late_windows": 94,
+      "restart_count": 46,
+      "millis_wraps": 0,
+      "range_flagged_pairs": 139061,
+      "windows_with_rail_sample": 151142,
+      "rail_detected_despite_normal_mean": 122402
+    },
+    {
+      "seed": 2222913965,
+      "cycles": 250000,
+      "blue_overlaps_next_group": 249106,
+      "complete_windows": 249739,
+      "raw_reads": 15991824,
+      "sample_time_elapsed_ms": 28268966,
+      "emitted_rows": 246536,
+      "skipped_tx_full": 3203,
+      "intervals_over_180ms": 661,
+      "conversions_over_1s": 79,
+      "invalid_adc_windows": 95,
+      "late_windows": 87,
+      "restart_count": 50,
+      "millis_wraps": 0,
+      "range_flagged_pairs": 139479,
+      "windows_with_rail_sample": 151832,
+      "rail_detected_despite_normal_mean": 123155
+    }
+  ],
+  "boundaries": {
+    "reset_before_adc_return": 64,
+    "reset_before_uart_byte": 61,
+    "transient_means": [
+      480,
+      544
+    ],
+    "transient_flags": 9,
+    "invalid_api_dropped": true
+  },
+  "tone_sweep": [
+    {
+      "Hz": 49,
+      "burst_peak_error": 396,
+      "rev_d_peak_error": 10,
+      "jitter_peak_error": 10
+    },
+    {
+      "Hz": 50,
+      "burst_peak_error": 396,
+      "rev_d_peak_error": 0,
+      "jitter_peak_error": 1
+    },
+    {
+      "Hz": 51,
+      "burst_peak_error": 395,
+      "rev_d_peak_error": 9,
+      "jitter_peak_error": 10
+    },
+    {
+      "Hz": 59,
+      "burst_peak_error": 394,
+      "rev_d_peak_error": 9,
+      "jitter_peak_error": 9
+    },
+    {
+      "Hz": 60,
+      "burst_peak_error": 394,
+      "rev_d_peak_error": 0,
+      "jitter_peak_error": 1
+    },
+    {
+      "Hz": 61,
+      "burst_peak_error": 393,
+      "rev_d_peak_error": 8,
+      "jitter_peak_error": 9
+    },
+    {
+      "Hz": 160,
+      "burst_peak_error": 355,
+      "rev_d_peak_error": 400,
+      "jitter_peak_error": 400
+    }
+  ],
+  "revision": "W01 Rev D",
+  "interval_ms": 100,
+  "initial_epochs_ms": [
+    4000000000,
+    0,
+    0
+  ],
+  "compiler": "Clang",
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "scope": "Synthetic Arduino API, virtual clock and UART only. No board or HEX execution.",
+  "sources_sha256": {
+    "W01.ino": "487bdd9849a1d4dfe68d85377a58eb2cf96fce9231f0fde5fa4244f75ef9723a",
+    "W01Core.h": "802e40e08438ee28d8379ab2be26b03461b7c32a03011e799d63455dea9c6ecd",
+    "Arduino.h": "7a2d48ce96ee260e631ba94ea33f177e8647615b51c55fb50cb29a97ae2e288d",
+    "stress.cpp": "6926f148aabbad8dc3b18c110d97d3939d783f9d589e85bf56ff2fb9baf4331d"
+  },
+  "totals": {
+    "cycles": 4800000,
+    "blue_overlaps_next_group": 4782799,
+    "complete_windows": 4794734,
+    "raw_reads": 307041712,
+    "sample_time_elapsed_ms": 546193102,
+    "emitted_rows": 4734850,
+    "skipped_tx_full": 59884,
+    "intervals_over_180ms": 13636,
+    "conversions_over_1s": 1792,
+    "invalid_adc_windows": 1749,
+    "late_windows": 1725,
+    "restart_count": 96,
+    "millis_wraps": 1,
+    "range_flagged_pairs": 2673366,
+    "windows_with_rail_sample": 2910084,
+    "rail_detected_despite_normal_mean": 2357322
+  },
+  "status": "PASS"
+}

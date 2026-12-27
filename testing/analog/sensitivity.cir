@@ -1,0 +1,997 @@
+W01 Rev D / sensitivity
+* From the pad nets of the Rev D PCB. Only the two analog branches.
+* PPTC represented by fixed cold resistance. No thermal or trip model.
+.options reltol=1e-8 vntol=1e-10 abstol=1e-13
+R4 adc_a in_a 4.7k
+R5 adc_a 0 22k
+R6 adc_b in_b 4.7k
+R7 adc_b 0 22k
+C1 adc_a 0 4.7u
+C2 adc_b 0 4.7u
+C3 va 0 100n
+C4 vb 0 100n
+RF1 v5 va 9.2
+RF2 v5 vb 9.2
+Vusb v5 0 5
+Vsa in_a 0 dc 1 ac 1
+Vsb in_b 0 1
+.control
+set numdgt=15
+set wr_singlescale
+set noaskquit
+set appendwrite
+alter c1 = 90n
+alter r4 = 4653
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 90n
+alter r4 = 4653
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 90n
+alter r4 = 4653
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 90n
+alter r4 = 4700
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 90n
+alter r4 = 4700
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 90n
+alter r4 = 4700
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 90n
+alter r4 = 4747
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 90n
+alter r4 = 4747
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 90n
+alter r4 = 4747
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 100n
+alter r4 = 4653
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 100n
+alter r4 = 4653
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 100n
+alter r4 = 4653
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 100n
+alter r4 = 4700
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 100n
+alter r4 = 4700
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 100n
+alter r4 = 4700
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 100n
+alter r4 = 4747
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 100n
+alter r4 = 4747
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 100n
+alter r4 = 4747
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 110n
+alter r4 = 4653
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 110n
+alter r4 = 4653
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 110n
+alter r4 = 4653
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 110n
+alter r4 = 4700
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 110n
+alter r4 = 4700
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 110n
+alter r4 = 4700
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 110n
+alter r4 = 4747
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 110n
+alter r4 = 4747
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 110n
+alter r4 = 4747
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 45n
+alter r4 = 4653
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 45n
+alter r4 = 4653
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 45n
+alter r4 = 4653
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 45n
+alter r4 = 4700
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 45n
+alter r4 = 4700
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 45n
+alter r4 = 4700
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 45n
+alter r4 = 4747
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 45n
+alter r4 = 4747
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 45n
+alter r4 = 4747
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 50n
+alter r4 = 4653
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 50n
+alter r4 = 4653
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 50n
+alter r4 = 4653
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 50n
+alter r4 = 4700
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 50n
+alter r4 = 4700
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 50n
+alter r4 = 4700
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 50n
+alter r4 = 4747
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 50n
+alter r4 = 4747
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 50n
+alter r4 = 4747
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 55n
+alter r4 = 4653
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 55n
+alter r4 = 4653
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 55n
+alter r4 = 4653
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 55n
+alter r4 = 4700
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 55n
+alter r4 = 4700
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 55n
+alter r4 = 4700
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 55n
+alter r4 = 4747
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 55n
+alter r4 = 4747
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 55n
+alter r4 = 4747
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4230n
+alter r4 = 4653
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4230n
+alter r4 = 4653
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4230n
+alter r4 = 4653
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4230n
+alter r4 = 4700
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4230n
+alter r4 = 4700
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4230n
+alter r4 = 4700
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4230n
+alter r4 = 4747
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4230n
+alter r4 = 4747
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4230n
+alter r4 = 4747
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4700n
+alter r4 = 4653
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4700n
+alter r4 = 4653
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4700n
+alter r4 = 4653
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4700n
+alter r4 = 4700
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4700n
+alter r4 = 4700
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4700n
+alter r4 = 4700
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4700n
+alter r4 = 4747
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4700n
+alter r4 = 4747
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 4700n
+alter r4 = 4747
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 5170n
+alter r4 = 4653
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 5170n
+alter r4 = 4653
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 5170n
+alter r4 = 4653
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 5170n
+alter r4 = 4700
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 5170n
+alter r4 = 4700
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 5170n
+alter r4 = 4700
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 5170n
+alter r4 = 4747
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 5170n
+alter r4 = 4747
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 5170n
+alter r4 = 4747
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2115n
+alter r4 = 4653
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2115n
+alter r4 = 4653
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2115n
+alter r4 = 4653
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2115n
+alter r4 = 4700
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2115n
+alter r4 = 4700
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2115n
+alter r4 = 4700
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2115n
+alter r4 = 4747
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2115n
+alter r4 = 4747
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2115n
+alter r4 = 4747
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2350n
+alter r4 = 4653
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2350n
+alter r4 = 4653
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2350n
+alter r4 = 4653
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2350n
+alter r4 = 4700
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2350n
+alter r4 = 4700
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2350n
+alter r4 = 4700
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2350n
+alter r4 = 4747
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2350n
+alter r4 = 4747
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2350n
+alter r4 = 4747
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2585n
+alter r4 = 4653
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2585n
+alter r4 = 4653
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2585n
+alter r4 = 4653
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2585n
+alter r4 = 4700
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2585n
+alter r4 = 4700
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2585n
+alter r4 = 4700
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2585n
+alter r4 = 4747
+alter r5 = 21780
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2585n
+alter r4 = 4747
+alter r5 = 22000
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+alter c1 = 2585n
+alter r4 = 4747
+alter r5 = 22220
+ac lin 1 50 50
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+ac lin 1 60 60
+wrdata values.dat mag(v(adc_a))
+destroy $curplot
+quit
+.endc
+.end

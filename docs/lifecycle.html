@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>清流 · 机构全成本比较</title>
+<style>
+:root{color-scheme:light;--ink:#152f39;--note:#526b77;--a:#00776a;--b:#555ecd;--line:#dce6e7}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f3f7f7;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,.top{width:min(94%,1150px);margin:auto}header{background:white;border-bottom:1px solid var(--line)}
+.row,.top,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row{justify-content:space-between}
+.top{min-height:64px}.top strong{font-size:21px}.top small{margin-left:auto}
+p,h1,h2,h3{margin:0}small,.muted{font-size:13px;color:var(--note)}
+main{padding:24px 0 35px}h1{font-size:27px;letter-spacing:-.4px}h2{font-size:17px}h3{font-size:14px}
+button,input{font:inherit;color:inherit;border:1px solid #cedde0;border-radius:8px;padding:7px 12px;outline-offset:2px}
+button{background:white;cursor:pointer}button.primary{background:#006d65;color:white;border-color:#006d65}button:hover{filter:brightness(.95)}
+input{width:100%;text-align:right;padding:6px 8px;background:#f4f8f8;appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button{appearance:none}
+input.wrong{border-color:#a74325;background:#fff2ee}
+input:focus-visible,button:focus-visible{outline:3px solid #248dd8}
+.badge{font-size:12px;color:#35505e;background:#e0eaee;padding:4px 10px;border-radius:13px}
+.warning{background:#fff0d4;color:#8c4706}
+.card{padding:20px 22px;background:white;border:1px solid var(--line);border-radius:16px}
+.notice{margin-top:15px;border-radius:9px;padding:10px 14px;background:#e4f1f0;font-size:13px;color:#20524f}
+.summary,.details{display:grid;gap:14px;margin-top:15px}.summary{grid-template-columns:repeat(3,1fr)}
+.summary .number{display:block;font-size:31px;font-weight:650;line-height:1.4;margin:3px 0;letter-spacing:-.6px;overflow-wrap:anywhere}
+.a{color:var(--a)}.b{color:var(--b)}.details{grid-template-columns:1fr 1fr;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px;text-align:right;table-layout:fixed}
+th,td{padding:6px 5px;overflow-wrap:anywhere}th{font-weight:550}th:first-child,td:first-child{text-align:left;width:36%;padding-left:0}
+td:last-child,th:last-child{padding-right:0}.unit{font-size:12px;color:var(--note)}
+.line td,.line th{border-top:1px solid var(--line);padding-top:10px}.meta{margin-top:10px;font-size:13px;color:var(--note)}
+.error{color:#ab4117}.breakdown th:first-child{width:30%}.breakdown td{padding-block:8px}
+.breakdown tbody tr+tr{border-top:1px solid #edf2f3}
+.decrease{color:#006b61}.increase{color:#9a4617}
+#driver{background:#eef5f5;padding:12px;margin-top:12px;border-radius:10px;font-size:13px}
+.info{margin-top:15px}.info p{margin-top:9px;color:#415b66}.info strong{color:var(--ink)}
+@media(max-width:850px){.details{grid-template-columns:1fr}.summary .number{font-size:24px}.card{padding:15px}}
+@media(max-width:620px){.summary{grid-template-columns:1fr 1fr;gap:9px}.summary>:last-child{grid-column:1/-1}.summary .number{font-size:22px}.card{padding:13px}.top{min-height:55px}.top .desc{display:none}h1{font-size:23px}h2{font-size:16px}.top small{font-size:12px}main{padding-top:15px}button{font-size:13px}.actions{gap:7px}table{font-size:12px}td,th{padding-inline:3px}.unit{display:block}.breakdown th:first-child{width:28%}input{padding:7px 4px;font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#006e66"/><g fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round"><path d="M7 18C14 9 19 27 29 16M8 24C15 15 20 33 28 22"/><path d="M10 12C14 7 19 15 23 14" stroke="#9dead3"/></g><circle cx="27" cy="10" r="2" fill="#9dead3"/></svg>
+<strong>清流</strong><span class="desc">机构采购与运维研究</span><small>离线计算 · 不自动保存</small>
+</div></header>
+<main>
+<div class="row">
+<div class="actions"><h1>单次全成本比较</h1><span class="badge" id="source">等待输入</span></div>
+<div class="actions"><button id="clear">清空输入</button><button class="primary" id="demo">载入假设算例</button></div>
+</div>
+<div class="notice">仅比较经机构另行确认满足同等要求的两个方案。本页不判断疗效、安全或适用性。计算值为机构成本估算，不能代表报价、收费或患者实际支付。不得从 W01 教学台架外推，也不得据此削减安全配置或复用耗材。</div>
+<section class="summary" aria-live="polite">
+<div class="card"><h3>方案 A · 元/次</h3><strong class="number a" id="totalA">—</strong><small id="subA">待补全数据</small></div>
+<div class="card"><h3>方案 B · 元/次</h3><strong class="number b" id="totalB">—</strong><small id="subB">待补全数据</small></div>
+<div class="card"><h3>差额 B − A · 元/次</h3><strong class="number" id="delta">—</strong><small id="percent">负数表示 B 成本较低</small></div>
+</section>
+<div class="details">
+<section class="card">
+<h2>采购与运营数据</h2>
+<p class="meta">金额统一按人民币填写。空白表示未知，确认无此项成本时请填 0。两列须采用相同的计量口径。</p>
+<table><thead><tr><th>输入项</th><th class="a">方案 A</th><th class="b">方案 B</th></tr></thead><tbody id="inputs"></tbody></table>
+<p class="meta" id="status" role="status"></p>
+</section>
+<section class="card">
+<h2>差额来自哪些费用</h2>
+<p class="meta">所有项目均折算为元/次。每行差额为方案 B 减方案 A。寿命和实际使用次数会改变分摊金额。</p>
+<table class="breakdown">
+<thead><tr><th>费用项目</th><th class="a">方案 A</th><th class="b">方案 B</th><th>差额</th></tr></thead>
+<tbody id="results"></tbody>
+<tfoot><tr class="line"><th>合计</th><th id="sumA">—</th><th id="sumB">—</th><th id="sumD">—</th></tr></tfoot>
+</table>
+<div id="driver">两组数据齐全后，按金额找出推高和降低差额最多的项目。</div>
+<p class="meta">如需核对单项影响，可先把两列寿命和实际年使用次数改为一致，再依次调整采购、维护、耗材等报价。只改变有记录支持的参数。</p>
+</section>
+</div>
+<section class="card info">
+<h2>计算方法与询价准备</h2>
+<p><strong>单次全成本</strong> = （采购费 + 部署费）÷ 寿命年数 ÷ 实际年有效使用次数 + （年度维护费 + 年度其他固定成本）÷ 实际年有效使用次数 + 单次耗材 + 单次水电能源 + 单次人工 + 单次其他变动成本。</p>
+<p>相对变化 = （B − A）÷ A × 100%。若 A 为零则不计算百分比。保留完整计算精度后再显示两位小数，逐项相加可能产生分位差异。采用无残值、无折现的直线分摊，假定每年成本和使用次数稳定。寿命不同或分期融资时，正式采购还需独立评估现金流。</p>
+<p><strong>建议向合作机构索取汇总数据。</strong>核对同一价格年份下的含税合同、场地部署与培训费用、维护与质控记录、扣除停机后的实际使用台账、耗材清单、水电记录及工时。按同一口径分配共用设施成本，固定人工与按次人工避免重复。请勿输入患者资料。</p>
+<p>算例中的数字为虚构的算术示例，与任何设备型号、供应商、临床工作量或建议使用频次无关。本页没有联网、账号、上传或自动保存功能，关闭或刷新后需重新输入。</p>
+</section>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const fields=[
+ ["采购费","元","采购分摊",100000,120000],
+ ["部署费","元","部署分摊",20000,30000],
+ ["使用寿命","年",null,5,6],
+ ["实际年有效使用","次/年",null,1000,1000],
+ ["年度维护","元/年","年度维护",12000,8000],
+ ["其他固定成本","元/年","其他固定",6000,6000],
+ ["耗材","元/次","耗材",80,65],
+ ["水电能源","元/次","水电能源",8,10],
+ ["人工","元/次","人工",50,48],
+ ["其他变动成本","元/次","其他变动",3,3]
+];
+const sides=["A","B"], labels=fields.filter(f=>f[2]).map(f=>f[2]);
+let example=false,edited=false;
+function node(parent,type,text,cls=""){
+  const el=document.createElement(type);el.textContent=text;el.className=cls;parent.append(el);return el;
+}
+fields.forEach(([label,unit],i)=>{
+  const row=$("inputs").insertRow();
+  if([2,4,6].includes(i))row.className="line";
+  const title=node(row,"th",label+" ");title.scope="row";node(title,"span",unit,"unit");
+  for(const s of sides){
+    const el=node(row.insertCell(),"input","");
+    el.type="number";el.autocomplete="off";el.id=s+i;el.required=true;
+    el.min=i===2?"0.01":i===3?"1":"0";
+    el.step=i===3?"1":"0.01";
+    el.max="999999999.99";el.placeholder="待填";
+    el.setAttribute("aria-label","方案 "+s+" "+label+" "+unit);
+    el.oninput=()=>{edited=true;render()};
+  }
+});
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+const fmt=x=>x.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const signed=x=>Math.abs(x)<.005?"0.00":(x>0?"+":"−")+fmt(Math.abs(x));
+function compute([buy,setup,years,n,service,fixed,parts,energy,labor,extra]){
+  return [buy/years/n,setup/years/n,service/n,fixed/n,parts,energy,labor,extra];
+}
+function render(){
+  const values={},totals={};
+  let missing=0,errors=0;
+  for(const s of sides){
+    const numbers=fields.map((_,i)=>{
+      const el=$(s+i), bad=el.validity.badInput||(el.value!==""&&!el.validity.valid);
+      el.classList.toggle("wrong",bad);
+      el.setAttribute("aria-invalid",String(bad));
+      if(bad)errors++;else if(!el.value)missing++;
+      return el.validity.valid?el.valueAsNumber:NaN;
+    });
+    const complete=numbers.every(Number.isFinite);
+    if(complete){
+      values[s]=compute(numbers);totals[s]=sum(values[s]);
+    }
+    $("sum"+s).textContent=$("total"+s).textContent=complete?fmt(totals[s]):"—";
+    $("sub"+s).textContent=complete?"年均总成本 ¥"+fmt(totals[s]*numbers[3]):"待补全数据";
+  }
+  const ready=!!(values.A&&values.B),difference=totals.B-totals.A;
+  $("source").textContent=example?(edited?"假设算例 · 已修改":"假设算例 · 全部虚构"):missing===20?"等待输入":"自行输入 · 估算";
+  $("source").classList.toggle("warning",example);
+  $("sumD").textContent=$("delta").textContent=ready?signed(difference):"—";
+  $("percent").textContent=!ready?"负数表示 B 成本较低":totals.A===0?"A 为零，不计算相对变化":"相对 A 变化 "+signed(difference/totals.A*100)+"%";
+  $("status").textContent=errors?"有 "+errors+" 项不合要求。寿命须为正，次数须为正整数，费用须非负。输入须小于 10 亿，最多两位小数。":missing?"尚有 "+missing+" 项待填。寿命须大于 0，年次数须为正整数。":"两列已计算。请核对合同范围和实际使用口径。";
+  $("status").classList.toggle("error",errors>0);
+  $("results").replaceChildren();
+  const differences=labels.map((label,i)=>{
+    const row=$("results").insertRow();
+    row.insertCell().textContent=label;
+    for(const s of sides)row.insertCell().textContent=values[s]?fmt(values[s][i]):"—";
+    const diff=ready?values.B[i]-values.A[i]:0;
+    const d=row.insertCell();d.textContent=ready?signed(diff):"—";
+    d.className=diff>=.005?"increase":diff<=-.005?"decrease":"";
+    return {label,diff};
+  });
+  const sorted=differences.sort((a,b)=>a.diff-b.diff),low=sorted[0],high=sorted[sorted.length-1];
+  const highlights=[];
+  if(low.diff<=-.005)highlights.push("降低最多的是"+low.label+"，每次减少 "+fmt(-low.diff)+" 元。");
+  if(high.diff>=.005)highlights.push("增加最多的是"+high.label+"，每次增加 "+fmt(high.diff)+" 元。");
+  $("driver").textContent=!ready?"两组数据齐全后，按金额找出推高和降低差额最多的项目。":highlights.length?"方案 B 相对方案 A，"+highlights.join(""):"各项差额按分显示均为零。";
+}
+function reset(useExample){
+  example=useExample;edited=false;
+  fields.forEach((field,i)=>sides.forEach((s,j)=>{$(s+i).value=useExample?field[3+j]:""}));render();
+}
+$("clear").onclick=()=>reset(false);
+$("demo").onclick=()=>{if(!edited||confirm("载入虚构算例会覆盖当前输入。确定继续吗？"))reset(true)};
+reset(false);
+</script>
+</body></html>
